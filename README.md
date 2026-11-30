@@ -176,8 +176,9 @@ for that run only; they aren't stored anywhere.
 3. Switch the library's agent in Plex Web. The agent belongs to the whole library, not to each show:
    - Hover over the library in the sidebar, click its **...** menu, choose **Edit Library**, open **Advanced**,
      set **Agent** to your Episodarr agent (for example "Episodarr + Plex") and click **Save Changes**.
-   - Then refresh it: the library's **...** menu > **Refresh All Metadata**. Wait until Plex has finished
-     (the library stops showing as refreshing).
+   - Then refresh it: the library's **...** menu > **Refresh All Metadata**. Wait until Plex has finished: the
+     activity icon at the top right of Plex Web lists no more "Updating Metadata" items. Plex keeps updating
+     shows for a while after the library itself stops showing as refreshing.
 4. Put the posters back, in two runs. First a **dry run**, which only lists what it would put back and changes
    nothing:
    ```
