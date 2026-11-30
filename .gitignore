@@ -19,9 +19,8 @@ cache/
 *.sqlite
 *.sqlite3
 
-# Planning notes and AI tooling: they describe the owner's own setup, so they stay on the owner's computer
+# Planning notes: they describe the owner's own setup, so they stay on the owner's computer
 PLAN.md
 RESEARCH.md
 openspec/
-.agents/
-.claude/
+.claude/homelab-words.local
