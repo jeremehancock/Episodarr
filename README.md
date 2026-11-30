@@ -2,44 +2,31 @@
 
 **Status: working, being tested. Not released yet.**
 
-Episodarr is a custom metadata provider for Plex Media Server (1.43 or newer). It makes Plex number your TV
-episodes exactly the way Sonarr names your files, so the file Sonarr calls S10E11 is the episode Plex shows as
-S10E11, with that episode's title and summary.
+Episodarr makes Plex number your TV episodes exactly the way Sonarr names your files. The file Sonarr calls
+S10E11 is the episode Plex shows as S10E11, with that episode's title and summary. It runs as a small Docker
+container that Plex asks for show and episode details (a "custom metadata provider", Plex Media Server 1.43 or
+newer).
 
-## Why
+**It's for you if** you use Sonarr and Plex together and want Plex's episode numbers to match your files. Plex
+stops using TheTVDB on 3 December 2026 and its own TV agent then follows TMDB's episode order. For most shows
+that's fine, but for some the two databases number episodes differently or TMDB is missing episodes, so Plex
+would label files as the wrong episodes. Episodarr gives Plex TheTVDB's numbering straight from your Sonarr (no
+TheTVDB account or key needed).
 
-Plex stops using TheTVDB on 3 December 2026. Its own TV agent then follows TMDB's episode order. For most shows
-that's fine, but for some the two databases number episodes differently, or TMDB doesn't have some episodes at
-all. Sonarr names files by TheTVDB's numbers, so in those shows Plex would label files as the wrong episodes.
+**On this page:** [Quick start](#quick-start) ·
+[Switching an existing library](#switching-an-existing-library) · [Reference](#reference)
 
-Episodarr gives Plex TheTVDB's numbering, read straight from your Sonarr. You don't need a TheTVDB account or key.
+## Quick start
 
-## What it does
-
-- **Numbering, titles, summaries and air dates come from Sonarr.** Every episode Sonarr knows is shown under
-  Sonarr's number, including specials TMDB doesn't have.
-- **Missing titles, summaries and episode pictures are filled from TMDB** (optional, with a free TMDB key), but
-  only when it's safe:
-  - the TMDB episode aired on the same day (or one day off, when nothing else is close),
-  - the rest of that season's dates agree with TMDB (checked using episodes whose titles are known on both sides),
-  - and the episodes around it agree too.
-
-  If any check fails, the gap is left as it is. A wrong title is worse than "Episode 7". Specials are never filled.
-- **Cast, genres, theme music and the rest come from Plex's own agent**, placed second in a Plex custom agent.
-- **Posters and backgrounds** come from TheTVDB (through Sonarr) by default, with TMDB's offered as choices.
-- A **fill report** at `/report` lists every title, summary and picture it filled, with the evidence, and every
-  season it refused to fill and why.
-
-## What you need
+### 1. What you need
 
 - Plex Media Server 1.43 or newer.
-- Sonarr v4, with an API key (Sonarr > Settings > General > API Key).
+- Sonarr v4 and its API key (Sonarr > Settings > General > API Key).
 - Docker with Docker Compose.
-- Optional: a free TMDB API key (themoviedb.org > Settings > API; use the "API Key", not the "Read Access Token").
+- Optional: a free TMDB API key, to fill missing titles, summaries and pictures (themoviedb.org > Settings >
+  API; use the "API Key", not the "Read Access Token").
 
-## Setup
-
-Episodarr comes as a ready-made Docker image, `bozodev/episodarr`. You don't need to download the code.
+### 2. Install it
 
 1. Make a folder for it and go into it:
    ```
@@ -76,23 +63,132 @@ Episodarr comes as a ready-made Docker image, `bozodev/episodarr`. You don't nee
    SONARR_API_KEY=your-sonarr-api-key
    TMDB_API_KEY=your-tmdb-api-key
    ```
-   If Sonarr runs on the same machine as Episodarr, `SONARR_URL=http://host.docker.internal:8989` works.
+   If Sonarr runs on the same machine as Episodarr, use `SONARR_URL=http://host.docker.internal:8989`.
    Leave `TMDB_API_KEY=` empty if you don't have one.
 4. Start it:
    ```
    docker compose up -d
    ```
 5. Check it: open `http://<this machine>:8790/health`. It should say `"status": "ok"`, with Sonarr's version and
-   TMDB's state.
+   TMDB's state. If a setting is missing or wrong, the container stops and `docker logs episodarr` says which one.
 
-If a setting is missing or wrong, the container stops and its log says which one:
-`docker logs episodarr`.
+### 3. Add it to Plex
+
+1. In Plex Web, go to **Settings > Metadata Agents > Add Provider**, enter `http://<machine running Episodarr>:8790`
+   and save. **Episodarr** appears in the list. If Plex runs on the same machine, use `http://localhost:8790`.
+2. Click **Add Agent**, give it a name (for example "Episodarr + Plex"), and add, in this order: **Episodarr**,
+   **Plex Series**, **Plex Local Media**. Plex Series, second, adds cast, genres and theme music. If the new agent
+   doesn't appear, hard-refresh Plex Web (Ctrl+Shift+R).
+3. **A new TV library:** choose the agent when you create the library, and you're done.
+   **An existing TV library:** follow [Switching an existing library](#switching-an-existing-library) instead
+   of just changing the agent.
+
+**TV libraries only.** Never use Episodarr, or an agent that includes it, for Movies, Music or any other
+library. Plex doesn't offer it there, and if a library ever uses it anyway, Episodarr refuses every request
+from it (its log says "Episodarr is for TV libraries only"), so it never gives movies or music any details.
+
+## Switching an existing library
+
+Switching a library you've used for a while changes more than the numbering. Read **what changes** first, then
+follow the steps.
+
+### What changes
+
+- **Watch history moves with the library.** Plex gives every episode a new ID and moves the watch history to
+  it. Any *other* library holding the same shows loses its watch history for them, so don't keep a second
+  library with the same shows while switching.
+- **Pictures you chose by hand are lost until you put them back:**
+  - Season posters you chose (locked) show the show's poster or nothing.
+  - Show posters you uploaded show nothing (ones picked from Plex's poster list are kept).
+  - Episode thumbnails you locked show nothing. If you locked a whole show, its thumbnails are usually locked
+    too.
+
+  The poster keeper (steps 4 and 8) saves and restores show and season posters. It doesn't cover episode
+  thumbnails yet: step 9 fixes those.
+- **Posters you never chose** change to Episodarr's defaults (TheTVDB's, the ones Sonarr saves as `poster.jpg`
+  and `seasonNN-poster.jpg`). TMDB's are offered as other choices in Plex's poster picker.
+- **Titles and summaries** become TheTVDB's wording (small differences like "Can I Have a Mother?" with a
+  question mark). Text you locked is kept.
+- **Shows Sonarr doesn't manage** get nothing from Episodarr; they keep the details they already have, but get
+  no updates.
+
+### Steps
+
+1. **Back up Plex** (its data folder, or however you normally back it up), so you can go back completely.
+2. **Check every show folder in the library is in Sonarr**, and add any that aren't.
+3. **Give the poster keeper your Plex token** for this terminal session, without it landing in your shell
+   history (Plex's support article "Finding an authentication token / X-Plex-Token" shows how to find it):
+   ```
+   read -rs PLEX_TOKEN; export PLEX_TOKEN
+   ```
+   It shows nothing, not even a prompt: it is waiting for the token. Paste it (it stays hidden) and press Enter.
+   `echo ${#PLEX_TOKEN}` should then print a number (the token's length), not `0`.
+4. **Save the posters** (this only reads from Plex). Use your library's name, and if Plex runs on another
+   machine, its address instead of `host.docker.internal` (for example `http://192.168.1.50:32400`):
+   ```
+   docker exec -e PLEX_URL=http://host.docker.internal:32400 -e PLEX_TOKEN episodarr python -m episodarr posters save --library "TV Shows"
+   ```
+   It ends with how many posters it saved and how many were locked. They go to
+   `data/posters/<library>/<date-time>/`, for example `data/posters/tv-shows/`.
+5. **Switch the agent.** The agent belongs to the whole library: hover over the library in Plex Web's sidebar,
+   click its **...** menu, choose **Edit Library**, open **Advanced**, set **Agent** to your Episodarr agent and
+   click **Save Changes**. Leave the other options as they are.
+6. **Refresh it:** the library's **...** menu > **Refresh All Metadata**.
+7. **Wait until Plex has finished:** the activity icon at the top right of Plex Web lists no more "Updating
+   Metadata" items. Plex keeps updating shows for a while after the library stops showing as refreshing.
+   Hand-picked posters look blank or wrong until the next step.
+8. **Put the posters back,** first as a dry run that only lists what it would do:
+   ```
+   docker exec -e PLEX_URL=http://host.docker.internal:32400 -e PLEX_TOKEN episodarr python -m episodarr posters restore --library "TV Shows" --dry-run
+   ```
+   If the list looks right, run it for real (the same command without `--dry-run`):
+   ```
+   docker exec -e PLEX_URL=http://host.docker.internal:32400 -e PLEX_TOKEN episodarr python -m episodarr posters restore --library "TV Shows"
+   ```
+   It ends with counts: changed, already the same, not found, left alone (not locked), failed. Running it again
+   is safe. In a new terminal, do step 3 again first.
+9. **Fix locked episode thumbnails,** if any episodes show no picture: pick one in the episode's **Edit >
+   Poster**, or unlock the episodes' thumbnails and use the show's **...** menu > **Refresh Metadata**. A plain
+   refresh can leave them blank; if it does, pick them by hand.
+10. **Keep the poster save for a couple of weeks** (see [Saved posters](#saved-posters)), then delete it.
+
+**Going back:** set the library's agent back to the one it had (for example **Plex Series**), refresh it, and
+run step 8 again with the same save. Switching back can lose show posters too; the restore fixes them.
+
+## Reference
+
+### What Episodarr gives Plex
+
+- **Numbering, titles, summaries and air dates from Sonarr.** Every episode Sonarr knows is shown under
+  Sonarr's number, including specials TMDB doesn't have.
+- **Missing titles, summaries and episode pictures from TMDB** (with a TMDB key), only when it's safe: the TMDB
+  episode aired on the same day (or one day off when nothing else is close), the rest of that season's dates
+  agree, and the episodes around it agree too. If any check fails, the gap stays as it is, because a wrong
+  title is worse than "Episode 7". Specials are never filled.
+- **Posters and backgrounds** from TheTVDB (through Sonarr), with TMDB's offered as choices.
+- **Cast, genres, theme music and the rest** come from Plex Series, second in the agent.
+- **A fill report** at `/report` lists every title, summary and picture it filled, with the evidence, and every
+  season it refused to fill and why.
+
+### Settings
+
+| Setting | Needed | What it is |
+|---|---|---|
+| `SONARR_URL` | yes | Sonarr's address, for example `http://192.168.1.50:8989` |
+| `SONARR_API_KEY` | yes | Sonarr > Settings > General > API Key |
+| `TMDB_API_KEY` | no | Turns on gap-filling and TMDB pictures. Without it, Episodarr uses Sonarr's data only |
+| `PUID`, `PGID` | no | The user and group Episodarr runs as and that owns its `data` folder, default `1000` (use `id -u` and `id -g`) |
+| `PORT` | no | Port inside the container, default `8790` |
+| `LOG_LEVEL` | no | `debug`, `info` (default), `warning` or `error` |
+| `CACHE_DIR` | no | Where TMDB answers are kept for 7 days, default `/data` in the container |
+
+Keys never appear in the log, on the health page or on the report.
 
 **Keep port 8790 on your home network.** Plex can't send a login to a provider, so Episodarr has none. It only
 answers read-only requests (show and episode details, `/health`, `/report`), but don't forward the port to the
 internet or put it behind a public reverse proxy.
 
-## Updating
+### Updating
 
 In the folder with your `docker-compose.yml`:
 ```
@@ -105,162 +201,52 @@ Watchtower) work too.
 To build the image yourself instead, clone this repository, copy `docker-compose.example.yml` to
 `docker-compose.yml` and `.env.example` to `.env`, fill in `.env`, and run `docker compose up -d --build`.
 
-## Settings
+### The poster keeper
 
-| Setting | Needed | What it is |
-|---|---|---|
-| `SONARR_URL` | yes | Sonarr's address, for example `http://192.168.1.50:8989` |
-| `SONARR_API_KEY` | yes | Sonarr > Settings > General > API Key |
-| `TMDB_API_KEY` | no | Turns on gap-filling and TMDB pictures. Without it, Episodarr uses Sonarr's data only |
-| `PORT` | no | Port inside the container, default `8790` |
-| `LOG_LEVEL` | no | `debug`, `info` (default), `warning` or `error` |
-| `CACHE_DIR` | no | Where TMDB answers are kept for 7 days, default `/data` in the container |
-| `PUID`, `PGID` | no | The user and group Episodarr runs as and that owns its `data` folder, default `1000` (use `id -u` and `id -g`) |
+A command inside the container: `python -m episodarr posters save|restore --library "<name>"`, run with
+`docker exec` as in [the switching steps](#steps). It needs `PLEX_URL` and `PLEX_TOKEN` for that run only; they
+aren't stored anywhere. `save` saves every show and season poster (locked or not) and only reads from Plex.
+`restore` finds each show again by its TheTVDB ID (or title and year), uploads the saved poster where the current
+one differs or is broken, and locks it.
 
-Keys never appear in the log, on the health page or on the report.
-
-## Add it to Plex
-
-1. In Plex Web, go to **Settings > Metadata Agents > Add Provider**, enter `http://<machine running Episodarr>:8790`
-   and save. **Episodarr** appears in the list. (If Plex runs on the same machine, `http://localhost:8790` works.)
-2. Click **Add Agent**, give it a name (for example "Episodarr + Plex"), and add, in this order:
-   **Episodarr**, **Plex Series**, **Plex Local Media**.
-   If the new agent doesn't appear later, hard-refresh Plex Web (Ctrl+Shift+R).
-3. Use the agent for a TV library: choose it when creating a new library, or in an existing library's
-   **Edit > Advanced > Agent**.
-
-**TV libraries only.** Never use Episodarr, or an agent that includes it, for a Movies, Music or any other
-library. It only knows TV shows, seasons and episodes, and it tells Plex so; on Plex Media Server 1.43.5 a
-Movies library's agent list doesn't even offer it. If another library ever uses it anyway,
-Episodarr refuses every request from that library and writes "Episodarr is for TV libraries only" in its log
-(`docker logs episodarr`), so it never gives movies or music any details. Switch that library back to its usual
-Plex agent.
-
-**Before switching an existing library, read this.** Plex keeps watch history on each episode's internal ID.
-Changing a library's agent gives every episode a new ID, and Plex moves the watch history to the new IDs. That
-works for the library you switch, but any *other* library holding the same shows loses its watch history for
-them. Back up Plex first, and don't keep a second library with the same shows while switching.
-
-**Switching also changes posters.** Tested on Plex Media Server 1.43.5:
-
-- **Posters you never chose by hand** change to Episodarr's defaults: TheTVDB's (the same pictures Sonarr saves
-  as `poster.jpg` and `seasonNN-poster.jpg`). TMDB's are offered as other choices in Plex's poster picker.
-- **Season posters you chose by hand (locked) are lost.** The season then shows the show's poster, or no poster
-  at all, and because it is still marked as locked it won't pick up a new one by itself.
-- **Show posters you chose by hand** are kept if you picked them from Plex's poster list, but **lost if you
-  uploaded them** (the show then has no poster).
-- **Until you restore, those shows and seasons look blank or wrong in Plex.** That is expected: the poster keeper
-  below puts them all back once the refresh has finished.
-- **Episode thumbnails you locked are lost too** (the episode then shows no picture), and the poster keeper does
-  not save episode thumbnails. If you locked a whole show to keep it as it was, its episode thumbnails are
-  usually locked as well. To fix them after the switch, either pick a picture in each episode's **Edit >
-  Poster**, or unlock the episodes' thumbnails and refresh the show. In our test a normal refresh left them
-  blank and only a forced refresh picked Episodarr's pictures. Locked text (titles, summaries, dates) is kept.
-
-## Before you switch: keep your posters
-
-The poster keeper is a command inside the Episodarr container. It saves every show and season poster in a
-library before the switch and puts the hand-picked ones back afterwards. It needs your Plex address and token
-for that run only; they aren't stored anywhere.
-
-1. Give it your Plex token without it landing in your shell history (Plex's support article "Finding an
-   authentication token / X-Plex-Token" shows how to find it). Type this and press Enter:
-   ```
-   read -rs PLEX_TOKEN; export PLEX_TOKEN
-   ```
-   It shows nothing, not even a prompt: it is waiting for the token. Paste it (it stays hidden) and press Enter.
-   To check it worked without showing it, `echo ${#PLEX_TOKEN}` should print a number (the token's length),
-   not `0`.
-2. Save the posters (this only reads from Plex):
-   ```
-   docker exec -e PLEX_URL=http://host.docker.internal:32400 -e PLEX_TOKEN episodarr python -m episodarr posters save --library "TV Shows"
-   ```
-   Use your library's name. If Plex runs on another machine, use its address, for example
-   `PLEX_URL=http://192.168.1.50:32400`. `-e PLEX_TOKEN` with no value passes the token you typed in step 1.
-   The pictures and a list (`posters.json`) go to `data/posters/<library>/<date-time>/` next to your
-   `docker-compose.yml` (the library name in lower case, with `-` for spaces, for example `data/posters/tv-shows`).
-3. Switch the library's agent in Plex Web. The agent belongs to the whole library, not to each show:
-   - Hover over the library in the sidebar, click its **...** menu, choose **Edit Library**, open **Advanced**,
-     set **Agent** to your Episodarr agent (for example "Episodarr + Plex") and click **Save Changes**.
-   - Then refresh it: the library's **...** menu > **Refresh All Metadata**. Wait until Plex has finished: the
-     activity icon at the top right of Plex Web lists no more "Updating Metadata" items. Plex keeps updating
-     shows for a while after the library itself stops showing as refreshing.
-4. Put the posters back, in two runs. First a **dry run**, which only lists what it would put back and changes
-   nothing:
-   ```
-   docker exec -e PLEX_URL=http://host.docker.internal:32400 -e PLEX_TOKEN episodarr python -m episodarr posters restore --library "TV Shows" --dry-run
-   ```
-   If the list looks right, the **real run** (the same command without `--dry-run`) puts them back:
-   ```
-   docker exec -e PLEX_URL=http://host.docker.internal:32400 -e PLEX_TOKEN episodarr python -m episodarr posters restore --library "TV Shows"
-   ```
-   If you opened a new terminal since step 1, do step 1 again first.
-   It finds each show again by its TheTVDB id (or title and year), uploads the saved poster where the current
-   one differs or is broken, and locks it. It ends with counts: changed, already the same, not found, left alone, failed.
-   Running it again is safe; the second run changes nothing.
-
-Tested on Plex Media Server 1.43.5 (switching to Episodarr and back): every hand-picked season poster was lost
-(some showed the show's poster, some no picture at all), hand-picked show posters were kept unless they had been
-uploaded, and `restore` put every one back exactly as saved. Switching back the other way can lose show posters
-too; `restore` fixes that the same way. Between the switch and the restore, expect blank or wrong posters on
-those shows and seasons.
-
-Options:
-
-- `--all`: also put back posters you never chose by hand, so the library looks exactly as it did before.
+- `--all`: restore every saved poster that changed, not just the ones you had chosen by hand.
 - `--from /data/posters/<library>/<date-time>`: use an older save instead of the newest.
 - `--dry-run`: works with every action and changes nothing.
 
-### Your saved posters: how long to keep them
+#### Saved posters
 
-Each `save` makes a new folder in `data/posters/<library>/`, named by date and time. It holds a copy of every
-show and season poster in the library, typically 100 to 500 KB each: a library of 400 shows and 1,400 seasons
-came to about 800 MB. The files belong to your user (`PUID`), so you can look at, copy or delete them like any
-other files.
+Each `save` makes a new folder in `data/posters/<library>/`, named by date and time, with a copy of every show and
+season poster: typically 100 to 500 KB each, about 800 MB for a library of 400 shows and 1,400 seasons. The
+files belong to your user (`PUID`).
 
-- **Keep the save for a while after switching.** It is your way back: if you switch the library back to its old
-  agent, some posters are lost again, and `restore` with the same save puts them back. A couple of weeks is
-  usually enough to be sure you're staying.
-- **A save is a snapshot of the moment you made it.** Posters you change after the switch aren't in it, and
-  `restore` puts back the saved picture wherever the current one differs, so an old save would undo your newer
-  choices. Run `restore --dry-run` first and read the list. Before any later switch, make a fresh save rather
-  than using an old one.
-- **Delete it once you're sure.** In the folder with your `docker-compose.yml`, list your saves:
-  ```
-  ls data/posters/tv-shows
-  ```
-  Delete one save by its folder name:
-  ```
-  rm -r data/posters/tv-shows/<date-time>
-  ```
-  Or delete every save at once:
-  ```
-  rm -r data/posters
-  ```
-  Episodarr itself never needs them; they're only for the poster keeper. Leave the rest of `data` alone: it
-  holds the TMDB cache.
+- **Keep a save for a while after switching.** It is your way back: switching back loses some posters again,
+  and `restore` with the same save puts them back. A couple of weeks is usually enough.
+- **A save is a snapshot.** Posters you change after the switch aren't in it, and `restore` puts back the saved
+  picture wherever the current one differs, so an old save would undo newer choices. Run `restore --dry-run`
+  first, and make a fresh save before any later switch.
+- **Delete it once you're sure,** in the folder with your `docker-compose.yml`: list saves with
+  `ls data/posters/tv-shows`, delete one with `rm -r data/posters/tv-shows/<date-time>`, or all of them with
+  `rm -r data/posters`. Leave the rest of `data` alone: it holds the TMDB cache.
 
-## How it handles odd cases
+### How it handles odd cases
 
 - **Episodes TMDB doesn't have** (for example Arrested Development's "Season 4 Remix" specials): shown normally,
   with Sonarr's titles and summaries.
-- **Shows numbered differently on TMDB**: Sonarr's numbers win, always.
-- **Two episodes in one file**: Plex shows the file under the first episode, as it always does.
-- **Episodarr is down**: Plex keeps what it already has. New episodes get their details once it's back.
-- **Sonarr is down**: Episodarr tells Plex to try again later, so nothing already stored is replaced.
-- **Shows Sonarr doesn't manage**: Episodarr gets everything from Sonarr, so it can't match a show Sonarr doesn't
-  have (it looks a show up by its folder, then by its title and year). In a switched library such a show can end
-  up without a poster, summary or episode titles. Before switching, check that every show folder in the library
-  is in Sonarr, and add any that aren't. If a folder is a second copy of a show Sonarr does manage (for example a
-  colour and a black-and-white version in separate folders), use Plex's **Fix Match** on it and pick the show
-  Episodarr offers; lock its title (Edit > Title) if you want to tell the two copies apart.
-- **Episodes Sonarr doesn't list** (an extra special or bonus file Sonarr has no episode for): Episodarr has no
-  details to give them, so they may show as "Episode N" with no summary. Add the episode in Sonarr if it should
-  have them.
+- **Shows numbered differently on TMDB:** Sonarr's numbers win, always.
+- **Two episodes in one file:** Plex shows the file under the first episode, as it always does.
+- **Episodarr is down:** Plex keeps what it already has. New episodes get their details once it's back.
+- **Sonarr is down:** Episodarr tells Plex to try again later, so nothing already stored is replaced.
+- **Shows Sonarr doesn't manage:** Episodarr finds shows by their folder, then by title and year, so it can't
+  match a show Sonarr doesn't have. An existing one keeps the details it has; a new one gets none. Add it to
+  Sonarr.
+- **Episodes Sonarr doesn't list** (an extra special or bonus file): Episodarr has no details for them, so they
+  may show as "Episode N" with no summary. Add the episode in Sonarr if it should have them.
 
-## Known limits
+### Known limits
 
-- TV libraries only (see "TV libraries only" above). English only.
+- TV libraries only. English only.
+- Where TheTVDB and TMDB both only have "Episode N" for an episode, that's what Plex shows, even if Plex Series
+  had a real title from Plex's own data.
 - Where Episodarr has no picture for an episode, Plex may use one from Plex Series, which picks it by TMDB's
   numbering. On a show numbered differently, that picture could belong to another episode. Titles, summaries and
   which file plays are never affected.
