@@ -50,13 +50,14 @@ jobs:
         run: |
           # Made-up settings and no Sonarr: Episodarr must still start, answer
           # Plex's description request, report Sonarr as unreachable on
-          # /health, and write to a fresh named volume (the bug a ./data bind
-          # mount caused on fresh installs).
-          docker volume create episodarr-ci-data
+          # /health, and own a ./data folder that doesn't exist yet (Docker
+          # creates it as root) through PUID/PGID, never running as root.
+          mkdir -p "$RUNNER_TEMP/install"
           docker run -d --name episodarr-ci -p 8790:8790 \
             -e SONARR_URL=http://sonarr.invalid:8989 \
             -e SONARR_API_KEY=ci-made-up-key \
-            -v episodarr-ci-data:/data \
+            -e PUID=1234 -e PGID=2345 \
+            -v "$RUNNER_TEMP/install/data":/data \
             episodarr:ci
           for i in $(seq 1 30); do
             curl -fs http://localhost:8790/ >/dev/null && break
@@ -64,11 +65,21 @@ jobs:
           done
           curl -fs http://localhost:8790/ | grep -q '"identifier"'
           test "$(curl -s -o /dev/null -w '%{http_code}' http://localhost:8790/health)" = 503
+          test "$(stat -c '%u:%g' "$RUNNER_TEMP/install/data")" = "1234:2345"
+          test "$(docker exec episodarr-ci stat -c '%u' /proc/1)" = 1234   # the server runs as PUID
           docker exec episodarr-ci python -m episodarr check
           # The poster keeper is installed and stops cleanly without Plex details (exit 1 is expected).
           out="$(docker exec episodarr-ci python -m episodarr posters save --library "TV Shows" || true)"
           grep -q "PLEX_URL is not set" <<< "$out"
+          # Commands run with docker exec write files as PUID:PGID, not root.
+          docker exec episodarr-ci python -c "import episodarr.__main__ as m; m.run_as_owner(); open('/data/exec-test', 'w').close()"
+          test "$(stat -c '%u:%g' "$RUNNER_TEMP/install/data/exec-test")" = "1234:2345"
           test "$(docker inspect -f '{{.State.Restarting}} {{.RestartCount}}' episodarr-ci)" = "false 0"
+
+      - name: Refuse PUID 0
+        run: |
+          out="$(docker run --rm -e SONARR_URL=http://x.invalid -e SONARR_API_KEY=k -e PUID=0 episodarr:ci 2>&1 || true)"
+          grep -q "must not be 0" <<< "$out"
 
       - name: Show the log if anything failed
         if: failure()

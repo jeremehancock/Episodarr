@@ -14,12 +14,11 @@ services:
       SONARR_API_KEY: ${SONARR_API_KEY:?set SONARR_API_KEY (Sonarr > Settings > General > API Key)}
       TMDB_API_KEY: ${TMDB_API_KEY:-}    # optional: fills missing titles, summaries and pictures
       LOG_LEVEL: info
+      PUID: "1000"                       # your user id (id -u); the data folder will belong to it
+      PGID: "1000"                       # your group id (id -g)
     volumes:
-      - episodarr-data:/data             # TMDB cache and saved posters (Docker creates it with the right owner)
+      - ./data:/data                     # TMDB cache and saved posters, in a data folder next to this file
     # If Sonarr runs on the same machine outside this compose file, this lets
     # SONARR_URL=http://host.docker.internal:8989 reach it.
     extra_hosts:
       - "host.docker.internal:host-gateway"
-
-volumes:
-  episodarr-data:

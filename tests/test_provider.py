@@ -217,7 +217,7 @@ def test_check_refuses_a_data_folder_it_cannot_write(monkeypatch, capsys, tmp_pa
     finally:
         locked.chmod(0o755)
     err = capsys.readouterr().err
-    assert "can't write to its data folder" in err and "episodarr-data:/data" in err
+    assert "can't write to its data folder" in err and "PUID and PGID" in err
 
 
 def test_season_images_offer_tmdb_posters_after_thetvdb(env):
@@ -237,3 +237,27 @@ def test_season_images_survive_tmdb_down(env):
     env.tmdb_http.down = True
     pics = env.get("/library/metadata/tvdb-79168-s1/images").get_json()["MediaContainer"]["Image"]
     assert len(pics) == 1
+
+
+def test_exec_commands_switch_from_root_to_puid():
+    """docker exec runs as root; files must belong to PUID:PGID like the data folder."""
+    from episodarr.__main__ import run_as_owner
+    calls = []
+    run_as_owner({"PUID": "1001", "PGID": "1002"}, getuid=lambda: 0, setgid=lambda g: calls.append(("gid", g)),
+                 setuid=lambda u: calls.append(("uid", u)), setgroups=lambda g: calls.append(("groups", g)))
+    assert calls == [("groups", []), ("gid", 1002), ("uid", 1001)]  # groups and gid first, uid last
+
+
+def test_exec_commands_default_owner_and_not_root(monkeypatch):
+    from episodarr.__main__ import run_as_owner
+    calls = []
+    record = dict(setgid=lambda g: calls.append(g), setuid=lambda u: calls.append(u), setgroups=lambda g: None)
+    run_as_owner({}, getuid=lambda: 0, **record)
+    assert calls == [1000, 1000]
+    calls.clear()
+    run_as_owner({"PUID": "1001"}, getuid=lambda: 1000, **record)  # already a normal user: nothing to do
+    assert calls == []
+    with pytest.raises(SystemExit):
+        run_as_owner({"PUID": "0"}, getuid=lambda: 0, **record)
+    with pytest.raises(SystemExit):
+        run_as_owner({"PUID": "abc"}, getuid=lambda: 0, **record)

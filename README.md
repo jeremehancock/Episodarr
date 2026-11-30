@@ -60,15 +60,16 @@ Episodarr comes as a ready-made Docker image, `bozodev/episodarr`. You don't nee
          SONARR_API_KEY: ${SONARR_API_KEY:?set SONARR_API_KEY (Sonarr > Settings > General > API Key)}
          TMDB_API_KEY: ${TMDB_API_KEY:-}    # optional: fills missing titles, summaries and pictures
          LOG_LEVEL: info
+         PUID: "1000"                       # your user id (run: id -u)
+         PGID: "1000"                       # your group id (run: id -g)
        volumes:
-         - episodarr-data:/data             # TMDB cache and saved posters
+         - ./data:/data                     # TMDB cache and saved posters, in a data folder here
        # Lets SONARR_URL=http://host.docker.internal:8989 reach a Sonarr on this same machine.
        extra_hosts:
          - "host.docker.internal:host-gateway"
-
-   volumes:
-     episodarr-data:
    ```
+   Set `PUID` and `PGID` to what `id -u` and `id -g` print for you. Episodarr makes its `data` folder belong to
+   that user, so you can open, back up and delete what's in it like any other folder. It never runs as root.
 3. Create a file called `.env` next to it with your values:
    ```
    SONARR_URL=http://192.168.1.50:8989
@@ -104,6 +105,34 @@ Watchtower) work too.
 To build the image yourself instead, clone this repository, copy `docker-compose.example.yml` to
 `docker-compose.yml` and `.env.example` to `.env`, fill in `.env`, and run `docker compose up -d --build`.
 
+**Installed before version 0.2.0?** Early installs kept their data in a Docker volume called `episodarr-data`
+instead of a `data` folder. To move it into the folder (your TMDB cache and poster saves come along), in the
+folder with your `docker-compose.yml`:
+
+1. Stop Episodarr:
+   ```
+   docker compose down
+   ```
+2. Find the volume's full name (it starts with your folder's name, for example `episodarr_episodarr-data`):
+   ```
+   docker volume ls
+   ```
+3. Copy its contents into a `data` folder (replace the volume name with yours):
+   ```
+   docker run --rm --entrypoint cp -v episodarr_episodarr-data:/from -v "$PWD/data":/to bozodev/episodarr:latest -a /from/. /to/
+   ```
+4. Change `docker-compose.yml` to match the one in Setup: the `PUID` and `PGID` lines, `- ./data:/data` under
+   `volumes:`, and no `volumes:` section at the bottom.
+5. Start the new version:
+   ```
+   docker compose pull
+   docker compose up -d
+   ```
+6. Check `/health` says `"status": "ok"` and your saves are in `data/posters`. Then remove the old volume:
+   ```
+   docker volume rm episodarr_episodarr-data
+   ```
+
 ## Settings
 
 | Setting | Needed | What it is |
@@ -114,6 +143,7 @@ To build the image yourself instead, clone this repository, copy `docker-compose
 | `PORT` | no | Port inside the container, default `8790` |
 | `LOG_LEVEL` | no | `debug`, `info` (default), `warning` or `error` |
 | `CACHE_DIR` | no | Where TMDB answers are kept for 7 days, default `/data` in the container |
+| `PUID`, `PGID` | no | The user and group Episodarr runs as and that owns its `data` folder, default `1000` (use `id -u` and `id -g`) |
 
 Keys never appear in the log, on the health page or on the report.
 
@@ -175,9 +205,8 @@ for that run only; they aren't stored anywhere.
    ```
    Use your library's name. If Plex runs on another machine, use its address, for example
    `PLEX_URL=http://192.168.1.50:32400`. `-e PLEX_TOKEN` with no value passes the token you typed in step 1.
-   The pictures and a list (`posters.json`) are kept in Episodarr's data volume, in
-   `/data/posters/<library>/<date-time>/` inside the container. To see your saves:
-   `docker exec episodarr ls /data/posters/tv-shows` (the library name in lower case, with `-` for spaces).
+   The pictures and a list (`posters.json`) go to `data/posters/<library>/<date-time>/` next to your
+   `docker-compose.yml` (the library name in lower case, with `-` for spaces, for example `data/posters/tv-shows`).
 3. Switch the library's agent in Plex Web. The agent belongs to the whole library, not to each show:
    - Hover over the library in the sidebar, click its **...** menu, choose **Edit Library**, open **Advanced**,
      set **Agent** to your Episodarr agent (for example "Episodarr + Plex") and click **Save Changes**.
@@ -212,9 +241,10 @@ Options:
 
 ### Your saved posters: how long to keep them
 
-Each `save` makes a new folder inside Episodarr's data volume (`episodarr-data`), named by date and time. It
-holds a copy of every show and season poster in the library, typically 100 to 500 KB each: a library of 400
-shows and 1,400 seasons came to about 800 MB.
+Each `save` makes a new folder in `data/posters/<library>/`, named by date and time. It holds a copy of every
+show and season poster in the library, typically 100 to 500 KB each: a library of 400 shows and 1,400 seasons
+came to about 800 MB. The files belong to your user (`PUID`), so you can look at, copy or delete them like any
+other files.
 
 - **Keep the save for a while after switching.** It is your way back: if you switch the library back to its old
   agent, some posters are lost again, and `restore` with the same save puts them back. A couple of weeks is
@@ -223,21 +253,20 @@ shows and 1,400 seasons came to about 800 MB.
   `restore` puts back the saved picture wherever the current one differs, so an old save would undo your newer
   choices. Run `restore --dry-run` first and read the list. Before any later switch, make a fresh save rather
   than using an old one.
-- **Delete it once you're sure.** List your saves (use your library's folder name, as in step 2):
+- **Delete it once you're sure.** In the folder with your `docker-compose.yml`, list your saves:
   ```
-  docker exec episodarr ls /data/posters/tv-shows
+  ls data/posters/tv-shows
   ```
   Delete one save by its folder name:
   ```
-  docker exec episodarr rm -r /data/posters/tv-shows/<date-time>
+  rm -r data/posters/tv-shows/<date-time>
   ```
   Or delete every save at once:
   ```
-  docker exec episodarr sh -c 'rm -r /data/posters/*'
+  rm -r data/posters
   ```
-  Episodarr itself never needs them; they're only for the poster keeper.
-- Removing Episodarr's data volume (for example `docker compose down -v`) deletes the saves too, along with the
-  TMDB cache.
+  Episodarr itself never needs them; they're only for the poster keeper. Leave the rest of `data` alone: it
+  holds the TMDB cache.
 
 ## How it handles odd cases
 
