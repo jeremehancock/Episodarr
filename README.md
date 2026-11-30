@@ -39,26 +39,47 @@ Episodarr gives Plex TheTVDB's numbering, read straight from your Sonarr. You do
 
 ## Setup
 
-1. Get the code and go into the folder:
+Episodarr comes as a ready-made Docker image, `bozodev/episodarr`. You don't need to download the code.
+
+1. Make a folder for it and go into it:
    ```
-   git clone https://github.com/jeremehancock/Episodarr.git
-   cd Episodarr
+   mkdir episodarr
+   cd episodarr
    ```
-2. Make your own copies of the example files:
+2. Create a file called `docker-compose.yml` in that folder with this in it:
+   ```yaml
+   services:
+     episodarr:
+       image: bozodev/episodarr:latest
+       container_name: episodarr
+       restart: unless-stopped
+       ports:
+         - "8790:8790"
+       environment:
+         SONARR_URL: ${SONARR_URL:?set SONARR_URL, for example http://192.168.1.50:8989}
+         SONARR_API_KEY: ${SONARR_API_KEY:?set SONARR_API_KEY (Sonarr > Settings > General > API Key)}
+         TMDB_API_KEY: ${TMDB_API_KEY:-}    # optional: fills missing titles, summaries and pictures
+         LOG_LEVEL: info
+       volumes:
+         - episodarr-data:/data             # TMDB cache and saved posters
+       # Lets SONARR_URL=http://host.docker.internal:8989 reach a Sonarr on this same machine.
+       extra_hosts:
+         - "host.docker.internal:host-gateway"
+
+   volumes:
+     episodarr-data:
    ```
-   cp docker-compose.example.yml docker-compose.yml
-   cp .env.example .env
-   ```
-3. Put your values in `.env`:
+3. Create a file called `.env` next to it with your values:
    ```
    SONARR_URL=http://192.168.1.50:8989
    SONARR_API_KEY=your-sonarr-api-key
    TMDB_API_KEY=your-tmdb-api-key
    ```
    If Sonarr runs on the same machine as Episodarr, `SONARR_URL=http://host.docker.internal:8989` works.
-4. Build and start it:
+   Leave `TMDB_API_KEY=` empty if you don't have one.
+4. Start it:
    ```
-   docker compose up -d --build
+   docker compose up -d
    ```
 5. Check it: open `http://<this machine>:8790/health`. It should say `"status": "ok"`, with Sonarr's version and
    TMDB's state.
@@ -69,6 +90,19 @@ If a setting is missing or wrong, the container stops and its log says which one
 **Keep port 8790 on your home network.** Plex can't send a login to a provider, so Episodarr has none. It only
 answers read-only requests (show and episode details, `/health`, `/report`), but don't forward the port to the
 internet or put it behind a public reverse proxy.
+
+## Updating
+
+In the folder with your `docker-compose.yml`:
+```
+docker compose pull
+docker compose up -d
+```
+Your settings, TMDB cache and saved posters are kept. Tools that update containers automatically (such as
+Watchtower) work too.
+
+To build the image yourself instead, clone this repository, copy `docker-compose.example.yml` to
+`docker-compose.yml` and `.env.example` to `.env`, fill in `.env`, and run `docker compose up -d --build`.
 
 ## Settings
 

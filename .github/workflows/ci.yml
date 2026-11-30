@@ -1,0 +1,75 @@
+name: CI
+
+# Push-only: every pushed commit is tested once, on any branch. The Docker
+# publish workflow waits for this run and publishes nothing if it fails.
+on:
+  push:
+    branches: ['**']
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    name: Tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: '3.13'
+
+      - name: Install
+        run: pip install '.[test]'
+
+      - name: Run the tests
+        run: python -m pytest -q
+
+  docker:
+    name: Build image · Smoke test (${{ matrix.arch }})
+    # Every architecture we publish, each on its own hardware, so a fault on
+    # one of them can't hide behind the other.
+    runs-on: ${{ matrix.runner }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - arch: amd64
+            runner: ubuntu-latest
+          - arch: arm64
+            runner: ubuntu-24.04-arm
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Build image
+        run: docker build -t episodarr:ci .
+
+      - name: Start it the way the README does and probe it
+        run: |
+          # Made-up settings and no Sonarr: Episodarr must still start, answer
+          # Plex's description request, report Sonarr as unreachable on
+          # /health, and write to a fresh named volume (the bug a ./data bind
+          # mount caused on fresh installs).
+          docker volume create episodarr-ci-data
+          docker run -d --name episodarr-ci -p 8790:8790 \
+            -e SONARR_URL=http://sonarr.invalid:8989 \
+            -e SONARR_API_KEY=ci-made-up-key \
+            -v episodarr-ci-data:/data \
+            episodarr:ci
+          for i in $(seq 1 30); do
+            curl -fs http://localhost:8790/ >/dev/null && break
+            sleep 2
+          done
+          curl -fs http://localhost:8790/ | grep -q '"identifier"'
+          test "$(curl -s -o /dev/null -w '%{http_code}' http://localhost:8790/health)" = 503
+          docker exec episodarr-ci python -m episodarr check
+          # The poster keeper is installed and stops cleanly without Plex details (exit 1 is expected).
+          out="$(docker exec episodarr-ci python -m episodarr posters save --library "TV Shows" || true)"
+          grep -q "PLEX_URL is not set" <<< "$out"
+          test "$(docker inspect -f '{{.State.Restarting}} {{.RestartCount}}' episodarr-ci)" = "false 0"
+
+      - name: Show the log if anything failed
+        if: failure()
+        run: docker logs episodarr-ci || true

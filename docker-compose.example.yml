@@ -1,7 +1,9 @@
-# Copy this to docker-compose.yml and fill in your own values (or put them in a .env file next to it).
+# For building the image yourself from this repository. Most people use the docker-compose.yml in the README,
+# which pulls the ready-made image instead.
+# Copy this to docker-compose.yml and put your values in a .env file next to it (see .env.example).
 services:
   episodarr:
-    image: episodarr:local    # built from this folder: docker compose build
+    image: episodarr:local    # built from this folder by `docker compose up -d --build`
     build: .
     container_name: episodarr
     restart: unless-stopped
