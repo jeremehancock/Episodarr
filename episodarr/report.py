@@ -1,12 +1,150 @@
-"""The fill report: every title, summary and thumbnail filled from TMDB, and every
-season that was refused, with the evidence. Shown at /report. Never holds a key."""
+"""The fill report: every title, summary and thumbnail filled from TMDB, every season
+that was refused, and every episode left as it was, each with the evidence and a
+plain-English reason. Shown at /report. Never holds a key.
+
+Every item is in one of three groups:
+- problem: Episodarr couldn't do its job (TMDB unreachable or the key rejected);
+- worth a look: an episode Plex will still show with a placeholder title;
+- normal: everything else (a missing summary or picture, a season not trusted, specials).
+
+The report is kept in the data folder so a restart or an update doesn't empty it.
+"""
 from __future__ import annotations
 
+import json
+import logging
+import os
 import threading
 import time
+from datetime import date
 
-from .airdate import MatchResult
+from .airdate import MIN_AGREEMENT, MatchResult, SeasonVerdict, Why, _has_thumb
+from .titles import is_placeholder
 
+log = logging.getLogger("episodarr")
+
+PROBLEM, WORTH_A_LOOK, NORMAL = "problem", "worth a look", "normal"
+NEED = f"{MIN_AGREEMENT:.0%}"
+
+_NUMBERS = {2: "Two", 3: "Three", 4: "Four", 5: "Five", 6: "Six", 7: "Seven", 8: "Eight", 9: "Nine"}
+
+
+def nice_date(text: str | None) -> str:
+    """'2018-01-21' -> '21 January 2018'."""
+    try:
+        d = date.fromisoformat(text or "")
+    except ValueError:
+        return text or "an unknown date"
+    return f"{d.day} {d:%B %Y}"
+
+
+def _count(n: int) -> str:
+    return _NUMBERS.get(n, str(n))
+
+
+def _plural(n: int, one: str, many: str | None = None) -> str:
+    return f"{n} {one if n == 1 else (many or one + 's')}"
+
+
+# ------------------------------------------------------------------ wording
+
+def season_text(v: SeasonVerdict) -> str:
+    """Why a season wasn't trusted, in plain words."""
+    if v.season == 0:
+        return "Specials are never filled from TMDB, because the two sites often date them differently."
+    if v.check == "title":
+        differ = v.compared - v.agreed
+        return (f"TMDB and Sonarr disagree on {differ} of the {v.compared} titles they both have, so Episodarr "
+                f"doesn't trust TMDB's dates for this season (it needs {NEED} to agree).")
+    if v.check == "pattern":
+        return (f"Only {v.agreed} of the {v.candidates} episodes that matched by date follow one numbering pattern, "
+                f"so Episodarr doesn't trust the matches in this season (it needs {NEED}).")
+    if v.candidates == 0:
+        return "No episode in this season matched a TMDB episode by date, so there's nothing to check it against."
+    return (f"Only {_plural(v.candidates, 'episode')} in this season matched TMDB by date, too few to check "
+            f"that the season lines up.")
+
+
+def _trusted_text(v: SeasonVerdict) -> str:
+    if v.check == "title":
+        return f"{v.agreed} of the {v.compared} titles both sites have agree"
+    return f"{v.agreed} of the {v.candidates} date matches follow one numbering pattern"
+
+
+def _why_season(why: Why, seasons: dict) -> str:
+    v = seasons.get(why.facts.get("season"))
+    return f"Season {why.facts.get('season')} wasn't trusted. " + (season_text(v) if v else "")
+
+
+# One sentence for every kind of reason in airdate.py. A kind missing here fails a test.
+WORDING = {
+    "no_air_date": lambda w, s: "Sonarr has no air date for this episode, and Episodarr only matches by date.",
+    "sonarr_same_day": lambda w, s: (
+        f"{_count(w.facts['count'])} episodes aired on {nice_date(w.facts['date'])} (a double-episode night, "
+        f"for example), so the date can't tell them apart, and Episodarr doesn't guess which is which."),
+    "tmdb_same_day": lambda w, s: (
+        f"TMDB lists {w.facts['count']} episodes on {nice_date(w.facts['date'])}, so the date can't say which "
+        f"one this is."),
+    "tmdb_near_taken": lambda w, s: (
+        f"Nothing aired on {nice_date(w.facts['date'])} on TMDB, and the episodes a day either side are either "
+        f"more than one or already matched to other episodes."),
+    "tmdb_none_near": lambda w, s: (
+        f"TMDB has no episode within a day of {nice_date(w.facts['date'])}. It may be missing from TMDB, or TMDB "
+        f"has a different date for it."),
+    "tmdb_claimed_twice": lambda w, s: (
+        "One TMDB episode fits more than one of Sonarr's episodes, so Episodarr gave it to neither."),
+    "season_untrusted": _why_season,
+    "neighbour_no_match": lambda w, s: (
+        f"The episode next to it ({w.facts['neighbour']}) has no TMDB match, so Episodarr can't confirm the "
+        f"numbering lines up here."),
+    "neighbour_other_pattern": lambda w, s: (
+        f"Around this episode, TMDB numbers the episodes differently from Sonarr ({w.facts['neighbour']} lines up "
+        f"with a different TMDB episode), so the match may be shifted."),
+    "neighbour_title_differs": lambda w, s: (
+        f"The episode next to it ({w.facts['neighbour']}) has a different title on TMDB (\"{w.facts['sonarr_title']}\" "
+        f"in Sonarr, \"{w.facts['tmdb_title']}\" on TMDB), so the numbering may be shifted here."),
+    "no_known_neighbour": lambda w, s: (
+        "None of the episodes around it have a title both sites agree on, so there's nothing to confirm the match."),
+    "tmdb_nothing_better": lambda w, s: "TMDB has this episode, but it's missing the same things.",
+    "no_match": lambda w, s: "Episodarr found no TMDB episode for it.",
+}
+
+PLACEHOLDER_FIX = ("The title is missing on TheTVDB, where Sonarr gets it. Once someone adds it there, Sonarr "
+                   "picks it up and the next Plex refresh shows it.")
+
+
+def explain(why: Why | str, seasons: dict) -> str:
+    kind = getattr(why, "kind", None)
+    if kind in WORDING:
+        return WORDING[kind](why, seasons)
+    return str(why)
+
+
+def _missing(ep: dict) -> list[str]:
+    out = []
+    if is_placeholder(ep.get("title")):
+        out.append("title")
+    if not (ep.get("overview") or "").strip():
+        out.append("summary")
+    if not _has_thumb(ep):
+        out.append("picture")
+    return out
+
+
+def _and(words: list[str]) -> str:
+    return words[0] if len(words) == 1 else ", ".join(words[:-1]) + " and " + words[-1]
+
+
+def _fill_text(fill) -> str:
+    c = fill.evidence
+    got = [w for w, k in (("a title", "title"), ("a summary", "summary"), ("a picture", "thumb")) if getattr(fill, k)]
+    when = (f"aired the same day ({nice_date(c.date)})" if c.how == "same day"
+            else f"aired a day apart ({nice_date(c.date)} in Sonarr, {nice_date(c.tmdb_date)} on TMDB)")
+    return (f"Got {_and(got)} from TMDB's S{c.tmdb_season:02d}E{c.tmdb_episode:02d} "
+            f"\"{c.tmdb_title}\", which {when}.")
+
+
+# ------------------------------------------------------------------ one show
 
 def show_report(title: str, tvdb_id: int, episodes: list[dict], result: MatchResult) -> dict:
     by_id = {e["id"]: e for e in episodes}
@@ -24,9 +162,11 @@ def show_report(title: str, tvdb_id: int, episodes: list[dict], result: MatchRes
             "tmdb_date": c.tmdb_date,
             "how": c.how,
             "season_check": result.seasons[fill.season].reason,
+            "explanation": _fill_text(fill),
+            "season_explanation": "Season trusted: " + _trusted_text(result.seasons[fill.season]) + ".",
         })
     refused = [
-        {"season": v.season, "check": v.check, "reason": v.reason}
+        {"season": v.season, "check": v.check, "reason": v.reason, "group": NORMAL, "explanation": season_text(v)}
         for v in sorted(result.seasons.values(), key=lambda v: v.season)
         if not v.trusted
     ]
@@ -34,30 +174,139 @@ def show_report(title: str, tvdb_id: int, episodes: list[dict], result: MatchRes
     for sid, why in result.unmatched.items():
         ep = by_id.get(sid)
         if ep and ep.get("hasFile"):
-            not_filled.append({"episode": f"S{ep['seasonNumber']:02d}E{ep['episodeNumber']:02d}",
-                               "sonarr_title": ep.get("title") or "", "why": why})
+            missing = _missing(ep)
+            placeholder = "title" in missing
+            row = {
+                "episode": f"S{ep['seasonNumber']:02d}E{ep['episodeNumber']:02d}",
+                "sonarr_title": ep.get("title") or "",
+                "why": str(why),
+                "kind": getattr(why, "kind", "no_match"),
+                "missing": missing,
+                "group": WORTH_A_LOOK if placeholder else NORMAL,
+                "explanation": explain(why, result.seasons),
+            }
+            if placeholder:
+                row["plex_shows"] = (ep.get("title") or "").strip() or f"Episode {ep['episodeNumber']}"
+                row["fix"] = PLACEHOLDER_FIX
+            not_filled.append(row)
     not_filled.sort(key=lambda r: r["episode"])
+    worth = sum(r["group"] == WORTH_A_LOOK for r in not_filled)
     return {
         "show": title,
         "tvdb_id": tvdb_id,
         "fills": fills,
         "refused_seasons": refused,
         "not_filled": not_filled,
-        "counts": {"filled": len(fills), "not_filled": len(not_filled), "refused_seasons": len(refused)},
+        "problem": None,
+        "counts": {"filled": len(fills), "not_filled": len(not_filled), "refused_seasons": len(refused),
+                   "worth_a_look": worth, "normal": len(not_filled) - worth},
     }
 
 
-class ReportStore:
-    """The latest report for each show, kept while the provider runs."""
+# ------------------------------------------------------------------ the whole page
 
-    def __init__(self, clock=time.time):
+def overview(reports: list[dict], tmdb_on: bool = True) -> dict:
+    """The answer to "does anything need my attention?", for the top of the page."""
+    problems = [r for r in reports if r.get("problem")]
+    worth = sum((r.get("counts") or {}).get("worth_a_look", 0) for r in reports)
+    filled = sum((r.get("counts") or {}).get("filled", 0) for r in reports)
+    normal = sum((r.get("counts") or {}).get("normal", 0) for r in reports)
+    seasons = sum((r.get("counts") or {}).get("refused_seasons", 0) for r in reports)
+    if problems:
+        headline = f"{_plural(len(problems), 'problem')} {'needs' if len(problems) == 1 else 'need'} your attention."
+        status = PROBLEM
+    elif worth:
+        headline = (f"Nothing is broken. {_plural(worth, 'episode')} {'is' if worth == 1 else 'are'} worth a look: "
+                    f"Plex will still show a placeholder title for {'it' if worth == 1 else 'them'}.")
+        status = WORTH_A_LOOK
+    else:
+        headline = "Nothing needs your attention."
+        status = NORMAL
+    lines = []
+    if not tmdb_on:
+        lines.append("TMDB isn't set up (no TMDB_API_KEY), so Episodarr isn't filling anything. That's fine if you "
+                     "only want Sonarr's data.")
+    elif not reports:
+        lines.append("No show has been checked yet. Shows appear here after Plex refreshes them.")
+    else:
+        lines.append(f"{_plural(filled, 'episode')} filled from TMDB.")
+        if normal:
+            lines.append(f"{_plural(normal, 'episode')} left as {'it was' if normal == 1 else 'they were'}, because "
+                         f"the match wasn't certain or TMDB had nothing to add. That's normal: a wrong title is worse "
+                         f"than a missing one.")
+        if seasons:
+            lines.append(f"{_plural(seasons, 'season')} not trusted, so nothing in {'it was' if seasons == 1 else 'them was'} "
+                         f"filled. Also normal; the reasons are below.")
+    return {"status": status, "headline": headline, "lines": lines, "shows": len(reports),
+            "problems": len(problems), "worth_a_look": worth, "filled": filled, "normal": normal,
+            "refused_seasons": seasons}
+
+
+# ------------------------------------------------------------------ keeping it
+
+class ReportStore:
+    """The latest report for each show, saved in the data folder (when given a path)
+    so a restart or an update doesn't empty it."""
+
+    def __init__(self, path: str | None = None, clock=time.time):
         self._reports: dict[int, dict] = {}
         self._lock = threading.Lock()
         self._clock = clock
+        self._path = path
+        if path:
+            self._load()
+
+    def _load(self) -> None:
+        if not os.path.exists(self._path):
+            return
+        try:
+            with open(self._path, encoding="utf-8") as handle:
+                data = json.load(handle)
+            self._reports = {int(r["tvdb_id"]): r for r in data["shows"]}
+        except (OSError, ValueError, KeyError, TypeError):
+            self._reports = {}
+            try:
+                os.replace(self._path, self._path + ".bad")
+            except OSError:
+                pass
+            log.warning("The saved fill report couldn't be read, so it starts empty (the old file is kept as %s).",
+                        os.path.basename(self._path) + ".bad")
+
+    def _write(self) -> None:
+        if not self._path:
+            return
+        tmp = self._path + ".tmp"
+        try:
+            with open(tmp, "w", encoding="utf-8") as handle:
+                json.dump({"shows": list(self._reports.values())}, handle)
+            os.replace(tmp, self._path)
+        except OSError as exc:
+            log.warning("Couldn't save the fill report: %s", exc)
 
     def save(self, report: dict) -> None:
         with self._lock:
-            self._reports[report["tvdb_id"]] = {**report, "updated": self._clock()}
+            self._reports[int(report["tvdb_id"])] = {**report, "problem": None, "updated": self._clock()}
+            self._write()
+
+    def problem(self, title: str, tvdb_id: int, message: str) -> None:
+        """TMDB failed for this show: keep its last good report, marked with the problem."""
+        with self._lock:
+            old = self._reports.get(int(tvdb_id))
+            base = old or {"show": title, "tvdb_id": int(tvdb_id), "fills": [], "refused_seasons": [],
+                           "not_filled": [], "counts": {}}
+            self._reports[int(tvdb_id)] = {**base, "show": title or base["show"], "problem": message,
+                                           "problem_at": self._clock(), "updated": base.get("updated"),
+                                           "group": PROBLEM}
+            self._write()
+
+    def keep_only(self, tvdb_ids: set[int]) -> None:
+        """Drop shows Sonarr no longer has."""
+        with self._lock:
+            gone = [k for k in self._reports if k not in tvdb_ids]
+            for k in gone:
+                del self._reports[k]
+            if gone:
+                self._write()
 
     def all(self) -> list[dict]:
         with self._lock:

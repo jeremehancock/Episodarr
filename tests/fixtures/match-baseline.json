@@ -1,0 +1,3346 @@
+{
+"2": {
+"fills": {},
+"seasons": {
+"0": [
+false,
+"none",
+"specials are never filled from TMDB (their dates are too unreliable)"
+],
+"1": [
+true,
+"title",
+"22 of 22 known titles agree (100%)"
+],
+"2": [
+true,
+"title",
+"16 of 16 known titles agree (100%)"
+],
+"3": [
+true,
+"title",
+"7 of 7 known titles agree (100%)"
+],
+"4": [
+false,
+"none",
+"only 0 date matches, too few to check"
+],
+"5": [
+false,
+"none",
+"only 0 date matches, too few to check"
+]
+},
+"unmatched": {
+"1": "no TMDB special episode within a day of 2013-05-03",
+"3": "no air date in Sonarr",
+"4": "no air date in Sonarr"
+}
+},
+"260": {
+"fills": {
+"30816": [
+"POM Wonderful v. Coca-Cola",
+null,
+null
+],
+"30817": [
+"Capital Punishment",
+null,
+null
+],
+"30818": [
+"Climate Change Denial",
+null,
+null
+],
+"30819": [
+"The Right to Be Forgotten",
+null,
+null
+],
+"30820": [
+"Net Neutrality",
+null,
+null
+],
+"30821": [
+"FIFA and the World Cup",
+null,
+null
+],
+"30822": [
+"Immigration Reform",
+null,
+null
+],
+"30823": [
+"Dr. Oz",
+null,
+null
+],
+"30824": [
+"Burwell v. Hobby Lobby",
+null,
+null
+],
+"30825": [
+"Income and Wealth Inequality",
+null,
+null
+],
+"30826": [
+"Incarceration in the United States",
+null,
+null
+],
+"30827": [
+"Nuclear Weapons and the United States",
+null,
+null
+],
+"30828": [
+"Native Advertising",
+null,
+null
+],
+"30829": [
+"Payday Loans",
+null,
+null
+],
+"30830": [
+"Shooting of Michael Brown and Police Militarization",
+null,
+null
+],
+"30831": [
+"Student Debt",
+null,
+null
+],
+"30832": [
+"Scottish Independence Referendum",
+null,
+null
+],
+"30833": [
+"United States Embargo Against Cuba, Miss America 2015",
+null,
+null
+],
+"30834": [
+"Drones",
+null,
+null
+],
+"30835": [
+"Civil Forfeiture",
+null,
+null
+],
+"30836": [
+"Military Translators",
+null,
+null
+],
+"30837": [
+"Sugar",
+null,
+null
+],
+"30838": [
+"State Legislatures and ALEC",
+null,
+null
+],
+"30839": [
+"The Lottery",
+null,
+null
+],
+"30840": [
+"Marketing to Doctors",
+null,
+null
+],
+"30841": [
+"Tobacco",
+null,
+null
+],
+"30842": [
+"Elected Judges",
+null,
+null
+],
+"30843": [
+"Infrastructure",
+null,
+null
+],
+"30844": [
+"U.S. Territories",
+null,
+null
+],
+"30845": [
+"The NCAA",
+null,
+null
+],
+"30846": [
+"Municipal Violations",
+null,
+null
+],
+"30847": [
+"Government Surveillance",
+null,
+null
+],
+"30848": [
+"The IRS",
+null,
+null
+],
+"30849": [
+"Patents",
+null,
+null
+],
+"30850": [
+"Fashion",
+null,
+null
+],
+"30851": [
+"Standardized Testing",
+null,
+null
+],
+"30852": [
+"Paid Family Leave",
+null,
+null
+],
+"30853": [
+"Chickens",
+null,
+null
+],
+"30854": [
+"FIFA II",
+null,
+null
+],
+"30855": [
+"Bail",
+null,
+null
+],
+"30856": [
+"Torture",
+null,
+null
+],
+"30857": [
+"The Internet",
+null,
+null
+],
+"30858": [
+"Transgender Rights",
+null,
+null
+],
+"30859": [
+"Stadiums",
+null,
+null
+],
+"30860": [
+"Food Waste",
+null,
+null
+],
+"30861": [
+"Mandatory Minimum Sentencing Laws",
+null,
+null
+],
+"30862": [
+"District of Columbia",
+null,
+null
+],
+"30863": [
+"Sex Education",
+null,
+null
+],
+"30864": [
+"Church",
+null,
+null
+],
+"30865": [
+"LGBT Discrimination",
+null,
+null
+],
+"30866": [
+"Public Defenders",
+null,
+null
+],
+"30867": [
+"Migrants and Refugees",
+null,
+null
+],
+"30868": [
+"Mental Health",
+null,
+null
+],
+"30869": [
+"North Dakota",
+null,
+null
+],
+"30870": [
+"Canada",
+null,
+null
+],
+"30871": [
+"Medicaid Gap",
+null,
+null
+],
+"30872": [
+"Prisoner Re-entry",
+null,
+null
+],
+"30873": [
+"Daily Fantasy Sports",
+null,
+null
+],
+"30874": [
+"Refugees & Pennies",
+null,
+null
+],
+"30875": [
+"Voting",
+null,
+null
+],
+"30876": [
+"Abortion Laws",
+null,
+null
+],
+"30877": [
+"Donald Trump",
+null,
+null
+],
+"30878": [
+"Special Districts",
+null,
+null
+],
+"30879": [
+"Encryption",
+null,
+null
+],
+"30880": [
+"Border Wall",
+null,
+null
+],
+"30881": [
+"Congressional Fundraising",
+null,
+null
+],
+"30882": [
+"Credit Reports",
+null,
+null
+],
+"30883": [
+"Lead",
+null,
+null
+],
+"30884": [
+"Puerto Rico",
+null,
+null
+],
+"30885": [
+"Scientific Studies",
+null,
+null
+],
+"30886": [
+"911",
+null,
+null
+],
+"30887": [
+"Primaries and Caucuses",
+null,
+null
+],
+"30888": [
+"Debt Buyers",
+null,
+null
+],
+"30889": [
+"Retirement Plans",
+null,
+null
+],
+"30890": [
+"Brexit",
+null,
+null
+],
+"30891": [
+"Doping",
+null,
+null
+],
+"30892": [
+"Republican National Convention",
+null,
+null
+],
+"30893": [
+"Democratic National Convention",
+null,
+null
+],
+"30894": [
+"Journalism",
+null,
+null
+],
+"30895": [
+"Auto Lending",
+null,
+null
+],
+"30896": [
+"Charter Schools",
+null,
+null
+],
+"30897": [
+"Scandals",
+null,
+null
+],
+"30898": [
+"Police Accountability",
+null,
+null
+],
+"30899": [
+"Guant\u00e1namo",
+null,
+null
+],
+"30900": [
+"Third Parties",
+null,
+null
+],
+"30901": [
+"Opioids",
+null,
+null
+],
+"30902": [
+"School Segregation",
+null,
+null
+],
+"30903": [
+"Multilevel Marketing",
+null,
+null
+],
+"30904": [
+"President-Elect Trump",
+null,
+null
+],
+"30905": [
+"Trump vs. Truth",
+null,
+null
+],
+"30906": [
+"Putin",
+null,
+null
+],
+"30907": [
+"Obamacare",
+null,
+null
+],
+"30908": [
+"Dalai Lama",
+null,
+null
+],
+"30909": [
+"American Health Care Act",
+null,
+null
+],
+"30910": [
+"Federal Budget",
+null,
+null
+],
+"30911": [
+"Marijuana",
+null,
+null
+],
+"30912": [
+"Gerrymandering",
+null,
+null
+],
+"30913": [
+"French Elections",
+null,
+null
+],
+"30914": [
+"Ivanka & Jared",
+null,
+null
+],
+"30915": [
+"Net Neutrality II",
+null,
+null
+],
+"30916": [
+"Dialysis",
+null,
+null
+],
+"30917": [
+"Stupid Watergate",
+null,
+null
+],
+"30918": [
+"Paris Agreement",
+null,
+null
+],
+"30919": [
+"Brexit II",
+null,
+null
+],
+"30920": [
+"Coal",
+null,
+null
+],
+"30921": [
+"Vaccines",
+null,
+null
+],
+"30922": [
+"Sinclair Broadcast Group",
+null,
+null
+],
+"30923": [
+"Alex Jones",
+null,
+null
+],
+"30924": [
+"Border Patrol",
+null,
+null
+],
+"30925": [
+"North Korea",
+null,
+null
+],
+"30926": [
+"Nuclear Waste",
+null,
+null
+],
+"30927": [
+"Joe Arpaio",
+null,
+null
+],
+"30928": [
+"Corporate Consolidation",
+null,
+null
+],
+"30929": [
+"Forensic Science",
+null,
+null
+],
+"30930": [
+"Confederacy",
+null,
+null
+],
+"30931": [
+"Equifax",
+null,
+null
+],
+"30932": [
+"Floods",
+null,
+null
+],
+"30933": [
+"Economic Development",
+null,
+null
+],
+"30934": [
+"The Trump Presidency",
+null,
+null
+],
+"30935": [
+"Trump vs. The World",
+null,
+null
+],
+"30936": [
+"Italian Election",
+null,
+null
+],
+"30937": [
+"NRA TV",
+null,
+null
+],
+"30938": [
+"Cryptocurrencies",
+null,
+null
+],
+"30939": [
+"Mike Pence",
+null,
+null
+],
+"30940": [
+"Immigration Courts",
+null,
+null
+],
+"30941": [
+"Crisis Pregnancy Centers",
+null,
+null
+],
+"30942": [
+"Corporate Taxes",
+null,
+null
+],
+"30943": [
+"Iran Deal",
+null,
+null
+],
+"30944": [
+"Rudy Giuliani",
+null,
+null
+],
+"30945": [
+"Venezuela",
+null,
+null
+],
+"30946": [
+"Drug Rehabilitation Clinics",
+null,
+null
+],
+"30947": [
+"Guardianship",
+null,
+null
+],
+"30948": [
+"Stupid Watergate II",
+null,
+null
+],
+"30949": [
+"Xi Jinping",
+null,
+null
+],
+"30950": [
+"Mexican Elections",
+null,
+null
+],
+"30951": [
+"Gene Editing",
+null,
+null
+],
+"30952": [
+"Workplace Sexual Harassment",
+null,
+null
+],
+"30953": [
+"Prosecutors",
+null,
+null
+],
+"30954": [
+"Astroturfing",
+null,
+null
+],
+"30955": [
+"Trade",
+null,
+null
+],
+"30956": [
+"Felony Disenfranchisement",
+null,
+null
+],
+"30957": [
+"Facebook",
+null,
+null
+],
+"30958": [
+"Brett Kavanaugh",
+null,
+null
+],
+"30959": [
+"Brazilian Elections",
+null,
+null
+],
+"30960": [
+"Saudi Arabia",
+null,
+null
+],
+"30961": [
+"State Attorneys General",
+null,
+null
+],
+"30962": [
+"Family Separation",
+null,
+null
+],
+"30963": [
+"Drain the Swamp",
+null,
+null
+],
+"30964": [
+"Authoritarianism",
+null,
+null
+],
+"30965": [
+"Brexit III",
+null,
+null
+],
+"30966": [
+"Psychics",
+null,
+null
+],
+"30967": [
+"Automation",
+null,
+null
+],
+"30968": [
+"Robocalls",
+null,
+null
+],
+"30969": [
+"Public Shaming",
+null,
+null
+],
+"30970": [
+"WWE",
+null,
+null
+],
+"30971": [
+"Mobile Homes",
+null,
+null
+],
+"30972": [
+"Opioids II",
+null,
+null
+],
+"30973": [
+"Mueller Report",
+null,
+null
+],
+"30974": [
+"Lethal Injections",
+null,
+null
+],
+"30975": [
+"Green New Deal",
+null,
+null
+],
+"30976": [
+"Death Investigations",
+null,
+null
+],
+"30977": [
+"Medical Devices",
+null,
+null
+],
+"30978": [
+"Equal Rights Amendment",
+null,
+null
+],
+"30979": [
+"Impeachment",
+null,
+null
+],
+"30980": [
+"Everest",
+null,
+null
+],
+"30981": [
+"Warehouses",
+null,
+null
+],
+"30982": [
+"Boris Johnson",
+null,
+null
+],
+"30983": [
+"Prison Labor",
+null,
+null
+],
+"30984": [
+"Gurbanguly Berdimuhamedov",
+null,
+null
+],
+"30985": [
+"Bias in Medicine",
+null,
+null
+],
+"30986": [
+"Filibuster",
+null,
+null
+],
+"30987": [
+"Legal Immigration",
+null,
+null
+],
+"30988": [
+"Compounding Pharmacies",
+null,
+null
+],
+"30989": [
+"One Child Policy",
+null,
+null
+],
+"30990": [
+"Weather",
+null,
+null
+],
+"30991": [
+"Trump & Syria",
+null,
+null
+],
+"30992": [
+"Voting Machines",
+null,
+null
+],
+"30993": [
+"SLAPP Suits",
+null,
+null
+],
+"30994": [
+"The Census",
+null,
+null
+],
+"30995": [
+"Medicare for All",
+null,
+null
+],
+"30996": [
+"Modi",
+null,
+null
+],
+"30997": [
+"Coronavirus",
+null,
+null
+],
+"30998": [
+"Sheriffs",
+null,
+null
+],
+"30999": [
+"Coronavirus II",
+null,
+null
+],
+"31000": [
+"Coronavirus III",
+null,
+null
+],
+"31001": [
+"One America News Network",
+null,
+null
+],
+"31002": [
+"Essential Workers",
+null,
+null
+],
+"31003": [
+"Coronavirus Misinformation",
+null,
+null
+],
+"31004": [
+"COVID-19 Testing",
+null,
+null
+],
+"31005": [
+"United States Postal Service",
+null,
+null
+],
+"31006": [
+"Coronavirus Impact on Sports",
+null,
+null
+],
+"31007": [
+"Postal Voting",
+null,
+null
+],
+"31008": [
+"Police",
+null,
+null
+],
+"31009": [
+"Facial Recognition",
+null,
+null
+],
+"31010": [
+"Prisons & Jails",
+null,
+null
+],
+"31011": [
+"Coronavirus IX: Evictions",
+null,
+null
+],
+"31012": [
+"Conspiracy Theories",
+null,
+null
+],
+"31013": [
+"Uighurs",
+null,
+null
+],
+"31014": [
+"U.S. History",
+null,
+null
+],
+"31015": [
+"Juries",
+null,
+null
+],
+"31016": [
+"Border Wall",
+null,
+null
+],
+"31017": [
+"RNC 2020 & Kenosha",
+null,
+null
+],
+"31018": [
+"Supreme Court",
+null,
+null
+],
+"31019": [
+"Election 2020",
+null,
+null
+],
+"31020": [
+"The World Health Organization",
+null,
+null
+],
+"31021": [
+"Asylum",
+null,
+null
+],
+"31022": [
+"Trump & the Coronavirus and William Barr",
+null,
+null
+],
+"31023": [
+"Election Results 2020",
+null,
+null
+],
+"31024": [
+"Trump & Election Results",
+null,
+null
+]
+},
+"seasons": {
+"0": [
+false,
+"none",
+"specials are never filled from TMDB (their dates are too unreliable)"
+],
+"1": [
+true,
+"pattern",
+"24 of 24 date matches follow one numbering pattern (100%)"
+],
+"10": [
+true,
+"title",
+"21 of 21 known titles agree (100%)"
+],
+"11": [
+true,
+"title",
+"30 of 30 known titles agree (100%)"
+],
+"12": [
+true,
+"title",
+"30 of 30 known titles agree (100%)"
+],
+"13": [
+true,
+"title",
+"30 of 30 known titles agree (100%)"
+],
+"2": [
+true,
+"pattern",
+"35 of 35 date matches follow one numbering pattern (100%)"
+],
+"3": [
+true,
+"pattern",
+"30 of 30 date matches follow one numbering pattern (100%)"
+],
+"4": [
+true,
+"pattern",
+"30 of 30 date matches follow one numbering pattern (100%)"
+],
+"5": [
+true,
+"pattern",
+"30 of 30 date matches follow one numbering pattern (100%)"
+],
+"6": [
+true,
+"pattern",
+"30 of 30 date matches follow one numbering pattern (100%)"
+],
+"7": [
+true,
+"pattern",
+"30 of 30 date matches follow one numbering pattern (100%)"
+],
+"8": [
+true,
+"title",
+"24 of 25 known titles agree (96%)"
+],
+"9": [
+true,
+"title",
+"30 of 30 known titles agree (100%)"
+]
+},
+"unmatched": {
+"30784": "season 0 not trusted: specials are never filled from TMDB (their dates are too unreliable)",
+"51666": "no TMDB special episode within a day of 2020-10-18",
+"51667": "no TMDB special episode within a day of 2026-04-23",
+"51694": "no TMDB special episode within a day of 2026-04-30",
+"51813": "no TMDB special episode within a day of 2026-05-14",
+"51814": "no TMDB special episode within a day of 2026-04-16",
+"52255": "no TMDB special episode within a day of 2026-05-21",
+"52315": "no TMDB special episode within a day of 2026-05-28",
+"52334": "no TMDB special episode within a day of 2026-06-04",
+"52433": "no TMDB special episode within a day of 2026-06-11",
+"52434": "no TMDB special episode within a day of 2026-06-18",
+"52435": "no TMDB special episode within a day of 2026-06-10",
+"52745": "no TMDB special episode within a day of 2026-06-25",
+"52746": "no TMDB special episode within a day of 2026-07-01"
+}
+},
+"283": {
+"fills": {
+"32404": [
+null,
+"The couples reunite at their final bonfire to make the most important decision of their lives.",
+null
+],
+"32405": [
+null,
+"The final bonfire continues",
+null
+],
+"32443": [
+null,
+"The couples attempt to remain composed as they watch their partners invite singles on dates.",
+null
+],
+"32444": [
+null,
+"The first bonfire has the couples on edge as they learn how hard it is to resist temptation.",
+null
+],
+"32445": [
+null,
+"A surprise elimination shakes things up in the houses as the couples dive deeper into the experience.",
+null
+],
+"32522": [
+null,
+"The temptation light keeps everyone on their toes, but it doesn't stop connections from growing.",
+null
+],
+"32523": [
+null,
+"Mark reveals another shocking twist as the couples anticipate video messages from their partners.",
+null
+]
+},
+"seasons": {
+"0": [
+false,
+"none",
+"specials are never filled from TMDB (their dates are too unreliable)"
+],
+"1": [
+true,
+"title",
+"11 of 11 known titles agree (100%)"
+],
+"2": [
+true,
+"title",
+"10 of 10 known titles agree (100%)"
+],
+"3": [
+true,
+"title",
+"10 of 10 known titles agree (100%)"
+],
+"4": [
+true,
+"title",
+"10 of 10 known titles agree (100%)"
+],
+"5": [
+true,
+"title",
+"9 of 9 known titles agree (100%)"
+],
+"6": [
+false,
+"none",
+"only 0 date matches, too few to check"
+],
+"7": [
+false,
+"none",
+"only 0 date matches, too few to check"
+]
+},
+"unmatched": {
+"32415": "neighbour S02E11 has no date match",
+"32416": "2 Sonarr regular episodes on 2019-12-19",
+"32429": "2 Sonarr regular episodes on 2021-04-27",
+"32439": "neighbour S04E11 has no date match",
+"32440": "2 Sonarr regular episodes on 2022-05-25",
+"32442": "TMDB has nothing better for this episode",
+"32519": "TMDB has nothing better for this episode",
+"32524": "neighbour S05E10 has no date match",
+"32525": "neighbour S05E10 has no date match",
+"32526": "2 TMDB regular episodes on 2023-08-16",
+"32527": "2 Sonarr regular episodes on 2023-08-23",
+"32528": "2 Sonarr regular episodes on 2023-08-23",
+"32642": "season 0 not trusted: specials are never filled from TMDB (their dates are too unreliable)"
+}
+},
+"294": {
+"fills": {
+"33263": [
+null,
+null,
+"https://image.tmdb.org/t/p/original/hn9Wxur1Y4s8esWI8w8VrNbSbz8.jpg"
+]
+},
+"seasons": {
+"0": [
+false,
+"none",
+"specials are never filled from TMDB (their dates are too unreliable)"
+],
+"1": [
+true,
+"title",
+"21 of 22 known titles agree (95%)"
+],
+"10": [
+true,
+"title",
+"16 of 16 known titles agree (100%)"
+],
+"2": [
+true,
+"title",
+"22 of 22 known titles agree (100%)"
+],
+"3": [
+true,
+"title",
+"25 of 25 known titles agree (100%)"
+],
+"4": [
+true,
+"title",
+"22 of 22 known titles agree (100%)"
+],
+"5": [
+true,
+"title",
+"22 of 22 known titles agree (100%)"
+],
+"6": [
+true,
+"title",
+"21 of 21 known titles agree (100%)"
+],
+"7": [
+true,
+"title",
+"20 of 20 known titles agree (100%)"
+],
+"8": [
+true,
+"title",
+"22 of 22 known titles agree (100%)"
+],
+"9": [
+true,
+"title",
+"22 of 22 known titles agree (100%)"
+]
+},
+"unmatched": {
+"33088": "season 0 not trusted: specials are never filled from TMDB (their dates are too unreliable)"
+}
+},
+"420": {
+"fills": {
+"45228": [
+null,
+"Gordon and Rebecca do the same work, but they go about it differently. When Rebecca tries to be more like Gordon, things do not go well for the big blue engine.",
+null
+]
+},
+"seasons": {
+"0": [
+false,
+"none",
+"specials are never filled from TMDB (their dates are too unreliable)"
+],
+"1": [
+false,
+"none",
+"only 0 date matches, too few to check"
+],
+"10": [
+false,
+"none",
+"only 0 date matches, too few to check"
+],
+"11": [
+false,
+"none",
+"only 0 date matches, too few to check"
+],
+"12": [
+true,
+"title",
+"20 of 20 known titles agree (100%)"
+],
+"13": [
+true,
+"title",
+"20 of 20 known titles agree (100%)"
+],
+"14": [
+true,
+"title",
+"20 of 20 known titles agree (100%)"
+],
+"15": [
+true,
+"title",
+"20 of 20 known titles agree (100%)"
+],
+"16": [
+true,
+"title",
+"20 of 20 known titles agree (100%)"
+],
+"17": [
+true,
+"title",
+"20 of 20 known titles agree (100%)"
+],
+"18": [
+true,
+"title",
+"24 of 24 known titles agree (100%)"
+],
+"19": [
+true,
+"title",
+"22 of 22 known titles agree (100%)"
+],
+"2": [
+false,
+"none",
+"only 0 date matches, too few to check"
+],
+"20": [
+true,
+"title",
+"28 of 28 known titles agree (100%)"
+],
+"21": [
+true,
+"title",
+"18 of 18 known titles agree (100%)"
+],
+"22": [
+true,
+"title",
+"26 of 26 known titles agree (100%)"
+],
+"23": [
+true,
+"title",
+"23 of 23 known titles agree (100%)"
+],
+"24": [
+true,
+"title",
+"22 of 22 known titles agree (100%)"
+],
+"3": [
+true,
+"title",
+"3 of 3 known titles agree (100%)"
+],
+"4": [
+false,
+"none",
+"only 0 date matches, too few to check"
+],
+"5": [
+false,
+"title",
+"2 of 14 known titles agree (14%), below 90%"
+],
+"6": [
+true,
+"title",
+"4 of 4 known titles agree (100%)"
+],
+"7": [
+false,
+"none",
+"only 0 date matches, too few to check"
+],
+"8": [
+false,
+"none",
+"only 0 date matches, too few to check"
+],
+"9": [
+false,
+"none",
+"only 0 date matches, too few to check"
+]
+},
+"unmatched": {
+"44410": "season 0 not trusted: specials are never filled from TMDB (their dates are too unreliable)",
+"44412": "season 0 not trusted: specials are never filled from TMDB (their dates are too unreliable)",
+"44415": "season 0 not trusted: specials are never filled from TMDB (their dates are too unreliable)",
+"44421": "no air date in Sonarr",
+"44422": "no air date in Sonarr",
+"44423": "no TMDB special episode within a day of 2004-08-01",
+"44424": "3 Sonarr special episodes on 2012-02-17",
+"44425": "4 Sonarr special episodes on 2009-01-06",
+"44431": "no air date in Sonarr",
+"44432": "no air date in Sonarr",
+"44433": "no air date in Sonarr",
+"44434": "2 Sonarr special episodes on 1998-02-17",
+"44435": "3 Sonarr special episodes on 2012-02-17",
+"44436": "3 Sonarr special episodes on 2012-02-17",
+"44437": "no air date in Sonarr",
+"44438": "no air date in Sonarr",
+"44439": "no air date in Sonarr",
+"44440": "no air date in Sonarr",
+"44441": "no air date in Sonarr",
+"44442": "no air date in Sonarr",
+"44443": "no air date in Sonarr",
+"44445": "no air date in Sonarr",
+"44446": "no air date in Sonarr",
+"44447": "no air date in Sonarr",
+"44448": "no air date in Sonarr",
+"44449": "no air date in Sonarr",
+"44450": "no air date in Sonarr",
+"44451": "2 Sonarr special episodes on 1998-05-10",
+"44452": "2 Sonarr special episodes on 1998-05-10",
+"44453": "no air date in Sonarr",
+"44454": "no air date in Sonarr",
+"44455": "no air date in Sonarr",
+"44456": "no air date in Sonarr",
+"44458": "no air date in Sonarr",
+"44459": "no air date in Sonarr",
+"44460": "no air date in Sonarr",
+"44461": "season 0 not trusted: specials are never filled from TMDB (their dates are too unreliable)",
+"44462": "season 0 not trusted: specials are never filled from TMDB (their dates are too unreliable)",
+"44463": "1 TMDB special episodes within a day of 2007-10-23, or taken",
+"44464": "no air date in Sonarr",
+"44466": "no air date in Sonarr",
+"44467": "no air date in Sonarr",
+"44468": "4 Sonarr special episodes on 2009-01-06",
+"44469": "no TMDB special episode within a day of 2007-08-07",
+"44470": "season 0 not trusted: specials are never filled from TMDB (their dates are too unreliable)",
+"44472": "4 Sonarr special episodes on 2009-01-06",
+"44473": "season 0 not trusted: specials are never filled from TMDB (their dates are too unreliable)",
+"44474": "2 Sonarr special episodes on 2014-04-08",
+"44475": "4 Sonarr special episodes on 2009-01-06",
+"44478": "no air date in Sonarr",
+"44479": "season 0 not trusted: specials are never filled from TMDB (their dates are too unreliable)",
+"44480": "no air date in Sonarr",
+"44481": "no air date in Sonarr",
+"44482": "season 0 not trusted: specials are never filled from TMDB (their dates are too unreliable)",
+"44483": "season 0 not trusted: specials are never filled from TMDB (their dates are too unreliable)",
+"44484": "season 0 not trusted: specials are never filled from TMDB (their dates are too unreliable)",
+"44485": "season 0 not trusted: specials are never filled from TMDB (their dates are too unreliable)",
+"44486": "season 0 not trusted: specials are never filled from TMDB (their dates are too unreliable)",
+"44487": "season 0 not trusted: specials are never filled from TMDB (their dates are too unreliable)",
+"44488": "season 0 not trusted: specials are never filled from TMDB (their dates are too unreliable)",
+"44490": "season 0 not trusted: specials are never filled from TMDB (their dates are too unreliable)",
+"44491": "2 Sonarr special episodes on 2004-10-26",
+"44492": "2 Sonarr special episodes on 2004-10-26",
+"44493": "no air date in Sonarr",
+"44494": "no air date in Sonarr",
+"44495": "no TMDB special episode within a day of 2006-05-16",
+"44496": "no air date in Sonarr",
+"44497": "no air date in Sonarr",
+"44498": "no TMDB special episode within a day of 2011-09-06",
+"44499": "no air date in Sonarr",
+"44500": "no air date in Sonarr",
+"44501": "no air date in Sonarr",
+"44502": "no air date in Sonarr",
+"44503": "no air date in Sonarr",
+"44504": "no air date in Sonarr",
+"44506": "no air date in Sonarr",
+"44507": "no TMDB special episode within a day of 2013-04-09",
+"44508": "no air date in Sonarr",
+"44509": "no air date in Sonarr",
+"44510": "no air date in Sonarr",
+"44511": "no air date in Sonarr",
+"44512": "no air date in Sonarr",
+"44514": "no air date in Sonarr",
+"44515": "no TMDB special episode within a day of 2014-10-01",
+"44516": "no air date in Sonarr",
+"44517": "no air date in Sonarr",
+"44519": "no TMDB special episode within a day of 2014-12-02",
+"44520": "no air date in Sonarr",
+"44521": "no air date in Sonarr",
+"44522": "season 0 not trusted: specials are never filled from TMDB (their dates are too unreliable)",
+"44523": "2 Sonarr special episodes on 2014-04-08",
+"44524": "2 Sonarr special episodes on 1998-02-17",
+"44525": "no air date in Sonarr",
+"44526": "no air date in Sonarr",
+"44527": "no air date in Sonarr",
+"44528": "no air date in Sonarr",
+"44529": "no air date in Sonarr",
+"44530": "no air date in Sonarr",
+"44531": "no air date in Sonarr",
+"44532": "no air date in Sonarr",
+"44533": "no air date in Sonarr",
+"44534": "no air date in Sonarr",
+"44535": "no air date in Sonarr",
+"44536": "no air date in Sonarr",
+"44537": "no air date in Sonarr",
+"44538": "no air date in Sonarr",
+"44539": "no air date in Sonarr",
+"44540": "no air date in Sonarr",
+"44541": "no air date in Sonarr",
+"44542": "no air date in Sonarr",
+"44543": "no air date in Sonarr",
+"44544": "no air date in Sonarr",
+"44545": "no air date in Sonarr",
+"44546": "no air date in Sonarr",
+"44547": "no air date in Sonarr",
+"44548": "no air date in Sonarr",
+"44549": "no TMDB special episode within a day of 2010-12-04",
+"44550": "no TMDB special episode within a day of 2010-12-18",
+"44551": "2 Sonarr special episodes on 2010-12-25",
+"44552": "no TMDB special episode within a day of 2011-01-01",
+"44553": "2 Sonarr special episodes on 2010-12-25",
+"44554": "no air date in Sonarr",
+"44555": "no TMDB special episode within a day of 2015-02-06",
+"44556": "no TMDB special episode within a day of 2015-02-17",
+"44557": "no air date in Sonarr",
+"44558": "no TMDB special episode within a day of 2014-10-28",
+"44559": "no air date in Sonarr",
+"44560": "no air date in Sonarr",
+"44561": "no air date in Sonarr",
+"44562": "no air date in Sonarr",
+"44563": "no air date in Sonarr",
+"44564": "no air date in Sonarr",
+"44565": "no TMDB special episode within a day of 2015-08-07",
+"44566": "no air date in Sonarr",
+"44567": "no air date in Sonarr",
+"44568": "no air date in Sonarr",
+"44569": "no air date in Sonarr",
+"44570": "no air date in Sonarr",
+"44571": "no air date in Sonarr",
+"44572": "no air date in Sonarr",
+"44573": "no air date in Sonarr",
+"44574": "no air date in Sonarr",
+"44575": "no air date in Sonarr",
+"44576": "no air date in Sonarr",
+"44577": "no TMDB special episode within a day of 2014-10-27",
+"44578": "no air date in Sonarr",
+"44579": "no air date in Sonarr",
+"44581": "no TMDB special episode within a day of 2017-04-17",
+"44583": "no air date in Sonarr",
+"44584": "no air date in Sonarr",
+"44585": "no air date in Sonarr",
+"44586": "no air date in Sonarr",
+"44587": "no air date in Sonarr",
+"44588": "no air date in Sonarr",
+"44589": "no air date in Sonarr",
+"44590": "no air date in Sonarr",
+"44591": "no air date in Sonarr",
+"44592": "no air date in Sonarr",
+"44593": "no air date in Sonarr",
+"44594": "no air date in Sonarr",
+"44595": "no air date in Sonarr",
+"44596": "no air date in Sonarr",
+"44597": "no air date in Sonarr",
+"44598": "no air date in Sonarr",
+"44599": "no air date in Sonarr",
+"44600": "no air date in Sonarr",
+"44601": "no air date in Sonarr",
+"44602": "no air date in Sonarr",
+"44603": "no air date in Sonarr",
+"44604": "no air date in Sonarr",
+"44605": "no air date in Sonarr",
+"44606": "no air date in Sonarr",
+"44607": "no air date in Sonarr",
+"44608": "no air date in Sonarr",
+"44609": "no air date in Sonarr",
+"44610": "no TMDB special episode within a day of 2015-05-11",
+"44611": "no air date in Sonarr",
+"44612": "no air date in Sonarr",
+"44613": "no air date in Sonarr",
+"44614": "no air date in Sonarr",
+"44615": "no air date in Sonarr",
+"44616": "no air date in Sonarr",
+"44617": "no air date in Sonarr",
+"44618": "no air date in Sonarr",
+"44619": "no air date in Sonarr",
+"44620": "no TMDB special episode within a day of 2016-11-01",
+"44621": "no air date in Sonarr",
+"44622": "no air date in Sonarr",
+"44623": "no air date in Sonarr",
+"44625": "no air date in Sonarr",
+"44626": "no air date in Sonarr",
+"44627": "no air date in Sonarr",
+"44628": "no air date in Sonarr",
+"44629": "no air date in Sonarr",
+"44630": "no air date in Sonarr",
+"44631": "no air date in Sonarr",
+"44632": "no air date in Sonarr",
+"44633": "no TMDB special episode within a day of 2007-02-06",
+"44634": "no air date in Sonarr",
+"44635": "no air date in Sonarr",
+"44636": "no air date in Sonarr",
+"44637": "no air date in Sonarr",
+"44638": "no air date in Sonarr",
+"44639": "no TMDB special episode within a day of 2020-05-01",
+"44640": "no TMDB special episode within a day of 2016-04-09",
+"44641": "no TMDB special episode within a day of 2006-09-12",
+"44643": "no air date in Sonarr",
+"44644": "no air date in Sonarr",
+"44645": "no TMDB special episode within a day of 2003-02-25",
+"44646": "no TMDB special episode within a day of 1995-08-15",
+"44647": "season 0 not trusted: specials are never filled from TMDB (their dates are too unreliable)",
+"51698": "no air date in Sonarr"
+}
+},
+"468": {
+"fills": {
+"48173": [
+null,
+null,
+"https://image.tmdb.org/t/p/original/8so8MXR9hS3Op4evOpQNdF6rPU3.jpg"
+],
+"48174": [
+null,
+null,
+"https://image.tmdb.org/t/p/original/4tYmG2Hhgq6aZ6FqwbgOuWOyNEE.jpg"
+],
+"48175": [
+null,
+null,
+"https://image.tmdb.org/t/p/original/8wiI0C4L6CPz4oO3SnX22pmdcnU.jpg"
+],
+"48176": [
+null,
+null,
+"https://image.tmdb.org/t/p/original/b9NgjLTkTuKxnT5f9oYTMTcxvGL.jpg"
+],
+"48177": [
+null,
+null,
+"https://image.tmdb.org/t/p/original/93RiNfSu8sEVFyeZ7eCaKYsTICZ.jpg"
+],
+"48178": [
+null,
+null,
+"https://image.tmdb.org/t/p/original/yFCRPxznTSDAKD1SL2fslCc8bsP.jpg"
+],
+"48179": [
+null,
+null,
+"https://image.tmdb.org/t/p/original/kA6ZoAmZJG4KBUXgpvmTZNg4Jqr.jpg"
+],
+"48180": [
+null,
+null,
+"https://image.tmdb.org/t/p/original/9uCEG4CLzogedFnNrDL0pAQjvYM.jpg"
+],
+"48181": [
+null,
+null,
+"https://image.tmdb.org/t/p/original/xkZNk1XDSfx1EHnjlO1ukxIoUzF.jpg"
+],
+"48182": [
+null,
+null,
+"https://image.tmdb.org/t/p/original/dplFq1A514QwPftivhtiAyX6mxl.jpg"
+],
+"48183": [
+null,
+null,
+"https://image.tmdb.org/t/p/original/qVwhT4ujt528NSYTpGpJ8SKIAyA.jpg"
+],
+"48184": [
+null,
+null,
+"https://image.tmdb.org/t/p/original/aj0jXD90uvqTZdM5MN7cjNNkK8U.jpg"
+],
+"48185": [
+null,
+null,
+"https://image.tmdb.org/t/p/original/mbAKWQleynjASJt8DCgsOo77F4t.jpg"
+],
+"48186": [
+null,
+null,
+"https://image.tmdb.org/t/p/original/q7JIDBzGiBQIRWZpxz03ya2QWwh.jpg"
+],
+"48187": [
+null,
+null,
+"https://image.tmdb.org/t/p/original/yLO83983SHBCljWicWVI3a0Xb5A.jpg"
+],
+"48188": [
+null,
+null,
+"https://image.tmdb.org/t/p/original/kLSM1PYnH4bPgZkmApXW644Q2oN.jpg"
+],
+"48189": [
+null,
+null,
+"https://image.tmdb.org/t/p/original/wftrfSwdzp5HYkxKu1MxcDKBL30.jpg"
+],
+"48190": [
+null,
+"Fights break out on the Maverick and the Rollo, due to fact of fray nerves that is being caused by two factors, bad crabs and long days. Meanwhile the Time Bandit, despite the artic onslaught, presses northward and Sig wakes up from a short nap to find out that his ship is lost.",
+"https://image.tmdb.org/t/p/original/nZI2rfyZlp8y5L85UcvgQZf9wFa.jpg"
+],
+"48191": [
+null,
+null,
+"https://image.tmdb.org/t/p/original/1FwyvFuI5N2KlygcTnS45FIeABE.jpg"
+],
+"48192": [
+null,
+null,
+"https://image.tmdb.org/t/p/original/psV0Vu3eMX9LZVJThLTgPdJWNrs.jpg"
+],
+"48193": [
+null,
+null,
+"https://image.tmdb.org/t/p/original/xqeWtTqWW9mn3KPvDe5XddTkIYD.jpg"
+],
+"48194": [
+null,
+null,
+"https://image.tmdb.org/t/p/original/yhIjRmqsq6aIAKVOvx3lvpWiGPz.jpg"
+],
+"48195": [
+null,
+null,
+"https://image.tmdb.org/t/p/original/enkwuOFEGlmYWlTueJlPE8izSjU.jpg"
+],
+"48196": [
+null,
+null,
+"https://image.tmdb.org/t/p/original/q1FHf74yK83F3M6rTCjGOCs50BF.jpg"
+],
+"48197": [
+null,
+null,
+"https://image.tmdb.org/t/p/original/h1Byd89zEPDuQ2kWm9yMrWaHBNO.jpg"
+],
+"48198": [
+null,
+null,
+"https://image.tmdb.org/t/p/original/vQTvUBZFT9jtH21enhbtkXa1xB5.jpg"
+],
+"48199": [
+null,
+null,
+"https://image.tmdb.org/t/p/original/cQ6Fz13l1kIMPCwjDWg9QVzkzN2.jpg"
+],
+"48200": [
+null,
+null,
+"https://image.tmdb.org/t/p/original/a0CWvOZYXD6RGymuJUj7QtDb1LS.jpg"
+],
+"48201": [
+null,
+null,
+"https://image.tmdb.org/t/p/original/VKNzMX5XHbk3yKw0hUMebRr0z9.jpg"
+],
+"48202": [
+null,
+null,
+"https://image.tmdb.org/t/p/original/ym52rcthnndC2rK37234jcMjzIN.jpg"
+],
+"48203": [
+null,
+null,
+"https://image.tmdb.org/t/p/original/jylCtUL9FBgaBkUjGp6pAnjakn8.jpg"
+],
+"48204": [
+null,
+null,
+"https://image.tmdb.org/t/p/original/hQUFRsLuotdbNHOGoHRHZo5Ldam.jpg"
+],
+"48205": [
+null,
+null,
+"https://image.tmdb.org/t/p/original/cU7VAWH31kr35vLVgS10Nt6W8JE.jpg"
+],
+"48206": [
+null,
+null,
+"https://image.tmdb.org/t/p/original/ljZPA4iUHMPf6AoFTj56zveBU1j.jpg"
+],
+"48211": [
+null,
+null,
+"https://image.tmdb.org/t/p/original/2QYinvGoIH3Szdr2u3gYRy7lrXI.jpg"
+],
+"48212": [
+null,
+null,
+"https://image.tmdb.org/t/p/original/4cBtdx3ViOPWWcetCu8NvHSa2kl.jpg"
+],
+"48213": [
+null,
+null,
+"https://image.tmdb.org/t/p/original/z52hwBOAQ4rjDP9r3cuWMGlyzrh.jpg"
+],
+"48214": [
+null,
+null,
+"https://image.tmdb.org/t/p/original/yq2u6vJpIw0FCtjTC5SWdy9FRDD.jpg"
+],
+"48216": [
+null,
+null,
+"https://image.tmdb.org/t/p/original/rWFgTpSxB80DfVXlGABrR7HgOW7.jpg"
+],
+"48218": [
+null,
+null,
+"https://image.tmdb.org/t/p/original/t1q4Fv8ePtewRYHcxtcXjdwTYwt.jpg"
+],
+"48219": [
+null,
+null,
+"https://image.tmdb.org/t/p/original/nZz8aAkTqTIN9AnDafTTwf7TXou.jpg"
+],
+"48220": [
+null,
+null,
+"https://image.tmdb.org/t/p/original/Ar2oHz0qGH7zOMq4mbDwijl3emX.jpg"
+],
+"48221": [
+null,
+null,
+"https://image.tmdb.org/t/p/original/3mpIcMQKIjA5STbcnBwPpYOyxG1.jpg"
+],
+"48222": [
+null,
+null,
+"https://image.tmdb.org/t/p/original/6Jr8mZ4BZPDpkGhni7Zh6ZbpDCV.jpg"
+],
+"48223": [
+null,
+null,
+"https://image.tmdb.org/t/p/original/7XzG8VDLOUuDDJKUmBRb9ax3FmM.jpg"
+],
+"48224": [
+null,
+null,
+"https://image.tmdb.org/t/p/original/esoJUDvODH50V7IGElytl3eJQGJ.jpg"
+],
+"48225": [
+null,
+null,
+"https://image.tmdb.org/t/p/original/9hnX7trC4ZRIKwvPyGNftPkjrZ7.jpg"
+],
+"48226": [
+null,
+null,
+"https://image.tmdb.org/t/p/original/xoB8M5wBzjMrjc2qyhNoKKZeYmd.jpg"
+],
+"48227": [
+null,
+null,
+"https://image.tmdb.org/t/p/original/xzsy9tPfVg8fRfSXxF3B7uQMGl8.jpg"
+],
+"48228": [
+null,
+null,
+"https://image.tmdb.org/t/p/original/3XJJyCBYEC5XKQDchHyZolEUR3k.jpg"
+],
+"48229": [
+null,
+null,
+"https://image.tmdb.org/t/p/original/eEyTJqYnC2mQAAG5DEVsvJyZMS3.jpg"
+],
+"48230": [
+null,
+null,
+"https://image.tmdb.org/t/p/original/8uSHNsB02aAI1hG6h2RjdoXvgKZ.jpg"
+],
+"48231": [
+null,
+null,
+"https://image.tmdb.org/t/p/original/cjOPvEMdTp7PwHBmiZpBxRztgcM.jpg"
+],
+"48232": [
+null,
+null,
+"https://image.tmdb.org/t/p/original/2CsIesdlhFwcZbXGvoe0dJIL0lW.jpg"
+],
+"48233": [
+null,
+null,
+"https://image.tmdb.org/t/p/original/cQdsxRt9AigMnKrtaBw5ZMBQUv3.jpg"
+],
+"48234": [
+null,
+null,
+"https://image.tmdb.org/t/p/original/jUmbNTRZM9JDtWxx3SeS6CCMn9r.jpg"
+],
+"48235": [
+null,
+null,
+"https://image.tmdb.org/t/p/original/5HT840MUDB2OYfqYQ5JbgMlF8dv.jpg"
+],
+"48236": [
+null,
+null,
+"https://image.tmdb.org/t/p/original/lhYL3zHzTnrArVr8xN4wZSiLGKa.jpg"
+],
+"48237": [
+null,
+null,
+"https://image.tmdb.org/t/p/original/dToYHtAxOfMNcN3viGXiiAYQt8Q.jpg"
+],
+"48238": [
+null,
+null,
+"https://image.tmdb.org/t/p/original/tIPOK7yrWJjMcwUAKXAiYYpGLSc.jpg"
+],
+"48239": [
+null,
+null,
+"https://image.tmdb.org/t/p/original/ikTJHcoRjJaeT5cKl0yX5SZj7J.jpg"
+],
+"48240": [
+null,
+null,
+"https://image.tmdb.org/t/p/original/sXfrwEyVlrnIO07Z4Nay9oD1jiB.jpg"
+],
+"48241": [
+null,
+null,
+"https://image.tmdb.org/t/p/original/y41VyIDAo47kERqN5m6c2Ct7unC.jpg"
+],
+"48242": [
+null,
+null,
+"https://image.tmdb.org/t/p/original/kJYkGSEAJhE4uDSOxjEPwDGiKIq.jpg"
+],
+"48243": [
+null,
+null,
+"https://image.tmdb.org/t/p/original/2mRuoax36Eg1zAyOIOxgQqWdrkR.jpg"
+],
+"48244": [
+null,
+null,
+"https://image.tmdb.org/t/p/original/4SkMv0atMVPYBe8PzWuldBykHri.jpg"
+],
+"48245": [
+null,
+null,
+"https://image.tmdb.org/t/p/original/oR8ogd7IR1GM9sQ76RVbJMaPU7r.jpg"
+],
+"48246": [
+null,
+null,
+"https://image.tmdb.org/t/p/original/mGjvaWWqRxJ6lVBLX14SYIkDvhI.jpg"
+],
+"48247": [
+null,
+null,
+"https://image.tmdb.org/t/p/original/xARrKtk11fBG17FquPozXO0lM39.jpg"
+],
+"48248": [
+null,
+null,
+"https://image.tmdb.org/t/p/original/88PBzxVH1HJhWc2EW4FVIDGWWj8.jpg"
+],
+"48249": [
+null,
+null,
+"https://image.tmdb.org/t/p/original/6owxlrDp8rMmhjECY3p39uLbdFP.jpg"
+],
+"48250": [
+null,
+null,
+"https://image.tmdb.org/t/p/original/80ClihOSrfLpe7bJPcss3JVIwZa.jpg"
+],
+"48256": [
+null,
+null,
+"https://image.tmdb.org/t/p/original/hrTJ3tatTk6HMj992PRw03rKdgq.jpg"
+],
+"48257": [
+null,
+null,
+"https://image.tmdb.org/t/p/original/fKJVKizdW1CjE4lhg87JLzIzlqF.jpg"
+],
+"48258": [
+null,
+null,
+"https://image.tmdb.org/t/p/original/g6y1CdBmWHKTKZjbEwAG9UijXEX.jpg"
+],
+"48259": [
+null,
+null,
+"https://image.tmdb.org/t/p/original/mz4Q9KlsIhg60R8xn0fvzICFfU1.jpg"
+],
+"48260": [
+null,
+null,
+"https://image.tmdb.org/t/p/original/9VQsAXfw18Wv9QLrdP5KwolHa16.jpg"
+],
+"48261": [
+null,
+null,
+"https://image.tmdb.org/t/p/original/6pxdfKbUBnUcNOJm7dLB7442ZUm.jpg"
+],
+"48262": [
+null,
+null,
+"https://image.tmdb.org/t/p/original/ela5q2ATPfjv6wqSjYgDabGLX60.jpg"
+],
+"48263": [
+null,
+null,
+"https://image.tmdb.org/t/p/original/UvnkbFGodhh5ENGqzu8pUvjhZn.jpg"
+],
+"48264": [
+null,
+null,
+"https://image.tmdb.org/t/p/original/9R2L2ITHPOTFehH11OljxJH904o.jpg"
+],
+"48265": [
+null,
+null,
+"https://image.tmdb.org/t/p/original/zZkoEWvOWXsjQg983Ir1w5ui6UK.jpg"
+],
+"48266": [
+null,
+null,
+"https://image.tmdb.org/t/p/original/3tGo1tFbmc6yMxE4BPwlsYqRwa4.jpg"
+],
+"48267": [
+null,
+null,
+"https://image.tmdb.org/t/p/original/bBbNl5bDhCaBvJPLFEQ2zYkZUGI.jpg"
+],
+"48268": [
+null,
+null,
+"https://image.tmdb.org/t/p/original/AsL4G5laFTbOYgyA8LdRNWaRRw2.jpg"
+],
+"48269": [
+null,
+null,
+"https://image.tmdb.org/t/p/original/i1lQQHsPtD2TClf7lHpQjZzhZXO.jpg"
+],
+"48270": [
+null,
+null,
+"https://image.tmdb.org/t/p/original/xMqZYHkfVfOcH0wKBPOjT8RkG4A.jpg"
+],
+"48271": [
+null,
+null,
+"https://image.tmdb.org/t/p/original/cJBB54C4xzCcme0FG3v7EV1VZZv.jpg"
+],
+"48272": [
+null,
+null,
+"https://image.tmdb.org/t/p/original/lVIyp3vS2qhmuQBsrrCA8BJhPHM.jpg"
+],
+"48273": [
+null,
+null,
+"https://image.tmdb.org/t/p/original/sVNhEb5NzFtSFOwvMwWH1dZvP5E.jpg"
+],
+"48274": [
+null,
+null,
+"https://image.tmdb.org/t/p/original/cDWrWxZpZ3tuMM9CCvjDBxloDvT.jpg"
+],
+"48275": [
+null,
+null,
+"https://image.tmdb.org/t/p/original/xM8ws9rd3COCsf8IHrYfyiWcBqR.jpg"
+],
+"48276": [
+null,
+null,
+"https://image.tmdb.org/t/p/original/gcyUP9fdtToAgu3PLAmcd7qdv2M.jpg"
+],
+"48277": [
+null,
+null,
+"https://image.tmdb.org/t/p/original/mMEtV01JWSvLFavkVlnBmdS4egb.jpg"
+],
+"48278": [
+null,
+null,
+"https://image.tmdb.org/t/p/original/bYcP48gsdRqRtxFrtWJGHpFH2ls.jpg"
+],
+"48279": [
+null,
+null,
+"https://image.tmdb.org/t/p/original/wU8cFnCNIvjypbPvIzs9ZyDbT7P.jpg"
+],
+"48280": [
+null,
+null,
+"https://image.tmdb.org/t/p/original/nWf95P9erM1tW9wLTerxIfhwZHT.jpg"
+],
+"48281": [
+null,
+null,
+"https://image.tmdb.org/t/p/original/6Z6NaIyo25cZkzQGVBAScQK2PTS.jpg"
+],
+"48282": [
+null,
+null,
+"https://image.tmdb.org/t/p/original/jUYRsWgW3LJbjTJUgsPxElBUbE7.jpg"
+],
+"48283": [
+null,
+null,
+"https://image.tmdb.org/t/p/original/7bRhTpqF6i96jZD12TjWKTLgEjZ.jpg"
+],
+"48284": [
+null,
+null,
+"https://image.tmdb.org/t/p/original/ifEIJPCRmoVAJ4VtOhnAdVHSaBU.jpg"
+],
+"48285": [
+null,
+null,
+"https://image.tmdb.org/t/p/original/aO5mwuQXmbjcjj34HgyJL8WO1XB.jpg"
+],
+"48286": [
+null,
+null,
+"https://image.tmdb.org/t/p/original/jnD5umuhVF1DS7gvBbyDU6U2vMS.jpg"
+],
+"48287": [
+null,
+null,
+"https://image.tmdb.org/t/p/original/myEjcnfzSp99Lq2IxDCpFSQReHF.jpg"
+],
+"48288": [
+null,
+null,
+"https://image.tmdb.org/t/p/original/kcoZLfCgeeYexPKggATelMI9IZJ.jpg"
+],
+"48289": [
+null,
+null,
+"https://image.tmdb.org/t/p/original/oGIFwOieSS0ZE7BnruvZFjLBHv1.jpg"
+],
+"48290": [
+null,
+null,
+"https://image.tmdb.org/t/p/original/54QzraYbk6i29LLOEz3VaihI0Sr.jpg"
+],
+"48291": [
+null,
+null,
+"https://image.tmdb.org/t/p/original/AuetrYwSoRaKimgUp0uDDw2UJJ9.jpg"
+],
+"48292": [
+null,
+null,
+"https://image.tmdb.org/t/p/original/wiQRO55qifNuE8Rl80UX8zuTKD0.jpg"
+],
+"48293": [
+null,
+null,
+"https://image.tmdb.org/t/p/original/1qbFrHtf63r2BwKcRtCZ3Xoai7y.jpg"
+],
+"48294": [
+null,
+null,
+"https://image.tmdb.org/t/p/original/b9ZP9bOT9BQIHmJK7sUlHeYelsa.jpg"
+],
+"48295": [
+null,
+null,
+"https://image.tmdb.org/t/p/original/gBkpG8fGKlpu7SzWK08gEpN1jkt.jpg"
+],
+"48296": [
+null,
+null,
+"https://image.tmdb.org/t/p/original/tyeb2LignenNfOwQ5pJkrsQvgt1.jpg"
+],
+"48297": [
+null,
+null,
+"https://image.tmdb.org/t/p/original/pY3IvjhfRhsbuctOP4VfpaeJCte.jpg"
+],
+"48298": [
+null,
+null,
+"https://image.tmdb.org/t/p/original/lxcl2yF1j3NOQxwQOSguvLJ5epi.jpg"
+],
+"48299": [
+null,
+null,
+"https://image.tmdb.org/t/p/original/zCZmjmq25maHbopvyiX17jIBtZh.jpg"
+],
+"48300": [
+null,
+null,
+"https://image.tmdb.org/t/p/original/qjnkHwSPO1JIny2BwGAeBQ9pVdU.jpg"
+],
+"48301": [
+null,
+null,
+"https://image.tmdb.org/t/p/original/4KsbXKJj7K1yUDfKYw6pjV3HIYe.jpg"
+],
+"48302": [
+null,
+null,
+"https://image.tmdb.org/t/p/original/aTL2iC6qGIghNbdmZdYSCpHwTf2.jpg"
+],
+"48303": [
+null,
+null,
+"https://image.tmdb.org/t/p/original/6FkSbudRVEAkAxy5CycROxuHo5o.jpg"
+],
+"48304": [
+null,
+null,
+"https://image.tmdb.org/t/p/original/4faK5o2gEUpyC717hm5Brf5yblI.jpg"
+],
+"48305": [
+null,
+null,
+"https://image.tmdb.org/t/p/original/713oE1y1nvchtdOtaMQssI3GxaH.jpg"
+],
+"48306": [
+null,
+null,
+"https://image.tmdb.org/t/p/original/17CFUQ2fzJyeHATGdnzRDnBZnhG.jpg"
+],
+"48307": [
+null,
+null,
+"https://image.tmdb.org/t/p/original/kkZHhlT7Z5Es8FXTedSO1NGV2H0.jpg"
+],
+"48308": [
+null,
+null,
+"https://image.tmdb.org/t/p/original/vMSeXLwop6b1PfH0FexV2EcPRBF.jpg"
+],
+"48309": [
+null,
+null,
+"https://image.tmdb.org/t/p/original/6F4MKh4thmDMrBu1MR5hC7u8imr.jpg"
+],
+"48310": [
+null,
+null,
+"https://image.tmdb.org/t/p/original/bykWOy5qOiwEhysHsonOpEdWjgJ.jpg"
+],
+"48311": [
+null,
+null,
+"https://image.tmdb.org/t/p/original/uifQTjN224T5hFGfkMykDK0sbWs.jpg"
+],
+"48312": [
+null,
+null,
+"https://image.tmdb.org/t/p/original/1loptWzZmnBCVWzHls9lKLkQ3Mv.jpg"
+],
+"48313": [
+null,
+null,
+"https://image.tmdb.org/t/p/original/fpOzfORMh9nTiUOSPfOtc6og0Fk.jpg"
+],
+"48314": [
+null,
+null,
+"https://image.tmdb.org/t/p/original/by7od32MJked1yWDwbBTYarxcn0.jpg"
+],
+"48315": [
+null,
+null,
+"https://image.tmdb.org/t/p/original/jyH4sYRNBgdWHys2KxUeAopWEzc.jpg"
+],
+"48316": [
+null,
+null,
+"https://image.tmdb.org/t/p/original/tvb3Tu4sTn4Ih6Yz2mkf0gspB6Z.jpg"
+],
+"48317": [
+null,
+null,
+"https://image.tmdb.org/t/p/original/oURmJ6aNRwzeR6oX3qqQZnXwM9D.jpg"
+],
+"48318": [
+null,
+null,
+"https://image.tmdb.org/t/p/original/m9HAhPYmNIQvsc62zvWN0HM0atc.jpg"
+],
+"48319": [
+null,
+null,
+"https://image.tmdb.org/t/p/original/3YphEyoIbJCskbTkKG1srMyGnOH.jpg"
+],
+"48320": [
+null,
+null,
+"https://image.tmdb.org/t/p/original/8OsbMeT1dunaXicjg0RCZ0faft0.jpg"
+],
+"48321": [
+null,
+null,
+"https://image.tmdb.org/t/p/original/vtulcB42Ie40LdaReP0uEFlF5In.jpg"
+],
+"48322": [
+null,
+null,
+"https://image.tmdb.org/t/p/original/1VKmcZHhBEfJbSzElKyQlGnNE9Y.jpg"
+],
+"48323": [
+null,
+null,
+"https://image.tmdb.org/t/p/original/8bzahcZktaCy5teCDn3Q1pXmIGG.jpg"
+],
+"48324": [
+null,
+null,
+"https://image.tmdb.org/t/p/original/8ksno1pqAcQWgK6E3xQqsGqlIpm.jpg"
+],
+"48325": [
+null,
+null,
+"https://image.tmdb.org/t/p/original/g3gSPcnfbDUQWT5W32h6AMggveM.jpg"
+],
+"48326": [
+null,
+null,
+"https://image.tmdb.org/t/p/original/9QtdLUQjEuPUMqznx4N1ofYnMfN.jpg"
+],
+"48327": [
+null,
+null,
+"https://image.tmdb.org/t/p/original/iVhU0h6vJFWdolyo3poZWxAIA4X.jpg"
+],
+"48328": [
+null,
+null,
+"https://image.tmdb.org/t/p/original/eXLPO9wu4uA8soMMrsYRoJEcc7h.jpg"
+],
+"48329": [
+null,
+null,
+"https://image.tmdb.org/t/p/original/5gKYfLS1y3DNPb6ILKBNXjDjqF.jpg"
+],
+"48330": [
+null,
+null,
+"https://image.tmdb.org/t/p/original/y7xQlQ0apAe46CdSf96dXCMOk0J.jpg"
+],
+"48331": [
+null,
+null,
+"https://image.tmdb.org/t/p/original/a8xA3ioyMRaumcg0v1YxBuXOZMg.jpg"
+],
+"48332": [
+null,
+null,
+"https://image.tmdb.org/t/p/original/bXdpflegrnLXcLVPXDyoLKbSpDJ.jpg"
+],
+"48333": [
+null,
+null,
+"https://image.tmdb.org/t/p/original/rHbNgnN8RROPFQw5RwdFyzY2PFI.jpg"
+],
+"48334": [
+null,
+null,
+"https://image.tmdb.org/t/p/original/vmIdkcOSUaGdx5A8ihZldJPHzgS.jpg"
+],
+"48335": [
+null,
+null,
+"https://image.tmdb.org/t/p/original/lXfeKKq7OFRe3dTdVKhTrA1Mx7Q.jpg"
+],
+"48336": [
+null,
+null,
+"https://image.tmdb.org/t/p/original/jxyIt5kdoeWa1KwYvi0ui9snZY5.jpg"
+],
+"48337": [
+null,
+null,
+"https://image.tmdb.org/t/p/original/1INO8MTlHy2GdIMuPCiELlKy6Kk.jpg"
+],
+"48338": [
+null,
+null,
+"https://image.tmdb.org/t/p/original/tdKcvnfsqIWwQnzrNiHrk9M4jwB.jpg"
+],
+"48340": [
+null,
+null,
+"https://image.tmdb.org/t/p/original/2gHqOyDQ2VBIR26GmYiHb95lmz9.jpg"
+],
+"48343": [
+null,
+null,
+"https://image.tmdb.org/t/p/original/iGRGDKBgc1Pyp2eT2j0lG10b3LI.jpg"
+],
+"48344": [
+null,
+null,
+"https://image.tmdb.org/t/p/original/kXotprHtlaNCAh8gxQwTLALuFl9.jpg"
+],
+"48346": [
+null,
+null,
+"https://image.tmdb.org/t/p/original/93ne8xBhNQd3QmQBFJlr2E8aZKM.jpg"
+],
+"48347": [
+null,
+null,
+"https://image.tmdb.org/t/p/original/fugJEdUKArRBArWyquI7OmpuVzs.jpg"
+],
+"48348": [
+null,
+null,
+"https://image.tmdb.org/t/p/original/grgBqhl7SwTuxuOTKCUkFQiEOP.jpg"
+],
+"48349": [
+null,
+null,
+"https://image.tmdb.org/t/p/original/7UKrHbGuO1SpjnPit8hvrGIlZh7.jpg"
+],
+"48350": [
+null,
+null,
+"https://image.tmdb.org/t/p/original/lD0gM8Y6byVP59zpjXsTCnsmo3m.jpg"
+],
+"48351": [
+null,
+null,
+"https://image.tmdb.org/t/p/original/CQ9ldVnrhJZ6l9nzr2rbaSu64j.jpg"
+],
+"48356": [
+null,
+null,
+"https://image.tmdb.org/t/p/original/1VLHwzLclT5h3mU7WBf6HAyo7dF.jpg"
+],
+"48357": [
+null,
+null,
+"https://image.tmdb.org/t/p/original/8izAcpJj7kao2azdgk1HU64GdbA.jpg"
+],
+"48358": [
+null,
+null,
+"https://image.tmdb.org/t/p/original/7DhL0aXSMOh2c0gUehFUuIikecj.jpg"
+],
+"48359": [
+null,
+null,
+"https://image.tmdb.org/t/p/original/vRurBGRs1gbRF5cyjPGuJWQ2MT5.jpg"
+],
+"48360": [
+null,
+null,
+"https://image.tmdb.org/t/p/original/m8xMxDPrP1NysaqeKSqNgtFX9YS.jpg"
+],
+"48361": [
+null,
+null,
+"https://image.tmdb.org/t/p/original/iPuEgVPrCaCPglSutGN4PkRZC9s.jpg"
+],
+"48362": [
+null,
+null,
+"https://image.tmdb.org/t/p/original/bYAnnEjMzEj5YhzPHhvxPOajDVK.jpg"
+],
+"48363": [
+null,
+null,
+"https://image.tmdb.org/t/p/original/t4FetgV5emwD8POJxkM39xYbDyz.jpg"
+],
+"48364": [
+null,
+null,
+"https://image.tmdb.org/t/p/original/qV98lCvqZIV99EVOlyPnA6aUWoF.jpg"
+],
+"48365": [
+null,
+null,
+"https://image.tmdb.org/t/p/original/3CWIYd1W0Bc4pZHu6XelwamET9i.jpg"
+],
+"48366": [
+null,
+null,
+"https://image.tmdb.org/t/p/original/tTWoAcu69bwKZYQeCGXJjTLzWCX.jpg"
+],
+"48367": [
+null,
+null,
+"https://image.tmdb.org/t/p/original/rRXKt3jG8NiU6KDkUhrjIbQOUnU.jpg"
+],
+"48368": [
+null,
+null,
+"https://image.tmdb.org/t/p/original/eKiGMDHGkxad8Go3tOb0e9H2X05.jpg"
+],
+"48369": [
+null,
+null,
+"https://image.tmdb.org/t/p/original/aLVwOIvONW76ho0rxR58hTvGjVg.jpg"
+],
+"48371": [
+null,
+null,
+"https://image.tmdb.org/t/p/original/4W7mstqVzfDBWXrKNkbD2QKlNi4.jpg"
+],
+"48372": [
+null,
+null,
+"https://image.tmdb.org/t/p/original/mwFf6mI9ZtIs3o21jzFeLpYYmFG.jpg"
+],
+"48373": [
+null,
+null,
+"https://image.tmdb.org/t/p/original/TGPrOZOpyhrJAKz9gbj8K2QT0x.jpg"
+],
+"48374": [
+null,
+null,
+"https://image.tmdb.org/t/p/original/oZ9tWiqtBegkdbFqw6wIFyQ2slc.jpg"
+],
+"48378": [
+null,
+null,
+"https://image.tmdb.org/t/p/original/p9HEAP92XXT5Yb9tF0DDELseXa3.jpg"
+],
+"48379": [
+null,
+null,
+"https://image.tmdb.org/t/p/original/fRxeXcAfYLeGwcNshyP2siQChFO.jpg"
+],
+"48380": [
+null,
+null,
+"https://image.tmdb.org/t/p/original/k6WxnDGEkXapwQVtmDeh9le0Hb7.jpg"
+],
+"48381": [
+null,
+null,
+"https://image.tmdb.org/t/p/original/2wXMKZ4Lmm3MWSWNPlJ7ceVreut.jpg"
+],
+"48382": [
+null,
+null,
+"https://image.tmdb.org/t/p/original/lkoMosttB93mZtcBa2APmH1af7o.jpg"
+],
+"48383": [
+null,
+null,
+"https://image.tmdb.org/t/p/original/sYfit3WemGb3a948Ea00yyRa9LD.jpg"
+],
+"48384": [
+null,
+null,
+"https://image.tmdb.org/t/p/original/1HB4LISJ82zOcQdKhWMT1zYpBxu.jpg"
+],
+"48390": [
+null,
+null,
+"https://image.tmdb.org/t/p/original/glaGOMpZ9jk3N00Haaeo2a4yq3v.jpg"
+],
+"48391": [
+null,
+null,
+"https://image.tmdb.org/t/p/original/3NVy1zh9LvZBjC2CpBCrmyf3uXF.jpg"
+],
+"48392": [
+null,
+null,
+"https://image.tmdb.org/t/p/original/caEUJDgcNgkYJnE8pCk2MqGnnOe.jpg"
+],
+"48393": [
+null,
+null,
+"https://image.tmdb.org/t/p/original/dfUek5mV51jaDuzKMnZIXSmLHDS.jpg"
+],
+"48397": [
+null,
+null,
+"https://image.tmdb.org/t/p/original/mhMGw87vsrgxyUwT4AuSWT0DSTN.jpg"
+],
+"48398": [
+null,
+null,
+"https://image.tmdb.org/t/p/original/yrhwt1IPVoN7MNmRyWA8kYdutJ0.jpg"
+],
+"48399": [
+null,
+null,
+"https://image.tmdb.org/t/p/original/hg6AjAXbzV61i1xAFu5ZpNPd7SB.jpg"
+],
+"48400": [
+null,
+null,
+"https://image.tmdb.org/t/p/original/ynI7DVlAxGs8vFL5Rf3GtGTTIOb.jpg"
+],
+"48401": [
+null,
+null,
+"https://image.tmdb.org/t/p/original/bWakTF2Tbz6nx331Gh7salu9iKl.jpg"
+],
+"48402": [
+null,
+null,
+"https://image.tmdb.org/t/p/original/7ozANWvAM70Xl23QVEe7XScK1nq.jpg"
+],
+"48403": [
+null,
+null,
+"https://image.tmdb.org/t/p/original/kdz3zispL6xYpIpmVZyj57fKddK.jpg"
+],
+"48404": [
+null,
+null,
+"https://image.tmdb.org/t/p/original/joYQzMbSj5TQ92ZL1ChrxsykjVR.jpg"
+],
+"48405": [
+null,
+null,
+"https://image.tmdb.org/t/p/original/jxhnXjuQPvc8DEMKZiF80TjCFFf.jpg"
+],
+"48406": [
+null,
+null,
+"https://image.tmdb.org/t/p/original/qR8x4ZEha4mTUis0FfoQx8w1uu9.jpg"
+],
+"48407": [
+null,
+null,
+"https://image.tmdb.org/t/p/original/oQWEBkFSuZ5Tz7spPaJk4F954CG.jpg"
+],
+"48408": [
+null,
+null,
+"https://image.tmdb.org/t/p/original/6urUEzRWMIaK0jew7Z3HYJmaSmv.jpg"
+],
+"48409": [
+null,
+null,
+"https://image.tmdb.org/t/p/original/2hbYK3wDIlG27DHHAjeDQYXxQsd.jpg"
+],
+"48410": [
+null,
+null,
+"https://image.tmdb.org/t/p/original/kcWzvSiyjEqQQYaslAXFvaHQUUr.jpg"
+],
+"48411": [
+null,
+null,
+"https://image.tmdb.org/t/p/original/nZuoAvshjzgxOJ8hqlxWzkzIqvp.jpg"
+],
+"48412": [
+null,
+null,
+"https://image.tmdb.org/t/p/original/5BG10oA5WCvoLYrhJkzZ28IjeYZ.jpg"
+],
+"48413": [
+null,
+null,
+"https://image.tmdb.org/t/p/original/q5EZwJ9GbBTkgqZT8iTvHJB9Nt6.jpg"
+],
+"48414": [
+null,
+null,
+"https://image.tmdb.org/t/p/original/fYf9QkAkF1vXN65GDcGI0DpxnTW.jpg"
+]
+},
+"seasons": {
+"0": [
+false,
+"none",
+"specials are never filled from TMDB (their dates are too unreliable)"
+],
+"1": [
+true,
+"title",
+"10 of 10 known titles agree (100%)"
+],
+"10": [
+true,
+"title",
+"16 of 16 known titles agree (100%)"
+],
+"11": [
+true,
+"title",
+"18 of 18 known titles agree (100%)"
+],
+"12": [
+true,
+"title",
+"16 of 16 known titles agree (100%)"
+],
+"13": [
+true,
+"title",
+"19 of 19 known titles agree (100%)"
+],
+"14": [
+true,
+"title",
+"18 of 18 known titles agree (100%)"
+],
+"15": [
+true,
+"title",
+"21 of 21 known titles agree (100%)"
+],
+"16": [
+true,
+"title",
+"23 of 23 known titles agree (100%)"
+],
+"17": [
+true,
+"title",
+"22 of 22 known titles agree (100%)"
+],
+"18": [
+false,
+"title",
+"20 of 23 known titles agree (87%), below 90%"
+],
+"19": [
+true,
+"title",
+"22 of 22 known titles agree (100%)"
+],
+"2": [
+true,
+"title",
+"12 of 12 known titles agree (100%)"
+],
+"20": [
+true,
+"title",
+"19 of 19 known titles agree (100%)"
+],
+"21": [
+true,
+"title",
+"12 of 12 known titles agree (100%)"
+],
+"22": [
+true,
+"title",
+"19 of 19 known titles agree (100%)"
+],
+"3": [
+true,
+"title",
+"12 of 12 known titles agree (100%)"
+],
+"4": [
+true,
+"title",
+"14 of 14 known titles agree (100%)"
+],
+"5": [
+true,
+"title",
+"16 of 16 known titles agree (100%)"
+],
+"6": [
+true,
+"title",
+"15 of 15 known titles agree (100%)"
+],
+"7": [
+true,
+"title",
+"16 of 16 known titles agree (100%)"
+],
+"8": [
+true,
+"title",
+"16 of 16 known titles agree (100%)"
+],
+"9": [
+true,
+"title",
+"16 of 16 known titles agree (100%)"
+]
+},
+"unmatched": {
+"48092": "season 0 not trusted: specials are never filled from TMDB (their dates are too unreliable)",
+"48093": "season 0 not trusted: specials are never filled from TMDB (their dates are too unreliable)",
+"48097": "season 0 not trusted: specials are never filled from TMDB (their dates are too unreliable)",
+"48099": "season 0 not trusted: specials are never filled from TMDB (their dates are too unreliable)",
+"48101": "season 0 not trusted: specials are never filled from TMDB (their dates are too unreliable)",
+"48102": "season 0 not trusted: specials are never filled from TMDB (their dates are too unreliable)",
+"48104": "season 0 not trusted: specials are never filled from TMDB (their dates are too unreliable)",
+"48105": "season 0 not trusted: specials are never filled from TMDB (their dates are too unreliable)",
+"48106": "season 0 not trusted: specials are never filled from TMDB (their dates are too unreliable)",
+"48107": "season 0 not trusted: specials are never filled from TMDB (their dates are too unreliable)",
+"48108": "season 0 not trusted: specials are never filled from TMDB (their dates are too unreliable)",
+"48109": "2 Sonarr special episodes on 2013-04-09",
+"48110": "2 Sonarr special episodes on 2013-04-09",
+"48116": "season 0 not trusted: specials are never filled from TMDB (their dates are too unreliable)",
+"48118": "season 0 not trusted: specials are never filled from TMDB (their dates are too unreliable)",
+"48119": "season 0 not trusted: specials are never filled from TMDB (their dates are too unreliable)",
+"48120": "season 0 not trusted: specials are never filled from TMDB (their dates are too unreliable)",
+"48207": "2 Sonarr regular episodes on 2008-04-15",
+"48208": "2 Sonarr regular episodes on 2008-04-15",
+"48210": "neighbour S04E02 has no date match",
+"48251": "neighbour S06E15 has no date match",
+"48252": "neighbour S06E15 has no date match",
+"48253": "2 Sonarr regular episodes on 2010-07-20",
+"48254": "neighbour S06E15 has no date match",
+"48255": "2 Sonarr regular episodes on 2010-07-20",
+"48352": "neighbour S12E17 has no date match",
+"48353": "neighbour S12E17 has no date match",
+"48354": "2 Sonarr regular episodes on 2016-07-26",
+"48355": "2 Sonarr regular episodes on 2016-07-26",
+"48370": "TMDB has nothing better for this episode",
+"48385": "neighbour S14E13 has no date match",
+"48386": "neighbour S14E13 has no date match",
+"48387": "2 TMDB regular episodes on 2018-07-10",
+"48388": "neighbour S14E13 has no date match",
+"48389": "neighbour S14E13 has no date match",
+"55203": "no TMDB special episode within a day of 2022-07-05"
+}
+},
+"72": {
+"fills": {
+"17594": [
+"Vietnam Special",
+null,
+null
+]
+},
+"seasons": {
+"0": [
+false,
+"none",
+"specials are never filled from TMDB (their dates are too unreliable)"
+],
+"1": [
+true,
+"pattern",
+"10 of 10 date matches follow one numbering pattern (100%)"
+],
+"10": [
+true,
+"pattern",
+"9 of 9 date matches follow one numbering pattern (100%)"
+],
+"11": [
+true,
+"pattern",
+"6 of 6 date matches follow one numbering pattern (100%)"
+],
+"12": [
+true,
+"pattern",
+"8 of 8 date matches follow one numbering pattern (100%)"
+],
+"13": [
+true,
+"pattern",
+"7 of 7 date matches follow one numbering pattern (100%)"
+],
+"14": [
+true,
+"pattern",
+"7 of 7 date matches follow one numbering pattern (100%)"
+],
+"15": [
+true,
+"pattern",
+"6 of 6 date matches follow one numbering pattern (100%)"
+],
+"16": [
+true,
+"pattern",
+"6 of 6 date matches follow one numbering pattern (100%)"
+],
+"17": [
+true,
+"pattern",
+"6 of 6 date matches follow one numbering pattern (100%)"
+],
+"18": [
+true,
+"pattern",
+"7 of 7 date matches follow one numbering pattern (100%)"
+],
+"19": [
+true,
+"pattern",
+"7 of 7 date matches follow one numbering pattern (100%)"
+],
+"2": [
+true,
+"pattern",
+"10 of 10 date matches follow one numbering pattern (100%)"
+],
+"20": [
+true,
+"pattern",
+"6 of 6 date matches follow one numbering pattern (100%)"
+],
+"21": [
+true,
+"pattern",
+"7 of 7 date matches follow one numbering pattern (100%)"
+],
+"22": [
+true,
+"pattern",
+"8 of 8 date matches follow one numbering pattern (100%)"
+],
+"23": [
+true,
+"pattern",
+"6 of 6 date matches follow one numbering pattern (100%)"
+],
+"24": [
+true,
+"pattern",
+"7 of 7 date matches follow one numbering pattern (100%)"
+],
+"25": [
+true,
+"pattern",
+"6 of 6 date matches follow one numbering pattern (100%)"
+],
+"26": [
+true,
+"pattern",
+"5 of 5 date matches follow one numbering pattern (100%)"
+],
+"27": [
+true,
+"pattern",
+"5 of 5 date matches follow one numbering pattern (100%)"
+],
+"28": [
+true,
+"pattern",
+"6 of 6 date matches follow one numbering pattern (100%)"
+],
+"29": [
+true,
+"pattern",
+"5 of 5 date matches follow one numbering pattern (100%)"
+],
+"3": [
+false,
+"pattern",
+"6 of 7 date matches follow one numbering pattern (86%), below 90%"
+],
+"30": [
+true,
+"pattern",
+"4 of 4 date matches follow one numbering pattern (100%)"
+],
+"31": [
+true,
+"pattern",
+"5 of 5 date matches follow one numbering pattern (100%)"
+],
+"32": [
+true,
+"pattern",
+"5 of 5 date matches follow one numbering pattern (100%)"
+],
+"33": [
+true,
+"pattern",
+"5 of 5 date matches follow one numbering pattern (100%)"
+],
+"4": [
+true,
+"pattern",
+"10 of 10 date matches follow one numbering pattern (100%)"
+],
+"5": [
+true,
+"pattern",
+"9 of 9 date matches follow one numbering pattern (100%)"
+],
+"6": [
+true,
+"pattern",
+"11 of 11 date matches follow one numbering pattern (100%)"
+],
+"7": [
+true,
+"pattern",
+"6 of 6 date matches follow one numbering pattern (100%)"
+],
+"8": [
+true,
+"pattern",
+"8 of 8 date matches follow one numbering pattern (100%)"
+],
+"9": [
+true,
+"pattern",
+"6 of 6 date matches follow one numbering pattern (100%)"
+]
+},
+"unmatched": {
+"12350": "TMDB has nothing better for this episode",
+"12367": "TMDB has nothing better for this episode",
+"12373": "TMDB has nothing better for this episode",
+"12407": "TMDB has nothing better for this episode",
+"12420": "TMDB has nothing better for this episode",
+"13984": "TMDB has nothing better for this episode",
+"14003": "TMDB has nothing better for this episode",
+"14004": "TMDB has nothing better for this episode",
+"14005": "TMDB has nothing better for this episode",
+"14266": "TMDB has nothing better for this episode",
+"17223": "season 0 not trusted: specials are never filled from TMDB (their dates are too unreliable)",
+"17226": "season 0 not trusted: specials are never filled from TMDB (their dates are too unreliable)",
+"17228": "season 0 not trusted: specials are never filled from TMDB (their dates are too unreliable)",
+"17231": "season 0 not trusted: specials are never filled from TMDB (their dates are too unreliable)",
+"17232": "TMDB has nothing better for this episode",
+"17233": "TMDB has nothing better for this episode",
+"17234": "TMDB has nothing better for this episode",
+"17235": "TMDB has nothing better for this episode",
+"17236": "TMDB has nothing better for this episode",
+"17237": "TMDB has nothing better for this episode",
+"17238": "TMDB has nothing better for this episode",
+"17239": "TMDB has nothing better for this episode",
+"17240": "TMDB has nothing better for this episode",
+"17241": "TMDB has nothing better for this episode",
+"17242": "TMDB has nothing better for this episode",
+"17243": "TMDB has nothing better for this episode",
+"17244": "TMDB has nothing better for this episode",
+"17245": "TMDB has nothing better for this episode",
+"17246": "TMDB has nothing better for this episode",
+"17247": "TMDB has nothing better for this episode",
+"17248": "TMDB has nothing better for this episode",
+"17249": "TMDB has nothing better for this episode",
+"17250": "TMDB has nothing better for this episode",
+"17251": "TMDB has nothing better for this episode",
+"17252": "season 3 not trusted: 6 of 7 date matches follow one numbering pattern (86%), below 90%",
+"17253": "2 TMDB regular episodes on 2003-11-02",
+"17254": "season 3 not trusted: 6 of 7 date matches follow one numbering pattern (86%), below 90%",
+"17255": "no TMDB regular episode within a day of 2003-11-16",
+"17256": "season 3 not trusted: 6 of 7 date matches follow one numbering pattern (86%), below 90%",
+"17257": "season 3 not trusted: 6 of 7 date matches follow one numbering pattern (86%), below 90%",
+"17258": "season 3 not trusted: 6 of 7 date matches follow one numbering pattern (86%), below 90%",
+"17259": "season 3 not trusted: 6 of 7 date matches follow one numbering pattern (86%), below 90%",
+"17260": "season 3 not trusted: 6 of 7 date matches follow one numbering pattern (86%), below 90%",
+"17261": "TMDB has nothing better for this episode",
+"17262": "TMDB has nothing better for this episode",
+"17263": "TMDB has nothing better for this episode",
+"17264": "TMDB has nothing better for this episode",
+"17265": "TMDB has nothing better for this episode",
+"17266": "TMDB has nothing better for this episode",
+"17267": "TMDB has nothing better for this episode",
+"17268": "TMDB has nothing better for this episode",
+"17269": "TMDB has nothing better for this episode",
+"17270": "TMDB has nothing better for this episode",
+"17271": "TMDB has nothing better for this episode",
+"17272": "TMDB has nothing better for this episode",
+"17273": "TMDB has nothing better for this episode",
+"17274": "TMDB has nothing better for this episode",
+"17275": "TMDB has nothing better for this episode",
+"17276": "TMDB has nothing better for this episode",
+"17277": "TMDB has nothing better for this episode",
+"17278": "TMDB has nothing better for this episode",
+"17279": "TMDB has nothing better for this episode",
+"17280": "TMDB has nothing better for this episode",
+"17281": "TMDB has nothing better for this episode",
+"17282": "TMDB has nothing better for this episode",
+"17283": "TMDB has nothing better for this episode",
+"17284": "TMDB has nothing better for this episode",
+"17285": "TMDB has nothing better for this episode",
+"17286": "TMDB has nothing better for this episode",
+"17287": "TMDB has nothing better for this episode",
+"17288": "TMDB has nothing better for this episode",
+"17289": "TMDB has nothing better for this episode",
+"17290": "TMDB has nothing better for this episode",
+"17291": "neighbour S07E07 has no date match",
+"17292": "neighbour S07E07 has no date match",
+"17293": "neighbour S07E07 has no date match",
+"17294": "neighbour S07E07 has no date match",
+"17295": "neighbour S07E07 has no date match",
+"17296": "neighbour S07E07 has no date match",
+"17298": "TMDB has nothing better for this episode",
+"17299": "TMDB has nothing better for this episode",
+"17300": "TMDB has nothing better for this episode",
+"17301": "TMDB has nothing better for this episode",
+"17302": "TMDB has nothing better for this episode",
+"17303": "TMDB has nothing better for this episode",
+"17304": "TMDB has nothing better for this episode",
+"17305": "TMDB has nothing better for this episode",
+"17306": "TMDB has nothing better for this episode",
+"17307": "TMDB has nothing better for this episode",
+"17309": "TMDB has nothing better for this episode",
+"17310": "TMDB has nothing better for this episode",
+"17311": "TMDB has nothing better for this episode",
+"17312": "neighbour S10E03 has no date match",
+"17313": "neighbour S10E03 has no date match",
+"17314": "no TMDB regular episode within a day of 2007-10-28",
+"17316": "neighbour S10E03 has no date match",
+"17317": "neighbour S10E03 has no date match",
+"17318": "neighbour S10E03 has no date match",
+"17319": "neighbour S10E03 has no date match",
+"17320": "neighbour S10E03 has no date match",
+"17321": "neighbour S10E03 has no date match",
+"17569": "no TMDB special episode within a day of 2006-09-10",
+"17570": "no TMDB special episode within a day of 2006-09-17",
+"17571": "no TMDB special episode within a day of 2006-09-24",
+"17572": "season 0 not trusted: specials are never filled from TMDB (their dates are too unreliable)",
+"17573": "season 0 not trusted: specials are never filled from TMDB (their dates are too unreliable)",
+"17574": "season 0 not trusted: specials are never filled from TMDB (their dates are too unreliable)",
+"17576": "season 0 not trusted: specials are never filled from TMDB (their dates are too unreliable)",
+"17580": "no TMDB special episode within a day of 2009-02-01",
+"17581": "TMDB has nothing better for this episode",
+"17582": "TMDB has nothing better for this episode",
+"17583": "TMDB has nothing better for this episode",
+"17584": "TMDB has nothing better for this episode",
+"17585": "TMDB has nothing better for this episode",
+"17586": "TMDB has nothing better for this episode",
+"17587": "TMDB has nothing better for this episode",
+"17588": "TMDB has nothing better for this episode",
+"17589": "TMDB has nothing better for this episode",
+"17590": "TMDB has nothing better for this episode",
+"17591": "TMDB has nothing better for this episode",
+"17592": "TMDB has nothing better for this episode",
+"17593": "TMDB has nothing better for this episode",
+"17595": "TMDB has nothing better for this episode",
+"17596": "TMDB has nothing better for this episode",
+"17597": "TMDB has nothing better for this episode",
+"17598": "TMDB has nothing better for this episode",
+"17599": "TMDB has nothing better for this episode",
+"17600": "TMDB has nothing better for this episode",
+"17601": "TMDB has nothing better for this episode",
+"17602": "TMDB has nothing better for this episode",
+"17603": "TMDB has nothing better for this episode",
+"17604": "TMDB has nothing better for this episode",
+"17605": "TMDB has nothing better for this episode",
+"17606": "TMDB has nothing better for this episode",
+"40511": "no TMDB special episode within a day of 2006-03-27",
+"51809": "season 0 not trusted: specials are never filled from TMDB (their dates are too unreliable)",
+"51810": "season 0 not trusted: specials are never filled from TMDB (their dates are too unreliable)",
+"51811": "season 0 not trusted: specials are never filled from TMDB (their dates are too unreliable)",
+"7735": "no TMDB special episode within a day of 2005-01-09",
+"7736": "no TMDB special episode within a day of 2005-01-16",
+"7763": "season 0 not trusted: specials are never filled from TMDB (their dates are too unreliable)",
+"7764": "no TMDB special episode within a day of 2010-01-31",
+"7765": "no TMDB special episode within a day of 2010-02-07",
+"7766": "season 0 not trusted: specials are never filled from TMDB (their dates are too unreliable)",
+"7767": "season 0 not trusted: specials are never filled from TMDB (their dates are too unreliable)",
+"7773": "season 0 not trusted: specials are never filled from TMDB (their dates are too unreliable)",
+"7774": "season 0 not trusted: specials are never filled from TMDB (their dates are too unreliable)",
+"7775": "season 0 not trusted: specials are never filled from TMDB (their dates are too unreliable)",
+"7776": "season 0 not trusted: specials are never filled from TMDB (their dates are too unreliable)",
+"7784": "season 0 not trusted: specials are never filled from TMDB (their dates are too unreliable)",
+"7785": "season 0 not trusted: specials are never filled from TMDB (their dates are too unreliable)",
+"7786": "season 0 not trusted: specials are never filled from TMDB (their dates are too unreliable)",
+"7800": "no TMDB special episode within a day of 2015-09-13",
+"7801": "no TMDB special episode within a day of 2015-09-20",
+"7802": "no TMDB special episode within a day of 2015-09-27",
+"7815": "season 0 not trusted: specials are never filled from TMDB (their dates are too unreliable)",
+"7948": "TMDB has nothing better for this episode",
+"7949": "TMDB has nothing better for this episode",
+"7950": "TMDB has nothing better for this episode",
+"7951": "TMDB has nothing better for this episode",
+"7952": "TMDB has nothing better for this episode",
+"7953": "TMDB has nothing better for this episode",
+"7954": "TMDB has nothing better for this episode",
+"7955": "TMDB has nothing better for this episode",
+"7956": "TMDB has nothing better for this episode",
+"7957": "TMDB has nothing better for this episode",
+"7958": "TMDB has nothing better for this episode",
+"7959": "TMDB has nothing better for this episode",
+"7960": "TMDB has nothing better for this episode",
+"7961": "TMDB has nothing better for this episode",
+"7962": "TMDB has nothing better for this episode",
+"7963": "TMDB has nothing better for this episode",
+"7964": "TMDB has nothing better for this episode",
+"7965": "TMDB has nothing better for this episode",
+"7966": "TMDB has nothing better for this episode",
+"7967": "TMDB has nothing better for this episode",
+"7968": "TMDB has nothing better for this episode",
+"7969": "TMDB has nothing better for this episode",
+"7970": "TMDB has nothing better for this episode",
+"7971": "TMDB has nothing better for this episode",
+"7972": "TMDB has nothing better for this episode",
+"7973": "TMDB has nothing better for this episode",
+"7974": "TMDB has nothing better for this episode",
+"7975": "TMDB has nothing better for this episode",
+"7976": "TMDB has nothing better for this episode",
+"7977": "TMDB has nothing better for this episode",
+"7978": "TMDB has nothing better for this episode",
+"7981": "TMDB has nothing better for this episode",
+"7982": "TMDB has nothing better for this episode",
+"7983": "TMDB has nothing better for this episode",
+"7984": "TMDB has nothing better for this episode",
+"7985": "TMDB has nothing better for this episode",
+"7986": "TMDB has nothing better for this episode",
+"7987": "TMDB has nothing better for this episode",
+"7988": "TMDB has nothing better for this episode",
+"7989": "TMDB has nothing better for this episode",
+"7990": "TMDB has nothing better for this episode",
+"7991": "TMDB has nothing better for this episode",
+"7994": "TMDB has nothing better for this episode",
+"7995": "TMDB has nothing better for this episode",
+"7996": "TMDB has nothing better for this episode",
+"7997": "TMDB has nothing better for this episode",
+"7998": "TMDB has nothing better for this episode",
+"7999": "TMDB has nothing better for this episode",
+"8000": "TMDB has nothing better for this episode",
+"8001": "TMDB has nothing better for this episode",
+"8002": "TMDB has nothing better for this episode",
+"8003": "TMDB has nothing better for this episode",
+"8004": "TMDB has nothing better for this episode",
+"8005": "TMDB has nothing better for this episode",
+"8006": "TMDB has nothing better for this episode",
+"8007": "TMDB has nothing better for this episode",
+"8008": "TMDB has nothing better for this episode",
+"8009": "TMDB has nothing better for this episode",
+"8010": "TMDB has nothing better for this episode",
+"8011": "TMDB has nothing better for this episode",
+"8012": "TMDB has nothing better for this episode",
+"8013": "TMDB has nothing better for this episode",
+"8014": "TMDB has nothing better for this episode",
+"8015": "TMDB has nothing better for this episode",
+"8016": "TMDB has nothing better for this episode",
+"8017": "TMDB has nothing better for this episode",
+"8018": "TMDB has nothing better for this episode",
+"8019": "TMDB has nothing better for this episode",
+"8020": "TMDB has nothing better for this episode",
+"8021": "TMDB has nothing better for this episode",
+"8022": "TMDB has nothing better for this episode",
+"8023": "TMDB has nothing better for this episode",
+"8024": "TMDB has nothing better for this episode",
+"8025": "TMDB has nothing better for this episode",
+"8026": "TMDB has nothing better for this episode",
+"8027": "TMDB has nothing better for this episode",
+"8028": "TMDB has nothing better for this episode",
+"8029": "TMDB has nothing better for this episode",
+"8030": "TMDB has nothing better for this episode",
+"8031": "TMDB has nothing better for this episode",
+"8032": "TMDB has nothing better for this episode",
+"8033": "TMDB has nothing better for this episode",
+"8034": "TMDB has nothing better for this episode",
+"8035": "TMDB has nothing better for this episode",
+"8036": "TMDB has nothing better for this episode",
+"8037": "TMDB has nothing better for this episode",
+"8038": "TMDB has nothing better for this episode",
+"8039": "TMDB has nothing better for this episode",
+"8040": "TMDB has nothing better for this episode",
+"8041": "TMDB has nothing better for this episode",
+"8042": "TMDB has nothing better for this episode",
+"8043": "TMDB has nothing better for this episode",
+"8044": "TMDB has nothing better for this episode",
+"8045": "TMDB has nothing better for this episode",
+"8046": "TMDB has nothing better for this episode",
+"8047": "TMDB has nothing better for this episode",
+"8048": "TMDB has nothing better for this episode",
+"8049": "TMDB has nothing better for this episode",
+"8050": "TMDB has nothing better for this episode"
+}
+}
+}

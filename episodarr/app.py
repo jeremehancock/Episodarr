@@ -48,7 +48,7 @@ def build(env=None):
     else:
         log.info("No TMDB_API_KEY set: running without gap-filling and TMDB pictures.")
     log.info("Episodarr starting: Sonarr at %s, TMDB %s", settings.sonarr_url, "on" if tmdb else "off")
-    return create_app(settings, sonarr, tmdb, ReportStore())
+    return create_app(settings, sonarr, tmdb, ReportStore(os.path.join(settings.cache_dir, "report.json")))
 
 
 def __getattr__(name):

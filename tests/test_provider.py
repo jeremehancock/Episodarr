@@ -261,3 +261,86 @@ def test_exec_commands_default_owner_and_not_root(monkeypatch):
         run_as_owner({"PUID": "0"}, getuid=lambda: 0, **record)
     with pytest.raises(SystemExit):
         run_as_owner({"PUID": "abc"}, getuid=lambda: 0, **record)
+
+
+def test_tmdb_down_is_a_problem_on_the_report_until_the_next_good_check():
+    e = Env()
+    e.tmdb_http.down = True
+    assert e.get("/library/metadata/tvdb-74608").status_code == 503  # unchanged for Plex
+    (top_gear,) = [r for r in e.reports.all() if r["tvdb_id"] == 74608]
+    assert top_gear["problem"].startswith("TMDB couldn't be reached. Plex was told to try again later")
+    e.tmdb_http.down = False
+    assert e.get("/library/metadata/tvdb-74608").status_code == 200
+    (top_gear,) = [r for r in e.reports.all() if r["tvdb_id"] == 74608]
+    assert top_gear["problem"] is None and top_gear["counts"]["filled"] > 0
+
+
+def test_rejected_key_is_a_problem_on_the_report():
+    e = Env()
+    e.tmdb_http.status = 401
+    e.get("/library/metadata/tvdb-74608")
+    (top_gear,) = e.reports.all()
+    assert "rejected the API key" in top_gear["problem"]
+
+
+def test_problem_keeps_the_last_good_fills():
+    e = Env()
+    e.get("/library/metadata/tvdb-74608?includeChildren=1")
+    filled = e.reports.all()[0]["counts"]["filled"]
+    e.reports.problem("Top Gear", 74608, "TMDB couldn't be reached. The show was served from Sonarr's data alone.")
+    (top_gear,) = e.reports.all()
+    assert top_gear["problem"] and top_gear["counts"]["filled"] == filled
+
+
+# ------------------------------------------------------------ the report page
+
+def test_report_page_answers_first_and_groups_items(env):
+    env.get("/library/metadata/tvdb-74608?includeChildren=1")  # Top Gear: placeholder titles TMDB can't fill
+    page = env.get("/report").get_data(as_text=True)
+    assert page.index("Nothing is broken.") < page.index("Worth a look</h2>") < page.index("Every show</h2>")
+    assert "Specials are never filled from TMDB" in page and "How to read this" in page
+    assert "<script" not in page
+
+
+def test_report_page_with_nothing_yet(env):
+    assert "No show has been checked yet" in env.get("/report").get_data(as_text=True)
+
+
+def test_report_page_without_tmdb():
+    assert "TMDB isn&#x27;t set up" in Env(tmdb_on=False).get("/report").get_data(as_text=True)
+
+
+def test_report_page_shows_a_problem_first():
+    e = Env()
+    e.tmdb_http.down = True
+    e.get("/library/metadata/tvdb-74608")
+    page = e.get("/report").get_data(as_text=True)
+    assert "1 problem needs your attention." in page and "TMDB couldn&#x27;t be reached" in page
+
+
+def test_report_json_has_summary_groups_and_old_fields(env):
+    env.get("/library/metadata/tvdb-74608?includeChildren=1")
+    body = env.get("/report.json").get_json()
+    assert body["summary"]["status"] == "worth a look"
+    row = body["shows"][0]["not_filled"][0]
+    assert {"episode", "sonarr_title", "why", "group", "explanation", "missing"} <= set(row)
+
+
+def test_report_never_shows_a_key(env):
+    env.get("/library/metadata/tvdb-74608?includeChildren=1")
+    env.tmdb_http.down = True
+    env.get("/library/metadata/tvdb-79168")
+    for path in ("/report", "/report.json"):
+        text = env.get(path).get_data(as_text=True)
+        assert TEST_KEY not in text and TMDB_KEY not in text
+
+
+def test_shows_gone_from_sonarr_drop_off_the_report(env):
+    env.reports.save({"show": "Gone Show", "tvdb_id": 1, "fills": [], "counts": {}})
+    assert "Gone Show" not in env.get("/report").get_data(as_text=True)
+
+
+def test_report_kept_when_sonarr_is_down(env):
+    env.reports.save({"show": "Kept Show", "tvdb_id": 1, "fills": [], "counts": {}})
+    env.sonarr_http.down = True
+    assert "Kept Show" in env.get("/report").get_data(as_text=True)

@@ -89,11 +89,13 @@ class ShowBuilder:
                 if need != "no" and show.tmdb_show:
                     show.tmdb_seasons = self._tmdb.seasons(tmdb_id)
         except TmdbUnreachable as exc:
+            self._tmdb_problem(series, need, "TMDB couldn't be reached")
             if need == "required":
                 raise Unavailable(f"TMDB is needed for {series.get('title')} and {exc}") from None
             show.tmdb_show, show.tmdb_seasons = None, {}
         except TmdbError:
             # A rejected key is a setup problem shown on /health; serve Sonarr's data.
+            self._tmdb_problem(series, need, "TMDB rejected the API key (check TMDB_API_KEY)")
             if need == "required":
                 raise Unavailable("TMDB rejected the API key (check TMDB_API_KEY)") from None
             show.tmdb_show, show.tmdb_seasons = None, {}
@@ -101,3 +103,14 @@ class ShowBuilder:
             show.result = match(episodes, show.tmdb_seasons)
             self._reports.save(show_report(series.get("title") or "", show.tvdb_id, episodes, show.result))
         return show
+
+    def _tmdb_problem(self, series: dict, need: str, what: str) -> None:
+        """Put the failure in the fill report, so it isn't only in the log."""
+        if need == "no":
+            return  # nothing needed filling, so nothing was missed
+        if need == "required":
+            then = ("Plex was told to try again later, because this show has placeholder titles or empty "
+                    "summaries that only TMDB can fill.")
+        else:
+            then = "The show was served from Sonarr's data alone, so nothing was filled for it this time."
+        self._reports.problem(series.get("title") or "", int(series["tvdbId"]), f"{what}. {then}")

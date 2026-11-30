@@ -38,6 +38,21 @@ MIN_AGREEMENT = 0.9
 TMDB_IMAGE = "https://image.tmdb.org/t/p/original"
 
 
+class Why(str):
+    """Why an episode wasn't filled. It reads as today's short evidence text (kept in
+    /report.json and the log), and also carries a fixed kind and the facts behind it,
+    so the report can explain it in plain words (report.py's wording table)."""
+
+    kind: str
+    facts: dict
+
+    def __new__(cls, kind: str, detail: str, **facts):
+        obj = super().__new__(cls, detail)
+        obj.kind = kind
+        obj.facts = facts
+        return obj
+
+
 @dataclass
 class Candidate:
     sonarr_id: int
@@ -82,7 +97,7 @@ class MatchResult:
     fills: dict[int, Fill] = field(default_factory=dict)  # by Sonarr episode id
     seasons: dict[int, SeasonVerdict] = field(default_factory=dict)
     candidates: dict[int, Candidate] = field(default_factory=dict)
-    unmatched: dict[int, str] = field(default_factory=dict)  # Sonarr id -> why (gaps only)
+    unmatched: dict[int, Why] = field(default_factory=dict)  # Sonarr id -> why (gaps only)
 
 
 def _kind(season_number: int) -> str:
@@ -110,7 +125,7 @@ def _has_thumb(ep: dict) -> bool:
     return any(i.get("coverType") == "screenshot" and i.get("remoteUrl") for i in ep.get("images") or [])
 
 
-def find_candidates(sonarr_episodes: list[dict], tmdb_seasons: dict) -> tuple[dict[int, Candidate], dict[int, str]]:
+def find_candidates(sonarr_episodes: list[dict], tmdb_seasons: dict) -> tuple[dict[int, Candidate], dict[int, Why]]:
     """Pass 1. Returns (candidates by Sonarr id, reasons for Sonarr episodes with no candidate)."""
     tmdb_by_day: dict[tuple[str, str], list[dict]] = defaultdict(list)
     for ep in _tmdb_episodes(tmdb_seasons):
@@ -121,37 +136,39 @@ def find_candidates(sonarr_episodes: list[dict], tmdb_seasons: dict) -> tuple[di
     )
 
     found: dict[int, tuple[dict, dict, str]] = {}
-    why: dict[int, str] = {}
+    why: dict[int, Why] = {}
     for ep in sonarr_episodes:
         day = ep.get("airDate")
         if not day:
-            why[ep["id"]] = "no air date in Sonarr"
+            why[ep["id"]] = Why("no_air_date", "no air date in Sonarr")
             continue
         kind = _kind(ep["seasonNumber"])
         if sonarr_days[(kind, day)] > 1:
-            why[ep["id"]] = f"{sonarr_days[(kind, day)]} Sonarr {kind} episodes on {day}"
+            n = sonarr_days[(kind, day)]
+            why[ep["id"]] = Why("sonarr_same_day", f"{n} Sonarr {kind} episodes on {day}", count=n, date=day)
             continue
         same = tmdb_by_day.get((kind, day), [])
         if len(same) == 1:
             found[ep["id"]] = (ep, same[0], "same day")
             continue
         if len(same) > 1:
-            why[ep["id"]] = f"{len(same)} TMDB {kind} episodes on {day}"
+            why[ep["id"]] = Why("tmdb_same_day", f"{len(same)} TMDB {kind} episodes on {day}", count=len(same), date=day)
             continue
         near = tmdb_by_day.get((kind, _day(day, -1)), []) + tmdb_by_day.get((kind, _day(day, 1)), [])
         if len(near) == 1 and not sonarr_days[(kind, near[0]["air_date"])]:
             found[ep["id"]] = (ep, near[0], "one day off")
         elif near:
-            why[ep["id"]] = f"{len(near)} TMDB {kind} episodes within a day of {day}, or taken"
+            why[ep["id"]] = Why("tmdb_near_taken", f"{len(near)} TMDB {kind} episodes within a day of {day}, or taken",
+                               count=len(near), date=day)
         else:
-            why[ep["id"]] = f"no TMDB {kind} episode within a day of {day}"
+            why[ep["id"]] = Why("tmdb_none_near", f"no TMDB {kind} episode within a day of {day}", date=day)
 
     # One-to-one: a TMDB episode claimed twice is given to neither.
     claims = Counter(t["id"] for _, t, _ in found.values())
     candidates: dict[int, Candidate] = {}
     for sid, (ep, tm, how) in found.items():
         if claims[tm["id"]] > 1:
-            why[sid] = "the same TMDB episode fits more than one Sonarr episode"
+            why[sid] = Why("tmdb_claimed_twice", "the same TMDB episode fits more than one Sonarr episode")
             continue
         still = tm.get("still_path")
         candidates[sid] = Candidate(
@@ -209,7 +226,7 @@ def check_seasons(sonarr_episodes: list[dict], candidates: dict[int, Candidate])
             share = n / len(cands)
             ok = share >= MIN_AGREEMENT
             verdicts[season] = SeasonVerdict(
-                season, ok, "pattern", compared=len(comparable), candidates=len(cands), share=share,
+                season, ok, "pattern", compared=len(comparable), agreed=n, candidates=len(cands), share=share,
                 reason=f"{n} of {len(cands)} date matches follow one numbering pattern ({share:.0%})"
                 + ("" if ok else f", below {MIN_AGREEMENT:.0%}"),
             )
@@ -230,7 +247,7 @@ def _offset(c: Candidate) -> tuple[int, int]:
 
 def neighbour_check(
     season_eps: list[dict], index: int, candidates: dict[int, Candidate], by_title_check: bool
-) -> str | None:
+) -> Why | None:
     """Pass 3, for one episode about to be filled. Returns None if it passes, else the reason.
 
     Walking outward on each side within the Sonarr season, every episode passed
@@ -248,17 +265,20 @@ def neighbour_check(
             c = candidates.get(nb["id"])
             label = f"S{nb['seasonNumber']:02d}E{nb['episodeNumber']:02d}"
             if c is None:
-                return f"neighbour {label} has no date match"
+                return Why("neighbour_no_match", f"neighbour {label} has no date match", neighbour=label)
             if _offset(c) != _offset(me):
-                return f"neighbour {label} follows a different numbering pattern"
+                return Why("neighbour_other_pattern", f"neighbour {label} follows a different numbering pattern",
+                           neighbour=label)
             if not is_placeholder(nb.get("title")) and not is_placeholder(c.tmdb_title):
                 if not same_title(nb["title"], c.tmdb_title):
-                    return f"neighbour {label}'s title disagrees ({nb['title']!r} vs {c.tmdb_title!r})"
+                    return Why("neighbour_title_differs",
+                               f"neighbour {label}'s title disagrees ({nb['title']!r} vs {c.tmdb_title!r})",
+                               neighbour=label, sonarr_title=nb["title"], tmdb_title=c.tmdb_title)
                 found += 1
             j += step
         seen += found
     if by_title_check and not seen:
-        return "no neighbour with a known title to confirm it"
+        return Why("no_known_neighbour", "no neighbour with a known title to confirm it")
     return None
 
 
@@ -277,11 +297,12 @@ def match(sonarr_episodes: list[dict], tmdb_seasons: dict) -> MatchResult:
             continue
         cand = candidates.get(ep["id"])
         if cand is None:
-            result.unmatched[ep["id"]] = why.get(ep["id"], "no match")
+            result.unmatched[ep["id"]] = why.get(ep["id"]) or Why("no_match", "no match")
             continue
         verdict = verdicts[ep["seasonNumber"]]
         if not verdict.trusted:
-            result.unmatched[ep["id"]] = f"season {ep['seasonNumber']} not trusted: {verdict.reason}"
+            result.unmatched[ep["id"]] = Why("season_untrusted", f"season {ep['seasonNumber']} not trusted: {verdict.reason}",
+                                             season=ep["seasonNumber"])
             continue
         problem = neighbour_check(
             by_season[ep["seasonNumber"]], position[ep["id"]], candidates, verdict.check == "title"
@@ -299,5 +320,5 @@ def match(sonarr_episodes: list[dict], tmdb_seasons: dict) -> MatchResult:
         if fill.title or fill.summary or fill.thumb:
             result.fills[ep["id"]] = fill
         else:
-            result.unmatched[ep["id"]] = "TMDB has nothing better for this episode"
+            result.unmatched[ep["id"]] = Why("tmdb_nothing_better", "TMDB has nothing better for this episode")
     return result
