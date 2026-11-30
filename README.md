@@ -143,9 +143,12 @@ them. Back up Plex first, and don't keep a second library with the same shows wh
 
 - **Posters you never chose by hand** change to Episodarr's defaults: TheTVDB's (the same pictures Sonarr saves
   as `poster.jpg` and `seasonNN-poster.jpg`). TMDB's are offered as other choices in Plex's poster picker.
-- **Show posters you chose by hand (locked)** are kept.
-- **Season posters you chose by hand (locked) are lost.** The season then shows the show's poster, and because it
-  is still marked as locked it won't pick up a new one by itself. The poster keeper below puts them back.
+- **Season posters you chose by hand (locked) are lost.** The season then shows the show's poster, or no poster
+  at all, and because it is still marked as locked it won't pick up a new one by itself.
+- **Show posters you chose by hand** are kept if you picked them from Plex's poster list, but **lost if you
+  uploaded them** (the show then has no poster).
+- **Until you restore, those shows and seasons look blank or wrong in Plex.** That is expected: the poster keeper
+  below puts them all back once the refresh has finished.
 
 ## Before you switch: keep your posters
 
@@ -189,10 +192,11 @@ for that run only; they aren't stored anywhere.
    one differs or is broken, and locks it. It ends with counts: changed, already the same, not found, left alone, failed.
    Running it again is safe; the second run changes nothing.
 
-Tested on Plex Media Server 1.43.5 (switching to Episodarr and back): hand-picked show posters were kept,
-every hand-picked season poster was lost (some showed the show's poster, some a broken picture), and `restore`
-put every one back exactly as saved. Switching back the other way can lose a show poster too; `restore` fixes
-that the same way.
+Tested on Plex Media Server 1.43.5 (switching to Episodarr and back): every hand-picked season poster was lost
+(some showed the show's poster, some no picture at all), hand-picked show posters were kept unless they had been
+uploaded, and `restore` put every one back exactly as saved. Switching back the other way can lose show posters
+too; `restore` fixes that the same way. Between the switch and the restore, expect blank or wrong posters on
+those shows and seasons.
 
 Options:
 
