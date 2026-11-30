@@ -149,6 +149,11 @@ them. Back up Plex first, and don't keep a second library with the same shows wh
   uploaded them** (the show then has no poster).
 - **Until you restore, those shows and seasons look blank or wrong in Plex.** That is expected: the poster keeper
   below puts them all back once the refresh has finished.
+- **Episode thumbnails you locked are lost too** (the episode then shows no picture), and the poster keeper does
+  not save episode thumbnails. If you locked a whole show to keep it as it was, its episode thumbnails are
+  usually locked as well. To fix them after the switch, either pick a picture in each episode's **Edit >
+  Poster**, or unlock the episodes' thumbnails and refresh the show. In our test a normal refresh left them
+  blank and only a forced refresh picked Episodarr's pictures. Locked text (titles, summaries, dates) is kept.
 
 ## Before you switch: keep your posters
 
