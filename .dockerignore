@@ -1,0 +1,10 @@
+.git
+.venv
+tests
+openspec
+.agents
+.claude
+*.md
+!README.md
+cache
+data

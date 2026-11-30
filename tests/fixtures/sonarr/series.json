@@ -1,0 +1,2765 @@
+[
+ {
+  "title": "Arrested Development",
+  "alternateTitles": [],
+  "sortTitle": "arrested development",
+  "status": "ended",
+  "ended": true,
+  "overview": "Level-headed son Michael Bluth takes over family affairs after his father is imprisoned. But the rest of his spoiled, dysfunctional family are making his job unbearable.",
+  "network": "Netflix",
+  "airTime": "03:00",
+  "images": [
+   {
+    "coverType": "banner",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/graphical/72173-g.jpg"
+   },
+   {
+    "coverType": "poster",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/posters/72173-8.jpg"
+   },
+   {
+    "coverType": "fanart",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/fanart/original/72173-2.jpg"
+   },
+   {
+    "coverType": "clearlogo",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/v4/series/72173/clearlogo/611b5f68663b0.png"
+   }
+  ],
+  "originalLanguage": {
+   "id": 1,
+   "name": "English"
+  },
+  "seasons": [
+   {
+    "seasonNumber": 0,
+    "monitored": false,
+    "images": [
+     {
+      "coverType": "poster",
+      "remoteUrl": "https://artworks.thetvdb.com/banners/v4/season/19640/posters/6946af7edf18e.jpg"
+     },
+     {
+      "coverType": "banner",
+      "remoteUrl": "https://artworks.thetvdb.com/banners/seasonswide/72173-0.jpg"
+     }
+    ]
+   },
+   {
+    "seasonNumber": 1,
+    "monitored": false,
+    "images": [
+     {
+      "coverType": "poster",
+      "remoteUrl": "https://artworks.thetvdb.com/banners/v4/season/3621/posters/68b9f496a1321.jpg"
+     },
+     {
+      "coverType": "banner",
+      "remoteUrl": "https://artworks.thetvdb.com/banners/seasonswide/72173-1.jpg"
+     }
+    ]
+   },
+   {
+    "seasonNumber": 2,
+    "monitored": false,
+    "images": [
+     {
+      "coverType": "poster",
+      "remoteUrl": "https://artworks.thetvdb.com/banners/v4/season/3622/posters/693e82803a632.jpg"
+     },
+     {
+      "coverType": "banner",
+      "remoteUrl": "https://artworks.thetvdb.com/banners/seasonswide/72173-2.jpg"
+     }
+    ]
+   },
+   {
+    "seasonNumber": 3,
+    "monitored": false,
+    "images": [
+     {
+      "coverType": "poster",
+      "remoteUrl": "https://artworks.thetvdb.com/banners/v4/season/3623/posters/68b9f4aab8ad7.jpg"
+     },
+     {
+      "coverType": "banner",
+      "remoteUrl": "https://artworks.thetvdb.com/banners/v4/season/3623/banners/68bb3733821ad.jpg"
+     }
+    ]
+   },
+   {
+    "seasonNumber": 4,
+    "monitored": false,
+    "images": [
+     {
+      "coverType": "poster",
+      "remoteUrl": "https://artworks.thetvdb.com/banners/v4/season/500127/posters/693e82cccb5fb.jpg"
+     },
+     {
+      "coverType": "banner",
+      "remoteUrl": "https://artworks.thetvdb.com/banners/v4/season/500127/banners/68bb363beba2e.jpg"
+     }
+    ]
+   },
+   {
+    "seasonNumber": 5,
+    "monitored": false,
+    "images": [
+     {
+      "coverType": "poster",
+      "remoteUrl": "https://artworks.thetvdb.com/banners/v4/season/1877437/posters/6093fb4a9be45.jpg"
+     },
+     {
+      "coverType": "banner",
+      "remoteUrl": "https://artworks.thetvdb.com/banners/v4/season/1877437/banners/68bb364b2949b.jpg"
+     }
+    ]
+   }
+  ],
+  "year": 2003,
+  "path": "/tv/Arrested Development",
+  "seasonFolder": true,
+  "monitored": false,
+  "useSceneNumbering": false,
+  "runtime": 26,
+  "tvdbId": 72173,
+  "tvRageId": 2649,
+  "tvMazeId": 321,
+  "tmdbId": 4589,
+  "firstAired": "2003-11-02T00:00:00Z",
+  "lastAired": "2019-03-15T00:00:00Z",
+  "seriesType": "standard",
+  "cleanTitle": "arresteddevelopment",
+  "imdbId": "tt0367279",
+  "titleSlug": "arrested-development",
+  "certification": "TV-14",
+  "genres": [
+   "Comedy"
+  ],
+  "ratings": {
+   "votes": 348106,
+   "value": 8.6
+  },
+  "id": 2
+ },
+ {
+  "title": "Avatar: The Last Airbender",
+  "alternateTitles": [
+   {
+    "title": "Avatar",
+    "sceneSeasonNumber": -1
+   },
+   {
+    "title": "Avatar \u2013 Der Herr der Elemente",
+    "sceneSeasonNumber": -1
+   },
+   {
+    "title": "Avatar",
+    "seasonNumber": -1
+   },
+   {
+    "title": "Avatar: Den siste luftb\u00e4ndaren",
+    "seasonNumber": -1
+   }
+  ],
+  "sortTitle": "avatar the last airbender",
+  "status": "ended",
+  "ended": true,
+  "overview": "With the Fire Nation on the brink of global domination, a young boy reawakens after a hundred-year absence. To save his war-torn world he must accept his destiny as the Avatar before it's too late.",
+  "network": "Nickelodeon",
+  "images": [
+   {
+    "coverType": "banner",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/graphical/74852-g3.jpg"
+   },
+   {
+    "coverType": "poster",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/posters/74852-2.jpg"
+   },
+   {
+    "coverType": "fanart",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/fanart/original/74852-12.jpg"
+   },
+   {
+    "coverType": "clearlogo",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/v4/series/74852/clearlogo/611b6956ded2d.png"
+   }
+  ],
+  "originalLanguage": {
+   "id": 1,
+   "name": "English"
+  },
+  "seasons": [
+   {
+    "seasonNumber": 0,
+    "monitored": false,
+    "images": [
+     {
+      "coverType": "poster",
+      "remoteUrl": "https://artworks.thetvdb.com/banners/seasons/74852-0-3.jpg"
+     }
+    ]
+   },
+   {
+    "seasonNumber": 1,
+    "monitored": false,
+    "images": [
+     {
+      "coverType": "poster",
+      "remoteUrl": "https://artworks.thetvdb.com/banners/seasons/74852-1-7.jpg"
+     },
+     {
+      "coverType": "banner",
+      "remoteUrl": "https://artworks.thetvdb.com/banners/seasonswide/74852-1.jpg"
+     }
+    ]
+   },
+   {
+    "seasonNumber": 2,
+    "monitored": false,
+    "images": [
+     {
+      "coverType": "poster",
+      "remoteUrl": "https://artworks.thetvdb.com/banners/seasons/74852-2-8.jpg"
+     },
+     {
+      "coverType": "banner",
+      "remoteUrl": "https://artworks.thetvdb.com/banners/seasonswide/74852-2.jpg"
+     }
+    ]
+   },
+   {
+    "seasonNumber": 3,
+    "monitored": false,
+    "images": [
+     {
+      "coverType": "poster",
+      "remoteUrl": "https://artworks.thetvdb.com/banners/seasons/74852-3-8.jpg"
+     },
+     {
+      "coverType": "banner",
+      "remoteUrl": "https://artworks.thetvdb.com/banners/seasonswide/74852-3.jpg"
+     }
+    ]
+   }
+  ],
+  "year": 2005,
+  "path": "/tv/Avatar- The Last Airbender",
+  "seasonFolder": true,
+  "monitored": false,
+  "useSceneNumbering": false,
+  "runtime": 24,
+  "tvdbId": 74852,
+  "tvRageId": 2680,
+  "tvMazeId": 555,
+  "tmdbId": 246,
+  "firstAired": "2005-02-21T00:00:00Z",
+  "lastAired": "2008-07-19T00:00:00Z",
+  "seriesType": "standard",
+  "cleanTitle": "avatarlastairbender",
+  "imdbId": "tt0417299",
+  "titleSlug": "avatar-the-last-airbender",
+  "certification": "TV-Y7",
+  "genres": [
+   "Action",
+   "Adventure",
+   "Animation",
+   "Comedy",
+   "Fantasy",
+   "Martial Arts"
+  ],
+  "ratings": {
+   "votes": 461845,
+   "value": 9.3
+  },
+  "id": 3
+ },
+ {
+  "title": "Quantum Leap",
+  "alternateTitles": [
+   {
+    "title": "Zurueck in die Vergangenheit",
+    "seasonNumber": -1
+   },
+   {
+    "title": "Zur\u00fcck in die Vergangenheit",
+    "seasonNumber": -1
+   },
+   {
+    "title": "Code Quantum",
+    "seasonNumber": -1
+   }
+  ],
+  "sortTitle": "quantum leap",
+  "status": "ended",
+  "ended": true,
+  "overview": "Theorizing that one could time travel within his own lifetime, Dr. Sam Beckett stepped into the Quantum Leap accelerator and vanished... He woke to find himself trapped in the past, facing mirror images that were not his own and driven by an unknown force to change history for the better. His only guide on this journey is Al, an observer from his own time, who appears in the form of a hologram that only Sam can see and hear. And so Dr. Beckett finds himself leaping from life to life, striving to put right what once went wrong and hoping each time that his next leap will be the leap home.",
+  "network": "NBC",
+  "images": [
+   {
+    "coverType": "banner",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/graphical/173-g.jpg"
+   },
+   {
+    "coverType": "poster",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/posters/72248-13.jpg"
+   },
+   {
+    "coverType": "fanart",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/fanart/original/72248-2.jpg"
+   },
+   {
+    "coverType": "clearlogo",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/v4/series/72248/clearlogo/6150d3dee7d95.png"
+   }
+  ],
+  "originalLanguage": {
+   "id": 1,
+   "name": "English"
+  },
+  "seasons": [
+   {
+    "seasonNumber": 0,
+    "monitored": false,
+    "images": [
+     {
+      "coverType": "poster",
+      "remoteUrl": "https://artworks.thetvdb.com/banners/seasons/72248-0.jpg"
+     }
+    ]
+   },
+   {
+    "seasonNumber": 1,
+    "monitored": false,
+    "images": [
+     {
+      "coverType": "poster",
+      "remoteUrl": "https://artworks.thetvdb.com/banners/series/72248/seasons/3781/posters/5eed0cae8d507.jpg"
+     }
+    ]
+   },
+   {
+    "seasonNumber": 2,
+    "monitored": false,
+    "images": [
+     {
+      "coverType": "poster",
+      "remoteUrl": "https://artworks.thetvdb.com/banners/series/72248/seasons/3782/posters/5eed0cffb051d.jpg"
+     }
+    ]
+   },
+   {
+    "seasonNumber": 3,
+    "monitored": false,
+    "images": [
+     {
+      "coverType": "poster",
+      "remoteUrl": "https://artworks.thetvdb.com/banners/series/72248/seasons/3783/posters/5eed0d15c0287.jpg"
+     }
+    ]
+   },
+   {
+    "seasonNumber": 4,
+    "monitored": false,
+    "images": [
+     {
+      "coverType": "poster",
+      "remoteUrl": "https://artworks.thetvdb.com/banners/series/72248/seasons/3784/posters/5eed0d30a2b19.jpg"
+     }
+    ]
+   },
+   {
+    "seasonNumber": 5,
+    "monitored": false,
+    "images": [
+     {
+      "coverType": "poster",
+      "remoteUrl": "https://artworks.thetvdb.com/banners/series/72248/seasons/3785/posters/5eed0d45a9ea1.jpg"
+     }
+    ]
+   }
+  ],
+  "year": 1989,
+  "path": "/tv/Quantum Leap",
+  "seasonFolder": true,
+  "monitored": false,
+  "useSceneNumbering": false,
+  "runtime": 45,
+  "tvdbId": 72248,
+  "tvRageId": 4921,
+  "tvMazeId": 717,
+  "tmdbId": 4018,
+  "firstAired": "1989-03-26T00:00:00Z",
+  "lastAired": "1993-05-05T00:00:00Z",
+  "seriesType": "standard",
+  "cleanTitle": "quantumleap",
+  "imdbId": "tt0096684",
+  "titleSlug": "quantum-leap",
+  "certification": "TV-14",
+  "genres": [
+   "Action",
+   "Adventure",
+   "Drama",
+   "Mystery",
+   "Science Fiction"
+  ],
+  "ratings": {
+   "votes": 40079,
+   "value": 8.2
+  },
+  "id": 36
+ },
+ {
+  "title": "Top Gear",
+  "alternateTitles": [
+   {
+    "title": "Top Gear UK",
+    "seasonNumber": -1
+   },
+   {
+    "title": "Top Gear ft Clarkson-Hammond-May",
+    "seasonNumber": -1
+   }
+  ],
+  "sortTitle": "top gear",
+  "status": "ended",
+  "ended": true,
+  "overview": "Tests whether cars, both mundane and extraordinary, live up to their manufacturers' claims. Travels to locations around the world, performing extreme stunts and challenges to see what the featured cars are capable of doing. Celebrity guests appear on some episodes to help test the vehicles. Things don't always go as planned, though, with broken bones and mechanical mishaps sometimes part of the experiments.",
+  "network": "BBC One",
+  "airTime": "20:00",
+  "images": [
+   {
+    "coverType": "banner",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/graphical/74608-g2.jpg"
+   },
+   {
+    "coverType": "poster",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/posters/74608-5.jpg"
+   },
+   {
+    "coverType": "fanart",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/fanart/original/74608-13.jpg"
+   },
+   {
+    "coverType": "clearlogo",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/v4/series/74608/clearlogo/611b55c0bb113.png"
+   }
+  ],
+  "originalLanguage": {
+   "id": 1,
+   "name": "English"
+  },
+  "seasons": [
+   {
+    "seasonNumber": 0,
+    "monitored": false,
+    "images": [
+     {
+      "coverType": "poster",
+      "remoteUrl": "https://artworks.thetvdb.com/banners/seasons/74608-0-3.jpg"
+     },
+     {
+      "coverType": "banner",
+      "remoteUrl": "https://artworks.thetvdb.com/banners/seasonswide/74608-0.jpg"
+     }
+    ]
+   },
+   {
+    "seasonNumber": 1,
+    "monitored": false,
+    "images": [
+     {
+      "coverType": "poster",
+      "remoteUrl": "https://artworks.thetvdb.com/banners/v4/season/7732/posters/6706dc0adf0fa.jpg"
+     },
+     {
+      "coverType": "banner",
+      "remoteUrl": "https://artworks.thetvdb.com/banners/seasonswide/74608-1.jpg"
+     }
+    ]
+   },
+   {
+    "seasonNumber": 2,
+    "monitored": false,
+    "images": [
+     {
+      "coverType": "poster",
+      "remoteUrl": "https://artworks.thetvdb.com/banners/v4/season/7733/posters/6706dc26b2da9.jpg"
+     },
+     {
+      "coverType": "banner",
+      "remoteUrl": "https://artworks.thetvdb.com/banners/seasonswide/74608-2.jpg"
+     }
+    ]
+   },
+   {
+    "seasonNumber": 3,
+    "monitored": false,
+    "images": [
+     {
+      "coverType": "poster",
+      "remoteUrl": "https://artworks.thetvdb.com/banners/v4/season/7734/posters/6706dc4075e2d.jpg"
+     },
+     {
+      "coverType": "banner",
+      "remoteUrl": "https://artworks.thetvdb.com/banners/seasonswide/74608-3.jpg"
+     }
+    ]
+   },
+   {
+    "seasonNumber": 4,
+    "monitored": false,
+    "images": [
+     {
+      "coverType": "poster",
+      "remoteUrl": "https://artworks.thetvdb.com/banners/v4/season/7735/posters/6706dc57ac5f7.jpg"
+     },
+     {
+      "coverType": "banner",
+      "remoteUrl": "https://artworks.thetvdb.com/banners/seasonswide/74608-4.jpg"
+     }
+    ]
+   },
+   {
+    "seasonNumber": 5,
+    "monitored": false,
+    "images": [
+     {
+      "coverType": "poster",
+      "remoteUrl": "https://artworks.thetvdb.com/banners/v4/season/7736/posters/6706dc6d6cb6e.jpg"
+     },
+     {
+      "coverType": "banner",
+      "remoteUrl": "https://artworks.thetvdb.com/banners/seasonswide/74608-5.jpg"
+     }
+    ]
+   },
+   {
+    "seasonNumber": 6,
+    "monitored": false,
+    "images": [
+     {
+      "coverType": "poster",
+      "remoteUrl": "https://artworks.thetvdb.com/banners/v4/season/7737/posters/6706dc8807298.jpg"
+     },
+     {
+      "coverType": "banner",
+      "remoteUrl": "https://artworks.thetvdb.com/banners/seasonswide/74608-6.jpg"
+     }
+    ]
+   },
+   {
+    "seasonNumber": 7,
+    "monitored": false,
+    "images": [
+     {
+      "coverType": "poster",
+      "remoteUrl": "https://artworks.thetvdb.com/banners/v4/season/7738/posters/6706dca3d71ac.jpg"
+     },
+     {
+      "coverType": "banner",
+      "remoteUrl": "https://artworks.thetvdb.com/banners/seasonswide/74608-7.jpg"
+     }
+    ]
+   },
+   {
+    "seasonNumber": 8,
+    "monitored": false,
+    "images": [
+     {
+      "coverType": "poster",
+      "remoteUrl": "https://artworks.thetvdb.com/banners/v4/season/7739/posters/6706dcbeb1b2d.jpg"
+     },
+     {
+      "coverType": "banner",
+      "remoteUrl": "https://artworks.thetvdb.com/banners/seasonswide/74608-8.jpg"
+     }
+    ]
+   },
+   {
+    "seasonNumber": 9,
+    "monitored": false,
+    "images": [
+     {
+      "coverType": "poster",
+      "remoteUrl": "https://artworks.thetvdb.com/banners/v4/season/17181/posters/6706dcdce1bf6.jpg"
+     },
+     {
+      "coverType": "banner",
+      "remoteUrl": "https://artworks.thetvdb.com/banners/seasonswide/74608-9.jpg"
+     }
+    ]
+   },
+   {
+    "seasonNumber": 10,
+    "monitored": false,
+    "images": [
+     {
+      "coverType": "poster",
+      "remoteUrl": "https://artworks.thetvdb.com/banners/v4/season/28785/posters/6706dcf7292b7.jpg"
+     },
+     {
+      "coverType": "banner",
+      "remoteUrl": "https://artworks.thetvdb.com/banners/seasonswide/74608-10.jpg"
+     }
+    ]
+   },
+   {
+    "seasonNumber": 11,
+    "monitored": false,
+    "images": [
+     {
+      "coverType": "poster",
+      "remoteUrl": "https://artworks.thetvdb.com/banners/v4/season/33179/posters/6706dd17bb08e.jpg"
+     },
+     {
+      "coverType": "banner",
+      "remoteUrl": "https://artworks.thetvdb.com/banners/seasonswide/74608-11-2.jpg"
+     }
+    ]
+   },
+   {
+    "seasonNumber": 12,
+    "monitored": false,
+    "images": [
+     {
+      "coverType": "poster",
+      "remoteUrl": "https://artworks.thetvdb.com/banners/v4/season/36698/posters/6706dd32f0667.jpg"
+     },
+     {
+      "coverType": "banner",
+      "remoteUrl": "https://artworks.thetvdb.com/banners/seasonswide/74608-12-2.jpg"
+     }
+    ]
+   },
+   {
+    "seasonNumber": 13,
+    "monitored": false,
+    "images": [
+     {
+      "coverType": "poster",
+      "remoteUrl": "https://artworks.thetvdb.com/banners/v4/season/41061/posters/6706dd4b03584.jpg"
+     },
+     {
+      "coverType": "banner",
+      "remoteUrl": "https://artworks.thetvdb.com/banners/seasonswide/74608-13-2.jpg"
+     }
+    ]
+   },
+   {
+    "seasonNumber": 14,
+    "monitored": false,
+    "images": [
+     {
+      "coverType": "poster",
+      "remoteUrl": "https://artworks.thetvdb.com/banners/v4/season/122131/posters/6706dd6855c30.jpg"
+     },
+     {
+      "coverType": "banner",
+      "remoteUrl": "https://artworks.thetvdb.com/banners/seasonswide/74608-14-2.jpg"
+     }
+    ]
+   },
+   {
+    "seasonNumber": 15,
+    "monitored": false,
+    "images": [
+     {
+      "coverType": "poster",
+      "remoteUrl": "https://artworks.thetvdb.com/banners/v4/season/236281/posters/6706dd845761f.jpg"
+     },
+     {
+      "coverType": "banner",
+      "remoteUrl": "https://artworks.thetvdb.com/banners/seasonswide/74608-15-2.jpg"
+     }
+    ]
+   },
+   {
+    "seasonNumber": 16,
+    "monitored": false,
+    "images": [
+     {
+      "coverType": "poster",
+      "remoteUrl": "https://artworks.thetvdb.com/banners/v4/season/373591/posters/6706dda266e42.jpg"
+     },
+     {
+      "coverType": "banner",
+      "remoteUrl": "https://artworks.thetvdb.com/banners/seasonswide/74608-16-2.jpg"
+     }
+    ]
+   },
+   {
+    "seasonNumber": 17,
+    "monitored": false,
+    "images": [
+     {
+      "coverType": "poster",
+      "remoteUrl": "https://artworks.thetvdb.com/banners/v4/season/464552/posters/6706ddbd7d017.jpg"
+     },
+     {
+      "coverType": "banner",
+      "remoteUrl": "https://artworks.thetvdb.com/banners/seasonswide/74608-17-2.jpg"
+     }
+    ]
+   },
+   {
+    "seasonNumber": 18,
+    "monitored": false,
+    "images": [
+     {
+      "coverType": "poster",
+      "remoteUrl": "https://artworks.thetvdb.com/banners/v4/season/474270/posters/6706ddd8dcad4.jpg"
+     },
+     {
+      "coverType": "banner",
+      "remoteUrl": "https://artworks.thetvdb.com/banners/seasonswide/74608-18.jpg"
+     }
+    ]
+   },
+   {
+    "seasonNumber": 19,
+    "monitored": false,
+    "images": [
+     {
+      "coverType": "poster",
+      "remoteUrl": "https://artworks.thetvdb.com/banners/v4/season/495230/posters/6706ddf72b634.jpg"
+     },
+     {
+      "coverType": "banner",
+      "remoteUrl": "https://artworks.thetvdb.com/banners/seasonswide/74608-19-2.jpg"
+     }
+    ]
+   },
+   {
+    "seasonNumber": 20,
+    "monitored": false,
+    "images": [
+     {
+      "coverType": "poster",
+      "remoteUrl": "https://artworks.thetvdb.com/banners/v4/season/522505/posters/6706de0f6212a.jpg"
+     },
+     {
+      "coverType": "banner",
+      "remoteUrl": "https://artworks.thetvdb.com/banners/seasonswide/74608-20.jpg"
+     }
+    ]
+   },
+   {
+    "seasonNumber": 21,
+    "monitored": false,
+    "images": [
+     {
+      "coverType": "poster",
+      "remoteUrl": "https://artworks.thetvdb.com/banners/v4/season/569366/posters/6706de2848de1.jpg"
+     },
+     {
+      "coverType": "banner",
+      "remoteUrl": "https://artworks.thetvdb.com/banners/seasonswide/74608-21.jpg"
+     }
+    ]
+   },
+   {
+    "seasonNumber": 22,
+    "monitored": false,
+    "images": [
+     {
+      "coverType": "poster",
+      "remoteUrl": "https://artworks.thetvdb.com/banners/v4/season/606936/posters/6706de459c6bb.jpg"
+     },
+     {
+      "coverType": "banner",
+      "remoteUrl": "https://artworks.thetvdb.com/banners/seasonswide/74608-22.jpg"
+     }
+    ]
+   },
+   {
+    "seasonNumber": 23,
+    "monitored": false,
+    "images": [
+     {
+      "coverType": "poster",
+      "remoteUrl": "https://artworks.thetvdb.com/banners/v4/season/669357/posters/6706de7762e73.jpg"
+     },
+     {
+      "coverType": "banner",
+      "remoteUrl": "https://artworks.thetvdb.com/banners/seasonswide/74608-23.jpg"
+     }
+    ]
+   },
+   {
+    "seasonNumber": 24,
+    "monitored": false,
+    "images": [
+     {
+      "coverType": "poster",
+      "remoteUrl": "https://artworks.thetvdb.com/banners/v4/season/700151/posters/6706deaa1579a.jpg"
+     }
+    ]
+   },
+   {
+    "seasonNumber": 25,
+    "monitored": false,
+    "images": [
+     {
+      "coverType": "poster",
+      "remoteUrl": "https://artworks.thetvdb.com/banners/v4/season/750889/posters/6706dec33ec5a.jpg"
+     }
+    ]
+   },
+   {
+    "seasonNumber": 26,
+    "monitored": false,
+    "images": [
+     {
+      "coverType": "poster",
+      "remoteUrl": "https://artworks.thetvdb.com/banners/seasons/5cdb7fb35ec90.jpg"
+     }
+    ]
+   },
+   {
+    "seasonNumber": 27,
+    "monitored": false,
+    "images": [
+     {
+      "coverType": "poster",
+      "remoteUrl": "https://artworks.thetvdb.com/banners/seasons/5d0788aa13868.jpg"
+     },
+     {
+      "coverType": "banner",
+      "remoteUrl": "https://artworks.thetvdb.com/banners/seasonswide/5d08a6fa6d443.jpg"
+     }
+    ]
+   },
+   {
+    "seasonNumber": 28,
+    "monitored": false,
+    "images": [
+     {
+      "coverType": "poster",
+      "remoteUrl": "https://artworks.thetvdb.com/banners/v4/season/1808234/posters/604f4501cf9b4.jpg"
+     },
+     {
+      "coverType": "banner",
+      "remoteUrl": "https://artworks.thetvdb.com/banners/series/74608/seasons/1808234/banners/62071707.jpg"
+     }
+    ]
+   },
+   {
+    "seasonNumber": 29,
+    "monitored": false,
+    "images": [
+     {
+      "coverType": "poster",
+      "remoteUrl": "https://artworks.thetvdb.com/banners/v4/season/1867293/posters/604f4520cd6f0.jpg"
+     }
+    ]
+   },
+   {
+    "seasonNumber": 30,
+    "monitored": false,
+    "images": [
+     {
+      "coverType": "poster",
+      "remoteUrl": "https://artworks.thetvdb.com/banners/v4/season/1906078/posters/604f453ba309e.jpg"
+     }
+    ]
+   },
+   {
+    "seasonNumber": 31,
+    "monitored": false,
+    "images": [
+     {
+      "coverType": "poster",
+      "remoteUrl": "https://artworks.thetvdb.com/banners/v4/season/1965614/posters/629ddea74b597.jpg"
+     }
+    ]
+   },
+   {
+    "seasonNumber": 32,
+    "monitored": false,
+    "images": [
+     {
+      "coverType": "poster",
+      "remoteUrl": "https://artworks.thetvdb.com/banners/v4/season/2002413/posters/629ddec66f203.jpg"
+     }
+    ]
+   },
+   {
+    "seasonNumber": 33,
+    "monitored": false,
+    "images": [
+     {
+      "coverType": "poster",
+      "remoteUrl": "https://artworks.thetvdb.com/banners/v4/season/2025568/posters/6706dba6a1641.jpg"
+     }
+    ]
+   }
+  ],
+  "year": 2002,
+  "path": "/tv/Top Gear",
+  "seasonFolder": true,
+  "monitored": false,
+  "useSceneNumbering": false,
+  "runtime": 60,
+  "tvdbId": 74608,
+  "tvRageId": 6753,
+  "tvMazeId": 522,
+  "tmdbId": 45,
+  "firstAired": "2002-10-20T00:00:00Z",
+  "lastAired": "2022-12-18T00:00:00Z",
+  "seriesType": "standard",
+  "cleanTitle": "topgear",
+  "imdbId": "tt1628033",
+  "titleSlug": "top-gear",
+  "certification": "TV-PG",
+  "genres": [
+   "Comedy",
+   "Documentary",
+   "Talk Show",
+   "Travel"
+  ],
+  "ratings": {
+   "votes": 138760,
+   "value": 8.7
+  },
+  "id": 72
+ },
+ {
+  "title": "Winning Time: The Rise of the Lakers Dynasty",
+  "alternateTitles": [
+   {
+    "title": "Tiempo de victoria: La dinast\u00eda de los Lakers",
+    "seasonNumber": -1
+   },
+   {
+    "title": "Winning Time Aufstieg der Lakers Dynastie",
+    "seasonNumber": -1
+   }
+  ],
+  "sortTitle": "winning time the rise of the lakers dynasty",
+  "status": "ended",
+  "ended": true,
+  "overview": "A fast-break series chronicling the professional and personal lives of the 1980s Los Angeles Lakers, one of sports\u2019 most revered and dominant dynasties \u2014 a team that defined an era, both on and off the court.",
+  "network": "HBO",
+  "airTime": "21:00",
+  "images": [
+   {
+    "coverType": "banner",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/v4/series/399904/banners/621548c1d00ff.jpg"
+   },
+   {
+    "coverType": "poster",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/v4/series/399904/posters/627e806fb3fcb.jpg"
+   },
+   {
+    "coverType": "fanart",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/v4/series/399904/backgrounds/6253f978d0701.jpg"
+   },
+   {
+    "coverType": "clearlogo",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/v4/series/399904/clearlogo/62154643ec97c.png"
+   }
+  ],
+  "originalLanguage": {
+   "id": 1,
+   "name": "English"
+  },
+  "seasons": [
+   {
+    "seasonNumber": 0,
+    "monitored": false,
+    "images": []
+   },
+   {
+    "seasonNumber": 1,
+    "monitored": false,
+    "images": []
+   },
+   {
+    "seasonNumber": 2,
+    "monitored": false,
+    "images": []
+   }
+  ],
+  "year": 2022,
+  "path": "/tv/Winning Time - The Rise of the Lakers Dynasty",
+  "seasonFolder": true,
+  "monitored": false,
+  "useSceneNumbering": false,
+  "runtime": 55,
+  "tvdbId": 399904,
+  "tvRageId": 0,
+  "tvMazeId": 59390,
+  "tmdbId": 124067,
+  "firstAired": "2022-03-06T00:00:00Z",
+  "lastAired": "2023-09-17T00:00:00Z",
+  "seriesType": "standard",
+  "cleanTitle": "winningtimeriselakersdynasty",
+  "imdbId": "tt10244600",
+  "titleSlug": "winning-time-the-rise-of-the-lakers-dynasty",
+  "certification": "TV-MA",
+  "genres": [
+   "Drama",
+   "Sport"
+  ],
+  "ratings": {
+   "votes": 32956,
+   "value": 8.3
+  },
+  "id": 103
+ },
+ {
+  "title": "Quantum Leap (2022)",
+  "alternateTitles": [
+   {
+    "title": "Quantum Leap (2022)",
+    "seasonNumber": -1
+   },
+   {
+    "title": "Quantum Leap Contratempos",
+    "seasonNumber": -1
+   },
+   {
+    "title": "Code quantum",
+    "seasonNumber": -1
+   },
+   {
+    "title": "Quantum Leap Zurueck in die Vergangenheit",
+    "seasonNumber": -1
+   }
+  ],
+  "sortTitle": "quantum leap 2022",
+  "status": "ended",
+  "ended": true,
+  "overview": "It's been nearly 30 years since Dr. Sam Beckett stepped into the Quantum Leap accelerator and vanished. Now, a new team, led by physicist Ben Song, has been assembled to restart the project in hope of understanding the mysteries behind the machine and the man who created it. Everything changes, however, when Ben makes an unauthorized leap into the past, leaving the team behind to solve the mystery of why he did it. At Ben's side throughout his leaps is Addison, who appears in the form of a hologram only Ben can see and hear. She's a decorated Army veteran who brings level-headed precision to her job. As Ben leaps from life to life, putting right what once went wrong, it becomes clear that he and the team are on a thrilling journey. But they also know that if they are going to solve the mystery of Ben's leap and bring him home, they must act fast or lose him forever.",
+  "network": "NBC",
+  "airTime": "22:00",
+  "images": [
+   {
+    "coverType": "banner",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/v4/series/419936/banners/632cc1d81cf60.jpg"
+   },
+   {
+    "coverType": "poster",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/v4/series/419936/posters/631218d743f4f.jpg"
+   },
+   {
+    "coverType": "fanart",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/v4/series/419936/backgrounds/631218eca27a8.jpg"
+   },
+   {
+    "coverType": "clearlogo",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/v4/series/419936/clearlogo/632cc19fed3ae.png"
+   }
+  ],
+  "originalLanguage": {
+   "id": 1,
+   "name": "English"
+  },
+  "seasons": [
+   {
+    "seasonNumber": 1,
+    "monitored": false,
+    "images": [
+     {
+      "coverType": "poster",
+      "remoteUrl": "https://artworks.thetvdb.com/banners/v4/season/1999689/posters/6318d4665edb7.jpg"
+     }
+    ]
+   },
+   {
+    "seasonNumber": 2,
+    "monitored": true,
+    "images": [
+     {
+      "coverType": "poster",
+      "remoteUrl": "https://artworks.thetvdb.com/banners/v4/season/2073158/posters/65060a49e791c.jpg"
+     }
+    ]
+   }
+  ],
+  "year": 2022,
+  "path": "/tv/Quantum Leap (2022)",
+  "seasonFolder": true,
+  "monitored": true,
+  "useSceneNumbering": false,
+  "runtime": 43,
+  "tvdbId": 419936,
+  "tvRageId": 0,
+  "tvMazeId": 59958,
+  "tmdbId": 202102,
+  "firstAired": "2022-09-19T00:00:00Z",
+  "lastAired": "2024-02-20T00:00:00Z",
+  "seriesType": "standard",
+  "cleanTitle": "quantumleap2022",
+  "imdbId": "tt17043230",
+  "titleSlug": "quantum-leap-2022",
+  "certification": "TV-PG",
+  "genres": [
+   "Action",
+   "Adventure",
+   "Drama",
+   "Mystery",
+   "Science Fiction"
+  ],
+  "ratings": {
+   "votes": 14755,
+   "value": 6.3
+  },
+  "id": 192
+ },
+ {
+  "title": "Night Court (2023)",
+  "alternateTitles": [
+   {
+    "title": "Night Court",
+    "seasonNumber": -1,
+    "comment": "Kitsune"
+   }
+  ],
+  "sortTitle": "night court 2023",
+  "status": "ended",
+  "ended": true,
+  "overview": "Unapologetically optimistic judge Abby Stone, the daughter of the late Harry Stone, follows in her father\u2019s footsteps as she presides over the night shift of a Manhattan arraignment court and tries to bring order to its crew of oddballs and cynics, most notably former night court prosecutor Dan Fielding.",
+  "network": "NBC",
+  "airTime": "20:30",
+  "images": [
+   {
+    "coverType": "banner",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/v4/series/410477/banners/63d0d5cee492a.jpg"
+   },
+   {
+    "coverType": "poster",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/v4/series/410477/posters/67387cddc4ac7.jpg"
+   },
+   {
+    "coverType": "fanart",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/v4/series/410477/backgrounds/67387b4a65907.jpg"
+   },
+   {
+    "coverType": "clearlogo",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/v4/series/410477/clearlogo/63af12dc0cfab.png"
+   }
+  ],
+  "originalLanguage": {
+   "id": 1,
+   "name": "English"
+  },
+  "seasons": [
+   {
+    "seasonNumber": 1,
+    "monitored": false,
+    "images": [
+     {
+      "coverType": "poster",
+      "remoteUrl": "https://artworks.thetvdb.com/banners/v4/season/1958281/posters/63d6803a1b289.jpg"
+     }
+    ]
+   },
+   {
+    "seasonNumber": 2,
+    "monitored": false,
+    "images": [
+     {
+      "coverType": "poster",
+      "remoteUrl": "https://artworks.thetvdb.com/banners/v4/season/2095254/posters/65cd2b642d6ae.jpg"
+     }
+    ]
+   },
+   {
+    "seasonNumber": 3,
+    "monitored": true,
+    "images": [
+     {
+      "coverType": "poster",
+      "remoteUrl": "https://artworks.thetvdb.com/banners/v4/season/2127278/posters/673c0b526d063.jpg"
+     }
+    ]
+   }
+  ],
+  "year": 2023,
+  "path": "/tv/Night Court (2023)",
+  "seasonFolder": true,
+  "monitored": true,
+  "useSceneNumbering": false,
+  "runtime": 22,
+  "tvdbId": 410477,
+  "tvRageId": 0,
+  "tvMazeId": 52482,
+  "tmdbId": 202101,
+  "firstAired": "2023-01-17T00:00:00Z",
+  "lastAired": "2025-05-06T00:00:00Z",
+  "seriesType": "standard",
+  "cleanTitle": "nightcourt2023",
+  "imdbId": "tt13798316",
+  "titleSlug": "night-court-2023",
+  "certification": "TV-PG",
+  "genres": [
+   "Comedy"
+  ],
+  "ratings": {
+   "votes": 6493,
+   "value": 5.8
+  },
+  "id": 211
+ },
+ {
+  "title": "Night Court",
+  "alternateTitles": [
+   {
+    "title": "Night Court-Harrys wundersames Strafgericht",
+    "seasonNumber": -1
+   }
+  ],
+  "sortTitle": "night court",
+  "status": "ended",
+  "ended": true,
+  "overview": "Judge Harold T. Stone presides over Manhattan's Night Court, where all of the petty, silly, and dime-a-dozen crimes get sent to be tried. Invariably, the cases appearing before the court are bizarre, but that's OK because Harry Stone is not your typical judge. He's assisted by a motley crew of clerks, attorneys, and bailiffs who often create as much chaos as the criminals they bring in for trial.",
+  "network": "NBC",
+  "airTime": "20:30",
+  "images": [
+   {
+    "coverType": "banner",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/graphical/70812-g.jpg"
+   },
+   {
+    "coverType": "poster",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/posters/70812-4.jpg"
+   },
+   {
+    "coverType": "fanart",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/fanart/original/70812-1.jpg"
+   },
+   {
+    "coverType": "clearlogo",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/v4/series/70812/clearlogo/6462aec89672f.png"
+   }
+  ],
+  "originalLanguage": {
+   "id": 1,
+   "name": "English"
+  },
+  "seasons": [
+   {
+    "seasonNumber": 0,
+    "monitored": false,
+    "images": []
+   },
+   {
+    "seasonNumber": 1,
+    "monitored": false,
+    "images": [
+     {
+      "coverType": "poster",
+      "remoteUrl": "https://artworks.thetvdb.com/banners/v4/season/1105/posters/63bae25aa5f08.jpg"
+     }
+    ]
+   },
+   {
+    "seasonNumber": 2,
+    "monitored": false,
+    "images": [
+     {
+      "coverType": "poster",
+      "remoteUrl": "https://artworks.thetvdb.com/banners/seasons/70812-2-2.jpg"
+     }
+    ]
+   },
+   {
+    "seasonNumber": 3,
+    "monitored": false,
+    "images": [
+     {
+      "coverType": "poster",
+      "remoteUrl": "https://artworks.thetvdb.com/banners/seasons/70812-3-2.jpg"
+     }
+    ]
+   },
+   {
+    "seasonNumber": 4,
+    "monitored": false,
+    "images": [
+     {
+      "coverType": "poster",
+      "remoteUrl": "https://artworks.thetvdb.com/banners/seasons/70812-4-2.jpg"
+     }
+    ]
+   },
+   {
+    "seasonNumber": 5,
+    "monitored": false,
+    "images": [
+     {
+      "coverType": "poster",
+      "remoteUrl": "https://artworks.thetvdb.com/banners/seasons/70812-5-2.jpg"
+     }
+    ]
+   },
+   {
+    "seasonNumber": 6,
+    "monitored": false,
+    "images": [
+     {
+      "coverType": "poster",
+      "remoteUrl": "https://artworks.thetvdb.com/banners/seasons/70812-6-2.jpg"
+     }
+    ]
+   },
+   {
+    "seasonNumber": 7,
+    "monitored": false,
+    "images": [
+     {
+      "coverType": "poster",
+      "remoteUrl": "https://artworks.thetvdb.com/banners/seasons/70812-7-2.jpg"
+     }
+    ]
+   },
+   {
+    "seasonNumber": 8,
+    "monitored": false,
+    "images": [
+     {
+      "coverType": "poster",
+      "remoteUrl": "https://artworks.thetvdb.com/banners/seasons/70812-8-2.jpg"
+     }
+    ]
+   },
+   {
+    "seasonNumber": 9,
+    "monitored": false,
+    "images": [
+     {
+      "coverType": "poster",
+      "remoteUrl": "https://artworks.thetvdb.com/banners/seasons/70812-9-2.jpg"
+     }
+    ]
+   }
+  ],
+  "year": 1984,
+  "path": "/tv/Night Court",
+  "seasonFolder": true,
+  "monitored": false,
+  "useSceneNumbering": false,
+  "runtime": 25,
+  "tvdbId": 70812,
+  "tvRageId": 4663,
+  "tvMazeId": 1489,
+  "tmdbId": 162,
+  "firstAired": "1984-01-04T00:00:00Z",
+  "lastAired": "1992-05-13T00:00:00Z",
+  "seriesType": "standard",
+  "cleanTitle": "nightcourt",
+  "imdbId": "tt0086770",
+  "titleSlug": "night-court",
+  "certification": "TV-PG",
+  "genres": [
+   "Comedy"
+  ],
+  "ratings": {
+   "votes": 20005,
+   "value": 7.7
+  },
+  "id": 212
+ },
+ {
+  "title": "Last Week Tonight with John Oliver",
+  "alternateTitles": [],
+  "sortTitle": "last week tonight with john oliver",
+  "status": "continuing",
+  "ended": false,
+  "overview": "Last Week Tonight with John Oliver is an American late-night talk and news satire television program.  \r\nLWT draws its comedy and satire from recent news stories, political figures, media organizations, pop culture, and often aspects of the show itself.",
+  "network": "HBO",
+  "airTime": "23:00",
+  "images": [
+   {
+    "coverType": "banner",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/graphical/278518-g2.jpg"
+   },
+   {
+    "coverType": "poster",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/v4/series/278518/posters/63efe1e457f45.jpg"
+   },
+   {
+    "coverType": "fanart",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/fanart/original/278518-5.jpg"
+   },
+   {
+    "coverType": "clearlogo",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/v4/series/278518/clearlogo/611b7eb8c4fca.png"
+   }
+  ],
+  "originalLanguage": {
+   "id": 1,
+   "name": "English"
+  },
+  "seasons": [
+   {
+    "seasonNumber": 0,
+    "monitored": false,
+    "images": []
+   },
+   {
+    "seasonNumber": 1,
+    "monitored": false,
+    "images": [
+     {
+      "coverType": "poster",
+      "remoteUrl": "https://artworks.thetvdb.com/banners/series/278518/seasons/576715/posters/62115148.jpg"
+     }
+    ]
+   },
+   {
+    "seasonNumber": 2,
+    "monitored": false,
+    "images": [
+     {
+      "coverType": "poster",
+      "remoteUrl": "https://artworks.thetvdb.com/banners/series/278518/seasons/603415/posters/62115155.jpg"
+     }
+    ]
+   },
+   {
+    "seasonNumber": 3,
+    "monitored": false,
+    "images": [
+     {
+      "coverType": "poster",
+      "remoteUrl": "https://artworks.thetvdb.com/banners/series/278518/seasons/650047/posters/62115149.jpg"
+     }
+    ]
+   },
+   {
+    "seasonNumber": 4,
+    "monitored": false,
+    "images": [
+     {
+      "coverType": "poster",
+      "remoteUrl": "https://artworks.thetvdb.com/banners/series/278518/seasons/688894/posters/62115150.jpg"
+     }
+    ]
+   },
+   {
+    "seasonNumber": 5,
+    "monitored": false,
+    "images": [
+     {
+      "coverType": "poster",
+      "remoteUrl": "https://artworks.thetvdb.com/banners/series/278518/seasons/743996/posters/62115151.jpg"
+     }
+    ]
+   },
+   {
+    "seasonNumber": 6,
+    "monitored": false,
+    "images": [
+     {
+      "coverType": "poster",
+      "remoteUrl": "https://artworks.thetvdb.com/banners/seasons/5cfabb881b110.jpg"
+     },
+     {
+      "coverType": "banner",
+      "remoteUrl": "https://artworks.thetvdb.com/banners/seasonswide/5cd93ef3a7914.jpg"
+     }
+    ]
+   },
+   {
+    "seasonNumber": 7,
+    "monitored": false,
+    "images": [
+     {
+      "coverType": "poster",
+      "remoteUrl": "https://artworks.thetvdb.com/banners/series/278518/seasons/1815070/posters/62115153.jpg"
+     },
+     {
+      "coverType": "banner",
+      "remoteUrl": "https://artworks.thetvdb.com/banners/series/278518/seasons/1815070/banners/62083463.jpg"
+     }
+    ]
+   },
+   {
+    "seasonNumber": 8,
+    "monitored": false,
+    "images": [
+     {
+      "coverType": "poster",
+      "remoteUrl": "https://artworks.thetvdb.com/banners/v4/season/1894562/posters/60a432ab72647.jpg"
+     }
+    ]
+   },
+   {
+    "seasonNumber": 9,
+    "monitored": false,
+    "images": [
+     {
+      "coverType": "poster",
+      "remoteUrl": "https://artworks.thetvdb.com/banners/v4/season/1901101/posters/622fe6adad421.jpg"
+     }
+    ]
+   },
+   {
+    "seasonNumber": 10,
+    "monitored": false,
+    "images": [
+     {
+      "coverType": "poster",
+      "remoteUrl": "https://artworks.thetvdb.com/banners/v4/season/2016207/posters/654d58b0966e8.jpg"
+     }
+    ]
+   },
+   {
+    "seasonNumber": 11,
+    "monitored": false,
+    "images": [
+     {
+      "coverType": "poster",
+      "remoteUrl": "https://artworks.thetvdb.com/banners/v4/season/2105831/posters/65d36a270dd89.jpg"
+     }
+    ]
+   },
+   {
+    "seasonNumber": 12,
+    "monitored": false,
+    "images": [
+     {
+      "coverType": "poster",
+      "remoteUrl": "https://artworks.thetvdb.com/banners/v4/season/2167198/posters/67b362732ade1.jpg"
+     }
+    ]
+   },
+   {
+    "seasonNumber": 13,
+    "monitored": true,
+    "images": [
+     {
+      "coverType": "poster",
+      "remoteUrl": "https://artworks.thetvdb.com/banners/v4/season/2217594/posters/6993a6c9ce5fe.jpg"
+     }
+    ]
+   }
+  ],
+  "year": 2014,
+  "path": "/tv/Last Week Tonight with John Oliver",
+  "seasonFolder": true,
+  "monitored": true,
+  "useSceneNumbering": false,
+  "runtime": 33,
+  "tvdbId": 278518,
+  "tvRageId": 40882,
+  "tvMazeId": 263,
+  "tmdbId": 60694,
+  "firstAired": "2014-04-27T00:00:00Z",
+  "lastAired": "2026-11-15T00:00:00Z",
+  "seriesType": "standard",
+  "cleanTitle": "lastweektonightwithjohnoliver",
+  "imdbId": "tt3530232",
+  "titleSlug": "last-week-tonight-with-john-oliver",
+  "certification": "TV-MA",
+  "genres": [
+   "Comedy",
+   "News",
+   "Talk Show"
+  ],
+  "ratings": {
+   "votes": 106437,
+   "value": 8.8
+  },
+  "id": 260
+ },
+ {
+  "title": "Temptation Island (US)",
+  "alternateTitles": [
+   {
+    "title": "Temptation Island 2019",
+    "seasonNumber": -1
+   },
+   {
+    "title": "Temptation Island",
+    "seasonNumber": -1
+   }
+  ],
+  "sortTitle": "temptation island us",
+  "status": "continuing",
+  "ended": false,
+  "overview": "Couples travel to a tropical paradise where they are forced to decide if they're ready to commit to one another for the rest of their lives.",
+  "network": "Netflix",
+  "airTime": "03:00",
+  "images": [
+   {
+    "coverType": "banner",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/graphical/5c372e905685c.jpg"
+   },
+   {
+    "coverType": "poster",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/v4/series/355456/posters/623ca468ab287.jpg"
+   },
+   {
+    "coverType": "fanart",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/fanart/original/5c372c0cd9091.jpg"
+   },
+   {
+    "coverType": "clearlogo",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/v4/series/355456/clearlogo/611e8aef5f599.png"
+   }
+  ],
+  "originalLanguage": {
+   "id": 1,
+   "name": "English"
+  },
+  "seasons": [
+   {
+    "seasonNumber": 0,
+    "monitored": false,
+    "images": []
+   },
+   {
+    "seasonNumber": 1,
+    "monitored": false,
+    "images": []
+   },
+   {
+    "seasonNumber": 2,
+    "monitored": false,
+    "images": []
+   },
+   {
+    "seasonNumber": 3,
+    "monitored": false,
+    "images": []
+   },
+   {
+    "seasonNumber": 4,
+    "monitored": false,
+    "images": [
+     {
+      "coverType": "poster",
+      "remoteUrl": "https://artworks.thetvdb.com/banners/v4/season/1986627/posters/625094cb43a03.jpg"
+     }
+    ]
+   },
+   {
+    "seasonNumber": 5,
+    "monitored": false,
+    "images": []
+   },
+   {
+    "seasonNumber": 6,
+    "monitored": false,
+    "images": [
+     {
+      "coverType": "poster",
+      "remoteUrl": "https://artworks.thetvdb.com/banners/v4/season/2171442/posters/67db30e1c1ee9.jpg"
+     }
+    ]
+   },
+   {
+    "seasonNumber": 7,
+    "monitored": true,
+    "images": []
+   }
+  ],
+  "year": 2019,
+  "path": "/tv/Temptation Island (US)",
+  "seasonFolder": true,
+  "monitored": true,
+  "useSceneNumbering": false,
+  "runtime": 46,
+  "tvdbId": 355456,
+  "tvRageId": 0,
+  "tvMazeId": 40169,
+  "tmdbId": 85904,
+  "firstAired": "2019-01-15T00:00:00Z",
+  "lastAired": "2026-04-10T00:00:00Z",
+  "seriesType": "standard",
+  "cleanTitle": "temptationislandus",
+  "imdbId": "tt8694398",
+  "titleSlug": "temptation-island-us",
+  "certification": "TV-14",
+  "genres": [
+   "Reality",
+   "Romance"
+  ],
+  "ratings": {
+   "votes": 1782,
+   "value": 6.1
+  },
+  "id": 283
+ },
+ {
+  "title": "Friends",
+  "alternateTitles": [],
+  "sortTitle": "friends",
+  "status": "ended",
+  "ended": true,
+  "overview": "Rachel Green, Ross Geller, Monica Geller, Joey Tribbiani, Chandler Bing and Phoebe Buffay are six 20 something year-olds, living off one another in the heart of New York City. Over the course of ten years, this average group of buddies goes through massive mayhem, family trouble, past and future romances, fights, laughs, tears and surprises as they learn what it really means to be a friend.",
+  "network": "NBC",
+  "airTime": "20:00",
+  "images": [
+   {
+    "coverType": "banner",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/graphical/79168-g5.jpg"
+   },
+   {
+    "coverType": "poster",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/posters/79168-27.jpg"
+   },
+   {
+    "coverType": "fanart",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/fanart/original/79168-6.jpg"
+   },
+   {
+    "coverType": "clearlogo",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/v4/series/79168/clearlogo/611b51105bdc8.png"
+   }
+  ],
+  "originalLanguage": {
+   "id": 1,
+   "name": "English"
+  },
+  "seasons": [
+   {
+    "seasonNumber": 0,
+    "monitored": false,
+    "images": [
+     {
+      "coverType": "poster",
+      "remoteUrl": "https://artworks.thetvdb.com/banners/v4/season/26613/posters/64fa3104af175.jpg"
+     },
+     {
+      "coverType": "banner",
+      "remoteUrl": "https://artworks.thetvdb.com/banners/seasonswide/79168-0-2.jpg"
+     }
+    ]
+   },
+   {
+    "seasonNumber": 1,
+    "monitored": false,
+    "images": [
+     {
+      "coverType": "poster",
+      "remoteUrl": "https://artworks.thetvdb.com/banners/v4/season/16102/posters/64fa317c6141f.jpg"
+     },
+     {
+      "coverType": "banner",
+      "remoteUrl": "https://artworks.thetvdb.com/banners/seasonswide/79168-1-2.jpg"
+     }
+    ]
+   },
+   {
+    "seasonNumber": 2,
+    "monitored": false,
+    "images": [
+     {
+      "coverType": "poster",
+      "remoteUrl": "https://artworks.thetvdb.com/banners/v4/season/16104/posters/64fa3198a0eb7.jpg"
+     },
+     {
+      "coverType": "banner",
+      "remoteUrl": "https://artworks.thetvdb.com/banners/seasonswide/79168-2-2.jpg"
+     }
+    ]
+   },
+   {
+    "seasonNumber": 3,
+    "monitored": false,
+    "images": [
+     {
+      "coverType": "poster",
+      "remoteUrl": "https://artworks.thetvdb.com/banners/v4/season/16105/posters/64fa31cd5a874.jpg"
+     },
+     {
+      "coverType": "banner",
+      "remoteUrl": "https://artworks.thetvdb.com/banners/seasonswide/79168-3-2.jpg"
+     }
+    ]
+   },
+   {
+    "seasonNumber": 4,
+    "monitored": false,
+    "images": [
+     {
+      "coverType": "poster",
+      "remoteUrl": "https://artworks.thetvdb.com/banners/v4/season/16106/posters/64fa31ff06231.jpg"
+     },
+     {
+      "coverType": "banner",
+      "remoteUrl": "https://artworks.thetvdb.com/banners/seasonswide/79168-4-2.jpg"
+     }
+    ]
+   },
+   {
+    "seasonNumber": 5,
+    "monitored": false,
+    "images": [
+     {
+      "coverType": "poster",
+      "remoteUrl": "https://artworks.thetvdb.com/banners/v4/season/16107/posters/64fa329f8e53d.jpg"
+     },
+     {
+      "coverType": "banner",
+      "remoteUrl": "https://artworks.thetvdb.com/banners/seasonswide/79168-5-2.jpg"
+     }
+    ]
+   },
+   {
+    "seasonNumber": 6,
+    "monitored": false,
+    "images": [
+     {
+      "coverType": "poster",
+      "remoteUrl": "https://artworks.thetvdb.com/banners/v4/season/16108/posters/64fa32c21500d.jpg"
+     },
+     {
+      "coverType": "banner",
+      "remoteUrl": "https://artworks.thetvdb.com/banners/seasonswide/79168-6-2.jpg"
+     }
+    ]
+   },
+   {
+    "seasonNumber": 7,
+    "monitored": false,
+    "images": [
+     {
+      "coverType": "poster",
+      "remoteUrl": "https://artworks.thetvdb.com/banners/v4/season/16109/posters/64fa331a61f55.jpg"
+     },
+     {
+      "coverType": "banner",
+      "remoteUrl": "https://artworks.thetvdb.com/banners/seasonswide/79168-7-2.jpg"
+     }
+    ]
+   },
+   {
+    "seasonNumber": 8,
+    "monitored": false,
+    "images": [
+     {
+      "coverType": "poster",
+      "remoteUrl": "https://artworks.thetvdb.com/banners/v4/season/16110/posters/64fa33397c91b.jpg"
+     },
+     {
+      "coverType": "banner",
+      "remoteUrl": "https://artworks.thetvdb.com/banners/seasonswide/79168-8-2.jpg"
+     }
+    ]
+   },
+   {
+    "seasonNumber": 9,
+    "monitored": false,
+    "images": [
+     {
+      "coverType": "poster",
+      "remoteUrl": "https://artworks.thetvdb.com/banners/v4/season/16111/posters/64fa33597f42f.jpg"
+     },
+     {
+      "coverType": "banner",
+      "remoteUrl": "https://artworks.thetvdb.com/banners/seasonswide/79168-9-2.jpg"
+     }
+    ]
+   },
+   {
+    "seasonNumber": 10,
+    "monitored": false,
+    "images": [
+     {
+      "coverType": "poster",
+      "remoteUrl": "https://artworks.thetvdb.com/banners/v4/season/16103/posters/64fa337a78e64.jpg"
+     },
+     {
+      "coverType": "banner",
+      "remoteUrl": "https://artworks.thetvdb.com/banners/seasonswide/79168-10-2.jpg"
+     }
+    ]
+   }
+  ],
+  "year": 1994,
+  "path": "/tv/Friends",
+  "seasonFolder": true,
+  "monitored": false,
+  "useSceneNumbering": false,
+  "runtime": 22,
+  "tvdbId": 79168,
+  "tvRageId": 3616,
+  "tvMazeId": 431,
+  "tmdbId": 1668,
+  "firstAired": "1994-09-22T00:00:00Z",
+  "lastAired": "2004-05-06T00:00:00Z",
+  "seriesType": "standard",
+  "cleanTitle": "friends",
+  "imdbId": "tt0108778",
+  "titleSlug": "friends",
+  "certification": "TV-14",
+  "genres": [
+   "Comedy"
+  ],
+  "ratings": {
+   "votes": 1214681,
+   "value": 8.8
+  },
+  "id": 294
+ },
+ {
+  "title": "Avatar: The Last Airbender (2024)",
+  "alternateTitles": [
+   {
+    "title": "Avatar - Der Herr der Elemente 2024",
+    "seasonNumber": -1
+   },
+   {
+    "title": "Avatar: The Last Airbender",
+    "seasonNumber": -1,
+    "comment": "LiTTLEBLUEMAN"
+   },
+   {
+    "title": "Avatar: Der Herr der Elemente (2024)",
+    "seasonNumber": -1
+   },
+   {
+    "title": "Avatar The Last Airbender",
+    "seasonNumber": -1,
+    "comment": "HHWEB"
+   },
+   {
+    "title": "Avatar: La leyenda de Aang",
+    "seasonNumber": -1
+   },
+   {
+    "title": "Avatar The Last Airbender",
+    "seasonNumber": -1,
+    "comment": "Rapta"
+   }
+  ],
+  "sortTitle": "avatar the last airbender 2024",
+  "status": "continuing",
+  "ended": false,
+  "overview": "A young boy known as the Avatar must master the four elemental powers to save a world at war \u2014 and fight a ruthless enemy bent on stopping him.",
+  "network": "Netflix",
+  "airTime": "03:00",
+  "images": [
+   {
+    "coverType": "banner",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/v4/series/385925/banners/654da2a16e017.jpg"
+   },
+   {
+    "coverType": "poster",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/v4/series/385925/posters/6a0efa9d06e30.jpg"
+   },
+   {
+    "coverType": "fanart",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/v4/series/385925/backgrounds/65dabe7c7a9e6.jpg"
+   },
+   {
+    "coverType": "clearlogo",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/v4/series/385925/clearlogo/654da2d8aed32.png"
+   }
+  ],
+  "originalLanguage": {
+   "id": 1,
+   "name": "English"
+  },
+  "seasons": [
+   {
+    "seasonNumber": 1,
+    "monitored": false,
+    "images": [
+     {
+      "coverType": "poster",
+      "remoteUrl": "https://artworks.thetvdb.com/banners/v4/season/1857198/posters/65caba9f711ae.jpg"
+     },
+     {
+      "coverType": "banner",
+      "remoteUrl": "https://artworks.thetvdb.com/banners/v4/season/1857198/banners/65d962f8660d3.jpg"
+     }
+    ]
+   },
+   {
+    "seasonNumber": 2,
+    "monitored": false,
+    "images": [
+     {
+      "coverType": "poster",
+      "remoteUrl": "https://artworks.thetvdb.com/banners/v4/season/2208308/posters/6a27696a78712.jpg"
+     }
+    ]
+   }
+  ],
+  "year": 2024,
+  "path": "/tv/Avatar - The Last Airbender (2024)",
+  "seasonFolder": true,
+  "monitored": true,
+  "useSceneNumbering": false,
+  "runtime": 58,
+  "tvdbId": 385925,
+  "tvRageId": 0,
+  "tvMazeId": 38753,
+  "tmdbId": 82452,
+  "firstAired": "2024-02-22T00:00:00Z",
+  "lastAired": "2026-06-25T00:00:00Z",
+  "seriesType": "standard",
+  "cleanTitle": "avatarlastairbender2024",
+  "imdbId": "tt9018736",
+  "titleSlug": "avatar-the-last-airbender-2024",
+  "certification": "TV-PG",
+  "genres": [
+   "Action",
+   "Adventure",
+   "Comedy",
+   "Drama",
+   "Fantasy",
+   "Mystery"
+  ],
+  "ratings": {
+   "votes": 94962,
+   "value": 7.1
+  },
+  "id": 330
+ },
+ {
+  "title": "Your Friends & Neighbors",
+  "alternateTitles": [
+   {
+    "title": "Vicios ocultos",
+    "seasonNumber": -1
+   },
+   {
+    "title": "Your Friends and Neighbours",
+    "seasonNumber": -1
+   },
+   {
+    "title": "Vrais voisins, faux amis",
+    "seasonNumber": -1
+   }
+  ],
+  "sortTitle": "your friends neighbors",
+  "status": "continuing",
+  "ended": false,
+  "overview": "When a financial titan suddenly finds himself divorced and jobless, he starts robbing his wealthy neighbors to stay afloat. Stealing from his own social circle strangely exhilarates him\u2014but he gradually gets tangled in a deadly web.",
+  "network": "Apple TV",
+  "airTime": "00:00",
+  "images": [
+   {
+    "coverType": "banner",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/v4/series/443433/banners/67f9d62c3f56c.jpg"
+   },
+   {
+    "coverType": "poster",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/v4/series/443433/posters/69cfad558ba40.jpg"
+   },
+   {
+    "coverType": "fanart",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/v4/series/443433/backgrounds/69cfae6d8c479.jpg"
+   },
+   {
+    "coverType": "clearlogo",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/v4/series/443433/clearlogo/67f9d4d1ad904.png"
+   }
+  ],
+  "originalLanguage": {
+   "id": 1,
+   "name": "English"
+  },
+  "seasons": [
+   {
+    "seasonNumber": 1,
+    "monitored": false,
+    "images": [
+     {
+      "coverType": "poster",
+      "remoteUrl": "https://artworks.thetvdb.com/banners/v4/season/2099095/posters/681e28440cc8f.jpg"
+     }
+    ]
+   },
+   {
+    "seasonNumber": 2,
+    "monitored": true,
+    "images": [
+     {
+      "coverType": "poster",
+      "remoteUrl": "https://artworks.thetvdb.com/banners/v4/season/2157056/posters/69cc998b6a217.jpg"
+     }
+    ]
+   }
+  ],
+  "year": 2025,
+  "path": "/tv/Your Friends & Neighbors",
+  "seasonFolder": true,
+  "monitored": true,
+  "useSceneNumbering": false,
+  "runtime": 54,
+  "tvdbId": 443433,
+  "tvRageId": 0,
+  "tvMazeId": 73484,
+  "tmdbId": 241609,
+  "firstAired": "2025-04-11T00:00:00Z",
+  "lastAired": "2026-06-05T00:00:00Z",
+  "seriesType": "standard",
+  "cleanTitle": "yourfriendsneighbors",
+  "imdbId": "tt30459041",
+  "titleSlug": "your-friends-and-neighbors",
+  "certification": "TV-MA",
+  "genres": [
+   "Crime",
+   "Drama"
+  ],
+  "ratings": {
+   "votes": 70043,
+   "value": 7.6
+  },
+  "id": 413
+ },
+ {
+  "title": "Thomas the Tank Engine & Friends",
+  "alternateTitles": [
+   {
+    "title": "Thomas and Friends",
+    "seasonNumber": -1
+   },
+   {
+    "title": "Thomas und Seine Freunde",
+    "seasonNumber": -1
+   },
+   {
+    "title": "Thomas the Tank Engine and Friends UK",
+    "seasonNumber": -1
+   }
+  ],
+  "sortTitle": "thomas the tank engine friends",
+  "status": "ended",
+  "ended": true,
+  "overview": "The adventures of Thomas the Tank Engine and all of his engine friends on the Island of Sodor.",
+  "network": "5",
+  "airTime": "20:00",
+  "images": [
+   {
+    "coverType": "banner",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/graphical/11466-g.jpg"
+   },
+   {
+    "coverType": "poster",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/posters/78949-3.jpg"
+   },
+   {
+    "coverType": "fanart",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/fanart/original/78949-5.jpg"
+   },
+   {
+    "coverType": "clearlogo",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/v4/series/78949/clearlogo/611b8af145183.png"
+   }
+  ],
+  "originalLanguage": {
+   "id": 1,
+   "name": "English"
+  },
+  "seasons": [
+   {
+    "seasonNumber": 0,
+    "monitored": false,
+    "images": [
+     {
+      "coverType": "poster",
+      "remoteUrl": "https://artworks.thetvdb.com/banners/series/78949/seasons/26398/posters/62077592.jpg"
+     }
+    ]
+   },
+   {
+    "seasonNumber": 1,
+    "monitored": false,
+    "images": [
+     {
+      "coverType": "poster",
+      "remoteUrl": "https://artworks.thetvdb.com/banners/v4/season/15885/posters/68eac50bad1b2.jpg"
+     },
+     {
+      "coverType": "banner",
+      "remoteUrl": "https://artworks.thetvdb.com/banners/seasonswide/78949-1.jpg"
+     }
+    ]
+   },
+   {
+    "seasonNumber": 2,
+    "monitored": false,
+    "images": [
+     {
+      "coverType": "poster",
+      "remoteUrl": "https://artworks.thetvdb.com/banners/v4/season/15888/posters/68eac557c664c.jpg"
+     },
+     {
+      "coverType": "banner",
+      "remoteUrl": "https://artworks.thetvdb.com/banners/seasonswide/78949-2.jpg"
+     }
+    ]
+   },
+   {
+    "seasonNumber": 3,
+    "monitored": false,
+    "images": [
+     {
+      "coverType": "poster",
+      "remoteUrl": "https://artworks.thetvdb.com/banners/v4/season/15889/posters/68eac5b94b5fd.jpg"
+     },
+     {
+      "coverType": "banner",
+      "remoteUrl": "https://artworks.thetvdb.com/banners/seasonswide/78949-3.jpg"
+     }
+    ]
+   },
+   {
+    "seasonNumber": 4,
+    "monitored": false,
+    "images": [
+     {
+      "coverType": "poster",
+      "remoteUrl": "https://artworks.thetvdb.com/banners/v4/season/15890/posters/69ab57651bc43.jpg"
+     },
+     {
+      "coverType": "banner",
+      "remoteUrl": "https://artworks.thetvdb.com/banners/seasonswide/78949-4.jpg"
+     }
+    ]
+   },
+   {
+    "seasonNumber": 5,
+    "monitored": false,
+    "images": [
+     {
+      "coverType": "poster",
+      "remoteUrl": "https://artworks.thetvdb.com/banners/v4/season/15891/posters/69ab5691c362a.jpg"
+     },
+     {
+      "coverType": "banner",
+      "remoteUrl": "https://artworks.thetvdb.com/banners/seasonswide/78949-5.jpg"
+     }
+    ]
+   },
+   {
+    "seasonNumber": 6,
+    "monitored": false,
+    "images": [
+     {
+      "coverType": "poster",
+      "remoteUrl": "https://artworks.thetvdb.com/banners/series/78949/seasons/15892/posters/62077598.jpg"
+     }
+    ]
+   },
+   {
+    "seasonNumber": 7,
+    "monitored": false,
+    "images": [
+     {
+      "coverType": "poster",
+      "remoteUrl": "https://artworks.thetvdb.com/banners/series/78949/seasons/15893/posters/62077599.jpg"
+     }
+    ]
+   },
+   {
+    "seasonNumber": 8,
+    "monitored": false,
+    "images": [
+     {
+      "coverType": "poster",
+      "remoteUrl": "https://artworks.thetvdb.com/banners/series/78949/seasons/15894/posters/62077600.jpg"
+     }
+    ]
+   },
+   {
+    "seasonNumber": 9,
+    "monitored": false,
+    "images": [
+     {
+      "coverType": "poster",
+      "remoteUrl": "https://artworks.thetvdb.com/banners/v4/season/15895/posters/666f161721120.jpg"
+     }
+    ]
+   },
+   {
+    "seasonNumber": 10,
+    "monitored": false,
+    "images": [
+     {
+      "coverType": "poster",
+      "remoteUrl": "https://artworks.thetvdb.com/banners/series/78949/seasons/30548/posters/62077603.jpg"
+     }
+    ]
+   },
+   {
+    "seasonNumber": 11,
+    "monitored": false,
+    "images": [
+     {
+      "coverType": "poster",
+      "remoteUrl": "https://artworks.thetvdb.com/banners/series/78949/seasons/30549/posters/62077604.jpg"
+     }
+    ]
+   },
+   {
+    "seasonNumber": 12,
+    "monitored": false,
+    "images": [
+     {
+      "coverType": "poster",
+      "remoteUrl": "https://artworks.thetvdb.com/banners/v4/season/40670/posters/666f0820bb053.jpg"
+     }
+    ]
+   },
+   {
+    "seasonNumber": 13,
+    "monitored": false,
+    "images": [
+     {
+      "coverType": "poster",
+      "remoteUrl": "https://artworks.thetvdb.com/banners/series/78949/seasons/207201/posters/62077607.jpg"
+     }
+    ]
+   },
+   {
+    "seasonNumber": 14,
+    "monitored": false,
+    "images": [
+     {
+      "coverType": "poster",
+      "remoteUrl": "https://artworks.thetvdb.com/banners/series/78949/seasons/334401/posters/62077608.jpg"
+     }
+    ]
+   },
+   {
+    "seasonNumber": 15,
+    "monitored": false,
+    "images": [
+     {
+      "coverType": "poster",
+      "remoteUrl": "https://artworks.thetvdb.com/banners/series/78949/seasons/441151/posters/62077609.jpg"
+     }
+    ]
+   },
+   {
+    "seasonNumber": 16,
+    "monitored": false,
+    "images": [
+     {
+      "coverType": "poster",
+      "remoteUrl": "https://artworks.thetvdb.com/banners/series/78949/seasons/485410/posters/62077610.jpg"
+     }
+    ]
+   },
+   {
+    "seasonNumber": 17,
+    "monitored": false,
+    "images": [
+     {
+      "coverType": "poster",
+      "remoteUrl": "https://artworks.thetvdb.com/banners/v4/season/523139/posters/666f0ae6a7512.jpg"
+     }
+    ]
+   },
+   {
+    "seasonNumber": 18,
+    "monitored": false,
+    "images": [
+     {
+      "coverType": "poster",
+      "remoteUrl": "https://artworks.thetvdb.com/banners/v4/season/577244/posters/666f144becc5e.jpg"
+     }
+    ]
+   },
+   {
+    "seasonNumber": 19,
+    "monitored": false,
+    "images": [
+     {
+      "coverType": "poster",
+      "remoteUrl": "https://artworks.thetvdb.com/banners/v4/season/594104/posters/66706489a3817.jpg"
+     }
+    ]
+   },
+   {
+    "seasonNumber": 20,
+    "monitored": false,
+    "images": [
+     {
+      "coverType": "poster",
+      "remoteUrl": "https://artworks.thetvdb.com/banners/seasons/5d66fb36a9947.jpg"
+     }
+    ]
+   },
+   {
+    "seasonNumber": 21,
+    "monitored": false,
+    "images": [
+     {
+      "coverType": "poster",
+      "remoteUrl": "https://artworks.thetvdb.com/banners/v4/season/730618/posters/666f11fc2081e.jpg"
+     }
+    ]
+   },
+   {
+    "seasonNumber": 22,
+    "monitored": false,
+    "images": [
+     {
+      "coverType": "poster",
+      "remoteUrl": "https://artworks.thetvdb.com/banners/seasons/5d66fb5764d90.jpg"
+     }
+    ]
+   },
+   {
+    "seasonNumber": 23,
+    "monitored": false,
+    "images": [
+     {
+      "coverType": "poster",
+      "remoteUrl": "https://artworks.thetvdb.com/banners/v4/season/808968/posters/666f0f8a423ce.jpg"
+     }
+    ]
+   },
+   {
+    "seasonNumber": 24,
+    "monitored": false,
+    "images": [
+     {
+      "coverType": "poster",
+      "remoteUrl": "https://artworks.thetvdb.com/banners/v4/season/1834939/posters/6634e79fb03c2.jpg"
+     }
+    ]
+   }
+  ],
+  "year": 1984,
+  "path": "/tv/Thomas the Tank Engine & Friends",
+  "seasonFolder": true,
+  "monitored": false,
+  "useSceneNumbering": false,
+  "runtime": 10,
+  "tvdbId": 78949,
+  "tvRageId": 6340,
+  "tvMazeId": 6458,
+  "tmdbId": 2304,
+  "firstAired": "1984-10-09T00:00:00Z",
+  "lastAired": "2021-01-20T00:00:00Z",
+  "seriesType": "standard",
+  "cleanTitle": "thomastankenginefriends",
+  "imdbId": "tt0086815",
+  "titleSlug": "thomas-the-tank-engine-and-friends",
+  "certification": "TV-Y",
+  "genres": [
+   "Adventure",
+   "Animation",
+   "Children",
+   "Comedy",
+   "Drama",
+   "Family",
+   "Fantasy"
+  ],
+  "ratings": {
+   "votes": 8472,
+   "value": 6.5
+  },
+  "id": 420
+ },
+ {
+  "title": "Deadliest Catch",
+  "alternateTitles": [
+   {
+    "title": "Der gefaehrlichste Job Alaskas Die Serie",
+    "seasonNumber": -1
+   },
+   {
+    "title": "Der gef\u00e4hrlichste Job Alaskas Die Serie",
+    "seasonNumber": -1
+   },
+   {
+    "title": "Fang des Lebens - Der gefaehrlichste Job Alaskas",
+    "seasonNumber": -1
+   },
+   {
+    "title": "Pesca Mortal",
+    "seasonNumber": -1
+   }
+  ],
+  "sortTitle": "deadliest catch",
+  "status": "continuing",
+  "ended": false,
+  "overview": "Forty-foot waves, 700 pound crab pots, freezing temperatures and your mortality staring you in the face\u2026it's all in a day's work for these modern day prospectors. During each episode we will watch crews race to meet their quota and make it home safely.",
+  "network": "Discovery",
+  "airTime": "20:00",
+  "images": [
+   {
+    "coverType": "banner",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/graphical/78957-g.jpg"
+   },
+   {
+    "coverType": "poster",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/posters/78957-4.jpg"
+   },
+   {
+    "coverType": "fanart",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/fanart/original/78957-5.jpg"
+   },
+   {
+    "coverType": "clearlogo",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/v4/series/78957/clearlogo/66eabf2872970.png"
+   }
+  ],
+  "originalLanguage": {
+   "id": 1,
+   "name": "English"
+  },
+  "seasons": [
+   {
+    "seasonNumber": 0,
+    "monitored": false,
+    "images": [
+     {
+      "coverType": "poster",
+      "remoteUrl": "https://artworks.thetvdb.com/banners/v4/season/26406/posters/607a80ca5d420.jpg"
+     }
+    ]
+   },
+   {
+    "seasonNumber": 1,
+    "monitored": false,
+    "images": [
+     {
+      "coverType": "poster",
+      "remoteUrl": "https://artworks.thetvdb.com/banners/v4/season/15903/posters/626069e2c8b7b.jpg"
+     }
+    ]
+   },
+   {
+    "seasonNumber": 2,
+    "monitored": false,
+    "images": [
+     {
+      "coverType": "poster",
+      "remoteUrl": "https://artworks.thetvdb.com/banners/v4/season/16543/posters/607a7e17c5842.jpg"
+     }
+    ]
+   },
+   {
+    "seasonNumber": 3,
+    "monitored": false,
+    "images": [
+     {
+      "coverType": "poster",
+      "remoteUrl": "https://artworks.thetvdb.com/banners/v4/season/17622/posters/607a7e30d119e.jpg"
+     }
+    ]
+   },
+   {
+    "seasonNumber": 4,
+    "monitored": false,
+    "images": [
+     {
+      "coverType": "poster",
+      "remoteUrl": "https://artworks.thetvdb.com/banners/v4/season/31903/posters/607a7e45188c7.jpg"
+     }
+    ]
+   },
+   {
+    "seasonNumber": 5,
+    "monitored": false,
+    "images": [
+     {
+      "coverType": "poster",
+      "remoteUrl": "https://artworks.thetvdb.com/banners/v4/season/52971/posters/607a7e58e8c45.jpg"
+     }
+    ]
+   },
+   {
+    "seasonNumber": 6,
+    "monitored": false,
+    "images": [
+     {
+      "coverType": "poster",
+      "remoteUrl": "https://artworks.thetvdb.com/banners/v4/season/212131/posters/607a7e6de84c0.jpg"
+     }
+    ]
+   },
+   {
+    "seasonNumber": 7,
+    "monitored": false,
+    "images": [
+     {
+      "coverType": "poster",
+      "remoteUrl": "https://artworks.thetvdb.com/banners/v4/season/444071/posters/607a7e9517283.jpg"
+     }
+    ]
+   },
+   {
+    "seasonNumber": 8,
+    "monitored": false,
+    "images": [
+     {
+      "coverType": "poster",
+      "remoteUrl": "https://artworks.thetvdb.com/banners/v4/season/488285/posters/607a7eae685c7.jpg"
+     }
+    ]
+   },
+   {
+    "seasonNumber": 9,
+    "monitored": false,
+    "images": [
+     {
+      "coverType": "poster",
+      "remoteUrl": "https://artworks.thetvdb.com/banners/v4/season/514783/posters/607a7ec3788d0.jpg"
+     }
+    ]
+   },
+   {
+    "seasonNumber": 10,
+    "monitored": false,
+    "images": [
+     {
+      "coverType": "poster",
+      "remoteUrl": "https://artworks.thetvdb.com/banners/v4/season/576216/posters/607a7edac01b0.jpg"
+     },
+     {
+      "coverType": "banner",
+      "remoteUrl": "https://artworks.thetvdb.com/banners/seasonswide/78957-10.jpg"
+     }
+    ]
+   },
+   {
+    "seasonNumber": 11,
+    "monitored": false,
+    "images": [
+     {
+      "coverType": "poster",
+      "remoteUrl": "https://artworks.thetvdb.com/banners/v4/season/615816/posters/607a7ef02e40e.jpg"
+     }
+    ]
+   },
+   {
+    "seasonNumber": 12,
+    "monitored": false,
+    "images": [
+     {
+      "coverType": "poster",
+      "remoteUrl": "https://artworks.thetvdb.com/banners/v4/season/659061/posters/607a7f02352d5.jpg"
+     }
+    ]
+   },
+   {
+    "seasonNumber": 13,
+    "monitored": false,
+    "images": [
+     {
+      "coverType": "poster",
+      "remoteUrl": "https://artworks.thetvdb.com/banners/v4/season/704769/posters/607a7f153ee9d.jpg"
+     }
+    ]
+   },
+   {
+    "seasonNumber": 14,
+    "monitored": false,
+    "images": [
+     {
+      "coverType": "poster",
+      "remoteUrl": "https://artworks.thetvdb.com/banners/v4/season/755070/posters/607a7f2976382.jpg"
+     }
+    ]
+   },
+   {
+    "seasonNumber": 15,
+    "monitored": false,
+    "images": [
+     {
+      "coverType": "poster",
+      "remoteUrl": "https://artworks.thetvdb.com/banners/v4/season/801177/posters/607a7f3e6e033.jpg"
+     }
+    ]
+   },
+   {
+    "seasonNumber": 16,
+    "monitored": false,
+    "images": [
+     {
+      "coverType": "poster",
+      "remoteUrl": "https://artworks.thetvdb.com/banners/v4/season/1833788/posters/62b8dac9e8817.jpg"
+     }
+    ]
+   },
+   {
+    "seasonNumber": 17,
+    "monitored": false,
+    "images": [
+     {
+      "coverType": "poster",
+      "remoteUrl": "https://artworks.thetvdb.com/banners/v4/season/1907597/posters/62b8db3500565.jpg"
+     }
+    ]
+   },
+   {
+    "seasonNumber": 18,
+    "monitored": false,
+    "images": [
+     {
+      "coverType": "poster",
+      "remoteUrl": "https://artworks.thetvdb.com/banners/v4/season/1991687/posters/62b8db986722b.jpg"
+     }
+    ]
+   },
+   {
+    "seasonNumber": 19,
+    "monitored": false,
+    "images": [
+     {
+      "coverType": "poster",
+      "remoteUrl": "https://artworks.thetvdb.com/banners/v4/season/2054711/posters/643ec7f541443.jpg"
+     }
+    ]
+   },
+   {
+    "seasonNumber": 20,
+    "monitored": false,
+    "images": [
+     {
+      "coverType": "poster",
+      "remoteUrl": "https://artworks.thetvdb.com/banners/v4/season/2127973/posters/66578e0c4377a.jpg"
+     }
+    ]
+   },
+   {
+    "seasonNumber": 21,
+    "monitored": false,
+    "images": [
+     {
+      "coverType": "poster",
+      "remoteUrl": "https://artworks.thetvdb.com/banners/v4/season/2193542/posters/69981c6dcf5aa.jpg"
+     }
+    ]
+   },
+   {
+    "seasonNumber": 22,
+    "monitored": true,
+    "images": []
+   }
+  ],
+  "year": 2005,
+  "path": "/tv/Deadliest Catch",
+  "seasonFolder": true,
+  "monitored": true,
+  "useSceneNumbering": false,
+  "runtime": 52,
+  "tvdbId": 78957,
+  "tvRageId": 3260,
+  "tvMazeId": 798,
+  "tmdbId": 2612,
+  "firstAired": "2005-04-12T00:00:00Z",
+  "lastAired": "2026-09-25T00:00:00Z",
+  "seriesType": "standard",
+  "cleanTitle": "deadliestcatch",
+  "imdbId": "tt0446809",
+  "titleSlug": "deadliest-catch",
+  "certification": "TV-PG",
+  "genres": [
+   "Adventure",
+   "Documentary",
+   "Reality"
+  ],
+  "ratings": {
+   "votes": 10108,
+   "value": 7.8
+  },
+  "id": 468
+ }
+]

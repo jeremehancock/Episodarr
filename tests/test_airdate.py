@@ -1,0 +1,236 @@
+import json
+from pathlib import Path
+
+import pytest
+
+from episodarr.airdate import check_seasons, find_candidates, match
+
+FIX = Path(__file__).parent / "fixtures"
+PAIRS = {72: 45, 260: 60694, 283: 85904, 468: 2612, 294: 1668, 2: 4589, 420: 2304}
+
+
+def real(sonarr_id):
+    eps = json.loads((FIX / "sonarr" / f"episodes-{sonarr_id}.json").read_text())
+    tmdb = json.loads((FIX / "tmdb" / f"show-{PAIRS[sonarr_id]}.json").read_text())["seasons"]
+    return eps, tmdb
+
+
+# ------------------------------------------------------------ made-up shows
+
+_next_id = iter(range(1, 100000))
+
+
+def s_ep(season, number, day, title="Episode %d", overview="", thumb=False):
+    return {
+        "id": next(_next_id), "seasonNumber": season, "episodeNumber": number, "airDate": day,
+        "title": title % number if "%d" in title else title, "overview": overview,
+        "images": [{"coverType": "screenshot", "remoteUrl": "https://artworks.thetvdb.com/x.jpg"}] if thumb else [],
+    }
+
+
+def t_ep(season, number, day, name=None, overview="TMDB summary", still="/s.jpg"):
+    return {"id": next(_next_id), "season_number": season, "episode_number": number, "air_date": day,
+            "name": name or f"Real title {season}x{number}", "overview": overview, "still_path": still}
+
+
+def tmdb(*eps):
+    seasons = {}
+    for e in eps:
+        seasons.setdefault(str(e["season_number"]), {"episodes": []})["episodes"].append(e)
+    return seasons
+
+
+def test_same_day_fills_title_summary_and_thumb():
+    eps = [s_ep(1, n, f"2020-01-0{n}") for n in range(1, 5)]
+    result = match(eps, tmdb(*[t_ep(1, n, f"2020-01-0{n}") for n in range(1, 5)]))
+    fill = result.fills[eps[0]["id"]]
+    assert fill.title == "Real title 1x1" and fill.summary == "TMDB summary"
+    assert fill.thumb == "https://image.tmdb.org/t/p/original/s.jpg"
+    assert result.seasons[1].check == "pattern" and result.seasons[1].trusted
+
+
+def test_numbers_differ_but_dates_agree():
+    # Made-up case from the spec: every TMDB number is one higher (steady pattern).
+    eps = [s_ep(10, n, f"2020-02-0{n}") for n in range(1, 6)]
+    result = match(eps, tmdb(*[t_ep(10, n + 1, f"2020-02-0{n}") for n in range(1, 6)]))
+    s10e03 = next(e for e in eps if e["episodeNumber"] == 3)
+    assert result.fills[s10e03["id"]].evidence.tmdb_episode == 4
+    assert result.fills[s10e03["id"]].title == "Real title 10x4"
+
+
+def test_two_tmdb_episodes_on_one_day_are_not_used():
+    eps = [s_ep(1, 1, "2020-01-01")]
+    cands, why = find_candidates(eps, tmdb(t_ep(1, 1, "2020-01-01"), t_ep(1, 2, "2020-01-01")))
+    assert not cands and "2 TMDB regular episodes" in why[eps[0]["id"]]
+
+
+def test_two_sonarr_episodes_on_one_day_are_not_used():
+    eps = [s_ep(1, 1, "2020-01-01"), s_ep(1, 2, "2020-01-01")]
+    cands, why = find_candidates(eps, tmdb(t_ep(1, 1, "2020-01-01")))
+    assert not cands and all("2 Sonarr regular episodes" in w for w in why.values())
+
+
+def test_regular_and_special_on_one_day_dont_block_each_other():
+    eps = [s_ep(1, 1, "2020-01-01")]
+    cands, _ = find_candidates(eps, tmdb(t_ep(1, 1, "2020-01-01"), t_ep(0, 9, "2020-01-01")))
+    assert cands[eps[0]["id"]].tmdb_season == 1
+
+
+def test_regular_never_matches_a_special():
+    eps = [s_ep(4, 9, "2020-01-01", "Home at Last")]
+    cands, why = find_candidates(eps, tmdb(t_ep(0, 58, "2020-01-01")))
+    assert not cands and "no TMDB regular episode" in why[eps[0]["id"]]
+
+
+def test_one_day_off_only_when_alone():
+    eps = [s_ep(1, 1, "2015-02-01")]
+    cands, _ = find_candidates(eps, tmdb(t_ep(1, 1, "2015-02-02")))
+    assert cands[eps[0]["id"]].how == "one day off"
+    cands, _ = find_candidates(eps, tmdb(t_ep(1, 1, "2015-01-31"), t_ep(1, 2, "2015-02-02")))
+    assert not cands
+
+
+def test_one_day_off_cannot_take_another_episodes_same_day_match():
+    eps = [s_ep(1, 1, "2015-02-01"), s_ep(1, 2, "2015-02-02")]
+    cands, _ = find_candidates(eps, tmdb(t_ep(1, 2, "2015-02-02")))
+    assert eps[0]["id"] not in cands and eps[1]["id"] in cands
+
+
+def test_tmdb_episode_claimed_twice_goes_to_neither():
+    eps = [s_ep(1, 1, "2015-02-01"), s_ep(1, 2, "2015-02-03")]
+    cands, why = find_candidates(eps, tmdb(t_ep(1, 1, "2015-02-02")))
+    assert not cands and "more than one Sonarr episode" in why[eps[0]["id"]]
+
+
+def test_title_check_blocks_a_season_whose_known_titles_disagree():
+    eps = [s_ep(1, n, f"2020-01-0{n}", f"Sonarr title {n} unique words") for n in range(1, 5)]
+    eps.append(s_ep(1, 5, "2020-01-05"))  # the gap
+    other = [t_ep(1, n, f"2020-01-0{n}", f"Something else entirely {n}") for n in range(1, 6)]
+    result = match(eps, tmdb(*other))
+    assert not result.seasons[1].trusted and result.seasons[1].check == "title"
+    assert eps[-1]["id"] not in result.fills
+
+
+def test_too_little_evidence_means_no_fill():
+    eps = [s_ep(1, 1, "2020-01-01"), s_ep(1, 2, "2020-01-02")]
+    result = match(eps, tmdb(t_ep(1, 1, "2020-01-01"), t_ep(1, 2, "2020-01-02")))
+    assert result.seasons[1].check == "none" and not result.fills
+
+
+def test_sonarr_text_is_never_replaced():
+    eps = [s_ep(1, n, f"2020-01-0{n}", "Real Sonarr title %d words", "Sonarr summary", thumb=True) for n in range(1, 5)]
+    result = match(eps, tmdb(*[t_ep(1, n, f"2020-01-0{n}", f"Real Sonarr title {n} words") for n in range(1, 5)]))
+    assert not result.fills
+
+
+# ------------------------------------------------------------ the owner's real data
+
+def test_thomas_season_5_is_not_trusted():
+    eps, t = real(420)
+    verdicts = check_seasons(eps, find_candidates(eps, t)[0])
+    assert not verdicts[5].trusted
+
+
+def test_deadliest_catch_season_18_is_not_trusted():
+    eps, t = real(468)
+    verdicts = check_seasons(eps, find_candidates(eps, t)[0])
+    assert not verdicts[18].trusted
+
+
+def test_top_gear_season_3_not_trusted_season_10_trusted():
+    eps, t = real(72)
+    verdicts = check_seasons(eps, find_candidates(eps, t)[0])
+    assert not verdicts[3].trusted and verdicts[3].check == "pattern"
+    assert verdicts[10].trusted
+
+
+def test_friends_season_6_trusted_by_titles():
+    eps, t = real(294)
+    verdicts = check_seasons(eps, find_candidates(eps, t)[0])
+    assert verdicts[6].trusted and verdicts[6].check == "title"
+
+
+def test_deadliest_catch_disputed_files_keep_sonarr_titles():
+    eps, t = real(468)
+    result = match(eps, t)
+    for s, n in [(10, 11), (11, 14), (11, 15), (15, 13), (17, 15)]:
+        ep = next(e for e in eps if (e["seasonNumber"], e["episodeNumber"]) == (s, n))
+        fill = result.fills.get(ep["id"])
+        assert fill is None or fill.title is None
+
+
+# Pairs whose titles differ but which were checked by hand to be the same episode.
+SAME_EPISODE_CHECKED = {
+    ("May 2, 2021: Covid Vaccines", "Episode 219: Vaccine"),  # Last Week Tonight S08E10
+    ("The One Where Monica Gets a Roommate", "Pilot"),  # Friends S01E01
+}
+
+
+def test_specials_are_never_filled():
+    eps, t = real(72)
+    result = match(eps, t)
+    assert not result.seasons[0].trusted
+    assert all(f.season != 0 for f in result.fills.values())
+
+
+@pytest.mark.parametrize("sonarr_id", sorted(PAIRS))
+def test_no_wrong_fill_among_known_titles(sonarr_id):
+    """Pretend every known title were a placeholder: anything the matcher would then
+    fill must be the same episode (by title). This is the zero-wrong-fills check."""
+    eps, t = real(sonarr_id)
+    candidates, _ = find_candidates(eps, t)
+    verdicts = check_seasons(eps, candidates)
+    wrong = []
+    for ep in eps:
+        c = candidates.get(ep["id"])
+        if c is None or not verdicts[ep["seasonNumber"]].trusted:
+            continue
+        from episodarr.titles import is_placeholder, same_title
+        if is_placeholder(ep.get("title")) or is_placeholder(c.tmdb_title):
+            continue
+        if not same_title(ep["title"], c.tmdb_title) and (ep["title"], c.tmdb_title) not in SAME_EPISODE_CHECKED:
+            wrong.append((ep["seasonNumber"], ep["episodeNumber"], ep["title"], c.tmdb_title))
+    assert len(wrong) <= 0, wrong
+
+
+# ------------------------------------------------------------ pass 3, neighbours
+
+def _season_with_shift():
+    """A season whose known titles agree 90%+ overall, but where TMDB is shifted by one
+    for a short stretch around a gap (like Dateline: Secrets Uncovered season 9)."""
+    eps, t = [], []
+    for n in range(1, 21):
+        day = f"2020-03-{n:02d}"
+        title = "Episode %d" if n == 15 else f"Story number {n} told well"
+        eps.append(s_ep(1, n, day, title))
+        tmdb_n = n + 1 if n in (14, 15, 16) else n  # shifted stretch
+        t.append(t_ep(1, tmdb_n, day, f"Story number {tmdb_n} told well"))
+    return eps, t
+
+
+def test_neighbour_check_blocks_a_fill_inside_a_shifted_stretch():
+    eps, t = _season_with_shift()
+    result = match(eps, tmdb(*t))
+    assert result.seasons[1].trusted  # 17 of 19 known titles agree: the season check alone passes
+    gap = next(e for e in eps if e["episodeNumber"] == 15)
+    assert gap["id"] not in result.fills
+    assert "neighbour" in result.unmatched[gap["id"]]
+
+
+def test_neighbour_check_allows_a_fill_with_agreeing_neighbours():
+    eps, t = [], []
+    for n in range(1, 11):
+        day = f"2020-03-{n:02d}"
+        eps.append(s_ep(1, n, day, "Episode %d" if n == 5 else f"Story number {n} told well"))
+        t.append(t_ep(1, n, day, f"Story number {n} told well"))
+    result = match(eps, tmdb(*t))
+    gap = next(e for e in eps if e["episodeNumber"] == 5)
+    assert result.fills[gap["id"]].title == "Story number 5 told well"
+
+
+def test_last_week_tonight_still_fully_filled():
+    eps, t = real(260)
+    result = match(eps, t)
+    with_files = {e["id"] for e in eps if e.get("hasFile")}
+    filled = sum(1 for f in result.fills.values() if f.title and f.sonarr_id in with_files)
+    assert filled == 209

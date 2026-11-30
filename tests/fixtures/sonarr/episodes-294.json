@@ -1,0 +1,5506 @@
+[
+ {
+  "seriesId": 294,
+  "tvdbId": 303991,
+  "episodeFileId": 0,
+  "seasonNumber": 0,
+  "episodeNumber": 1,
+  "title": "Friends: The Stuff You've Never Seen",
+  "airDate": "2001-02-15",
+  "airDateUtc": "2001-02-16T01:00:00Z",
+  "runtime": 17,
+  "overview": "A 20-minute special hosted by Conan O\u2019Brien featuring some of the cast\u2019s favorite outtakes from past episodes.",
+  "hasFile": false,
+  "monitored": false,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/series/79168/episodes/5ee8f7c36a31a.jpg"
+   }
+  ],
+  "id": 33087
+ },
+ {
+  "seriesId": 294,
+  "tvdbId": 375869,
+  "episodeFileId": 0,
+  "seasonNumber": 0,
+  "episodeNumber": 2,
+  "title": "Friends: The One Before the Last One - Ten Years of Friends",
+  "airDate": "2004-05-06",
+  "airDateUtc": "2004-05-07T00:00:00Z",
+  "runtime": 22,
+  "finaleType": "season",
+  "overview": "A collection of clips from past episodes, past seasons, leading to the final episode.",
+  "hasFile": false,
+  "monitored": false,
+  "unverifiedSceneNumbering": false,
+  "images": [],
+  "id": 33088
+ },
+ {
+  "seriesId": 294,
+  "tvdbId": 303821,
+  "episodeFileId": 31513,
+  "seasonNumber": 1,
+  "episodeNumber": 1,
+  "title": "The One Where Monica Gets a Roommate",
+  "airDate": "1994-09-22",
+  "airDateUtc": "1994-09-23T00:00:00Z",
+  "lastSearchTime": "2023-10-06T03:12:04Z",
+  "runtime": 22,
+  "overview": "Monica and the gang introduce Rachel to the \"real world\" after she leaves her fianc\u00e9 at the altar.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 1,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/79168/303821.jpg"
+   }
+  ],
+  "id": 33089
+ },
+ {
+  "seriesId": 294,
+  "tvdbId": 303822,
+  "episodeFileId": 31514,
+  "seasonNumber": 1,
+  "episodeNumber": 2,
+  "title": "The One with the Sonogram at the End",
+  "airDate": "1994-09-29",
+  "airDateUtc": "1994-09-30T00:00:00Z",
+  "lastSearchTime": "2023-10-06T02:04:33Z",
+  "runtime": 22,
+  "overview": "Ross finds out his ex-wife is pregnant. Rachel returns her engagement ring to Barry. Monica becomes stressed when her and Ross's parents come to visit.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 2,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/79168/303822.jpg"
+   }
+  ],
+  "id": 33090
+ },
+ {
+  "seriesId": 294,
+  "tvdbId": 303823,
+  "episodeFileId": 31515,
+  "seasonNumber": 1,
+  "episodeNumber": 3,
+  "title": "The One with the Thumb",
+  "airDate": "1994-10-06",
+  "airDateUtc": "1994-10-07T00:00:00Z",
+  "lastSearchTime": "2023-10-06T02:02:51Z",
+  "runtime": 22,
+  "overview": "Monica becomes irritated when everyone likes her new boyfriend more than she does. Chandler resumes his smoking habit. Phoebe finds a little something extra in her soda",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 3,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/79168/303823.jpg"
+   }
+  ],
+  "id": 33091
+ },
+ {
+  "seriesId": 294,
+  "tvdbId": 303824,
+  "episodeFileId": 31516,
+  "seasonNumber": 1,
+  "episodeNumber": 4,
+  "title": "The One with George Stephanopoulos",
+  "airDate": "1994-10-13",
+  "airDateUtc": "1994-10-14T00:00:00Z",
+  "lastSearchTime": "2023-10-06T02:02:51Z",
+  "runtime": 22,
+  "overview": "Joey and Chandler take Ross to a hockey game to take his mind off the anniversary of the first time he slept with Carol, while the girls become depressed when they realize they don't have a 'plan'.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 4,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/series/79168/episodes/5ecd8faa1b769.jpg"
+   }
+  ],
+  "id": 33092
+ },
+ {
+  "seriesId": 294,
+  "tvdbId": 303825,
+  "episodeFileId": 31517,
+  "seasonNumber": 1,
+  "episodeNumber": 5,
+  "title": "The One with the East German Laundry Detergent",
+  "airDate": "1994-10-20",
+  "airDateUtc": "1994-10-21T00:00:00Z",
+  "lastSearchTime": "2023-10-06T02:02:51Z",
+  "runtime": 22,
+  "overview": "Eager to spend time with Rachel, Ross joins her at the laundromat. Joey has Monica pose as his girlfriend, while Chandler struggles to break up with his.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 5,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/79168/303825.jpg"
+   }
+  ],
+  "id": 33093
+ },
+ {
+  "seriesId": 294,
+  "tvdbId": 303826,
+  "episodeFileId": 31518,
+  "seasonNumber": 1,
+  "episodeNumber": 6,
+  "title": "The One with the Butt",
+  "airDate": "1994-10-27",
+  "airDateUtc": "1994-10-28T00:00:00Z",
+  "lastSearchTime": "2023-10-06T02:04:50Z",
+  "runtime": 22,
+  "overview": "Monica's obsessiveness is put to the test after Rachel cleans the apartment. Joey lands his big film break. Chandler enjoys a relationship with all of the fun but none of the responsibility.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 6,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/79168/303826.jpg"
+   }
+  ],
+  "id": 33094
+ },
+ {
+  "seriesId": 294,
+  "tvdbId": 303827,
+  "episodeFileId": 31519,
+  "seasonNumber": 1,
+  "episodeNumber": 7,
+  "title": "The One with the Blackout",
+  "airDate": "1994-11-03",
+  "airDateUtc": "1994-11-04T01:00:00Z",
+  "lastSearchTime": "2023-10-06T03:08:58Z",
+  "runtime": 22,
+  "overview": "When New York suffers from a blackout, Ross tries to tell Rachel that he likes her, and Chandler gets stuck in an ATM vestibule with a model.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 7,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/79168/303827.jpg"
+   }
+  ],
+  "id": 33095
+ },
+ {
+  "seriesId": 294,
+  "tvdbId": 303828,
+  "episodeFileId": 31520,
+  "seasonNumber": 1,
+  "episodeNumber": 8,
+  "title": "The One Where Nana Dies Twice",
+  "airDate": "1994-11-10",
+  "airDateUtc": "1994-11-11T01:00:00Z",
+  "lastSearchTime": "2023-10-06T03:08:53Z",
+  "runtime": 22,
+  "overview": "Monica and Ross mourn the death of their grandmother. Meanwhile, Chandler is irritated by office speculation that he's gay.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 8,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/79168/303828.jpg"
+   }
+  ],
+  "id": 33096
+ },
+ {
+  "seriesId": 294,
+  "tvdbId": 303829,
+  "episodeFileId": 31521,
+  "seasonNumber": 1,
+  "episodeNumber": 9,
+  "title": "The One Where Underdog Gets Away",
+  "airDate": "1994-11-17",
+  "airDateUtc": "1994-11-18T01:00:00Z",
+  "lastSearchTime": "2023-10-06T03:08:41Z",
+  "runtime": 22,
+  "overview": "The gang's plans for Thanksgiving go awry after they get locked out of Monica and Rachel's apartment. Joey wins his first modeling gig.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 9,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/79168/303829.jpg"
+   }
+  ],
+  "id": 33097
+ },
+ {
+  "seriesId": 294,
+  "tvdbId": 303830,
+  "episodeFileId": 31522,
+  "seasonNumber": 1,
+  "episodeNumber": 10,
+  "title": "The One with the Monkey",
+  "airDate": "1994-12-15",
+  "airDateUtc": "1994-12-16T01:00:00Z",
+  "lastSearchTime": "2023-10-06T03:08:22Z",
+  "runtime": 22,
+  "overview": "The gang make (and break) a pact not to bring dates to their New Years Eve party. Phoebe starts dating a scientist. Ross compensates for his loneliness by getting a monkey.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 10,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/79168/303830.jpg"
+   }
+  ],
+  "id": 33098
+ },
+ {
+  "seriesId": 294,
+  "tvdbId": 303831,
+  "episodeFileId": 31523,
+  "seasonNumber": 1,
+  "episodeNumber": 11,
+  "title": "The One with Mrs. Bing",
+  "airDate": "1995-01-05",
+  "airDateUtc": "1995-01-06T01:00:00Z",
+  "lastSearchTime": "2023-10-06T02:07:26Z",
+  "runtime": 22,
+  "overview": "Chandler's mother comes to visit, and Joey catches her kissing Ross. Meanwhile, Monica and Phoebe fight over a guy in a coma.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 11,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/79168/303831.jpg"
+   }
+  ],
+  "id": 33099
+ },
+ {
+  "seriesId": 294,
+  "tvdbId": 303832,
+  "episodeFileId": 31524,
+  "seasonNumber": 1,
+  "episodeNumber": 12,
+  "title": "The One with the Dozen Lasagnas",
+  "airDate": "1995-01-12",
+  "airDateUtc": "1995-01-13T01:00:00Z",
+  "lastSearchTime": "2023-10-06T02:06:39Z",
+  "runtime": 22,
+  "overview": "Rachel and Paolo's relationship hits a snag when he makes a pass at Phoebe. Ross refuses to find out the sex of his baby until it's born. Chandler and Joey go shopping for a new kitchen table.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 12,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/79168/303832.jpg"
+   }
+  ],
+  "id": 33100
+ },
+ {
+  "seriesId": 294,
+  "tvdbId": 303833,
+  "episodeFileId": 31525,
+  "seasonNumber": 1,
+  "episodeNumber": 13,
+  "title": "The One with the Boobies",
+  "airDate": "1995-01-19",
+  "airDateUtc": "1995-01-20T01:00:00Z",
+  "lastSearchTime": "2023-10-06T02:07:58Z",
+  "runtime": 22,
+  "overview": "Joey finds out his dad has a mistress. Rachel tries to even the score after Chandler inadvertently catches a glimpse of her naked. Phoebe dates a shrink who analyzes the gang.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 13,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/79168/303833.jpg"
+   }
+  ],
+  "id": 33101
+ },
+ {
+  "seriesId": 294,
+  "tvdbId": 303834,
+  "episodeFileId": 31526,
+  "seasonNumber": 1,
+  "episodeNumber": 14,
+  "title": "The One with the Candy Hearts",
+  "airDate": "1995-02-09",
+  "airDateUtc": "1995-02-10T01:00:00Z",
+  "lastSearchTime": "2023-10-06T02:07:21Z",
+  "runtime": 22,
+  "overview": "As Valentine's Day approaches; Ross and his date end up at the same restaurant as Carol and Susan, Joey inadvertently sets Chandler up on a blind date with Janice, and the girls burn mementos of their old boyfriends.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 14,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/79168/303834.jpg"
+   }
+  ],
+  "id": 33102
+ },
+ {
+  "seriesId": 294,
+  "tvdbId": 303835,
+  "episodeFileId": 31527,
+  "seasonNumber": 1,
+  "episodeNumber": 15,
+  "title": "The One with the Stoned Guy",
+  "airDate": "1995-02-16",
+  "airDateUtc": "1995-02-17T01:00:00Z",
+  "lastSearchTime": "2023-10-06T02:07:21Z",
+  "runtime": 22,
+  "overview": "Monica cooks a gourmet meal for a restaurateur who is looking for a new chef, however he arrives at the apartment stoned. Meanwhile, Ross tries to master 'dirty talk'.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 15,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/79168/303835.jpg"
+   }
+  ],
+  "id": 33103
+ },
+ {
+  "seriesId": 294,
+  "tvdbId": 303836,
+  "episodeFileId": 31528,
+  "seasonNumber": 1,
+  "episodeNumber": 16,
+  "title": "The One with Two Parts (1)",
+  "airDate": "1995-02-23",
+  "airDateUtc": "1995-02-24T01:00:00Z",
+  "lastSearchTime": "2023-10-06T02:07:30Z",
+  "runtime": 22,
+  "overview": "Phoebe feels neglected when Joey falls for her twin sister. Chandler struggles to fire an attractive co-worker. Ross attends Lamaze classes with Carol and Susan.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 16,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/79168/303836.jpg"
+   }
+  ],
+  "id": 33104
+ },
+ {
+  "seriesId": 294,
+  "tvdbId": 303837,
+  "episodeFileId": 31529,
+  "seasonNumber": 1,
+  "episodeNumber": 17,
+  "title": "The One with Two Parts (2)",
+  "airDate": "1995-02-23",
+  "airDateUtc": "1995-02-24T01:22:00Z",
+  "lastSearchTime": "2023-10-06T02:02:51Z",
+  "runtime": 22,
+  "overview": "Rachel switches identities with Monica so she can use her health insurance. Meanwhile, Ursula continues to come between Phoebe and Joey.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 17,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/79168/303837.jpg"
+   }
+  ],
+  "id": 33105
+ },
+ {
+  "seriesId": 294,
+  "tvdbId": 303838,
+  "episodeFileId": 31530,
+  "seasonNumber": 1,
+  "episodeNumber": 18,
+  "title": "The One with All the Poker",
+  "airDate": "1995-03-02",
+  "airDateUtc": "1995-03-03T01:00:00Z",
+  "lastSearchTime": "2023-10-06T02:06:43Z",
+  "runtime": 22,
+  "overview": "Rachel interviews for a job as an assistant buyer. She also sees another side of the usually docile Ross when the girls face the boys during a not-so-friendly game of poker.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 18,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/79168/303838.jpg"
+   }
+  ],
+  "id": 33106
+ },
+ {
+  "seriesId": 294,
+  "tvdbId": 303839,
+  "episodeFileId": 31531,
+  "seasonNumber": 1,
+  "episodeNumber": 19,
+  "title": "The One Where the Monkey Gets Away",
+  "airDate": "1995-03-09",
+  "airDateUtc": "1995-03-10T01:00:00Z",
+  "lastSearchTime": "2023-10-06T02:04:11Z",
+  "runtime": 22,
+  "overview": "The gang searches frantically for Marcel, who slipped out of the apartment while Rachel was baby-sitting him.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 19,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/79168/303839.jpg"
+   }
+  ],
+  "id": 33107
+ },
+ {
+  "seriesId": 294,
+  "tvdbId": 303840,
+  "episodeFileId": 31532,
+  "seasonNumber": 1,
+  "episodeNumber": 20,
+  "title": "The One with the Evil Orthodontist",
+  "airDate": "1995-04-06",
+  "airDateUtc": "1995-04-07T00:00:00Z",
+  "lastSearchTime": "2023-10-06T02:03:23Z",
+  "runtime": 22,
+  "overview": "Rachel and Barry start dating again, despite the fact that he's now engaged to Mindy; Chandler goes nuts when a woman he likes won't return his phone calls.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 20,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/79168/303840.jpg"
+   }
+  ],
+  "id": 33108
+ },
+ {
+  "seriesId": 294,
+  "tvdbId": 303841,
+  "episodeFileId": 31533,
+  "seasonNumber": 1,
+  "episodeNumber": 21,
+  "title": "The One with the Fake Monica",
+  "airDate": "1995-04-27",
+  "airDateUtc": "1995-04-28T00:00:00Z",
+  "lastSearchTime": "2023-10-06T02:07:40Z",
+  "runtime": 22,
+  "overview": "Monica befriends the woman who stole her credit card. Ross is forced to give away Marcel. Joey tries to come up with a less ethnic-sounding stage name.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 21,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/79168/303841.jpg"
+   }
+  ],
+  "id": 33109
+ },
+ {
+  "seriesId": 294,
+  "tvdbId": 303842,
+  "episodeFileId": 31534,
+  "seasonNumber": 1,
+  "episodeNumber": 22,
+  "title": "The One with the Ick Factor",
+  "airDate": "1995-05-04",
+  "airDateUtc": "1995-05-05T00:00:00Z",
+  "lastSearchTime": "2023-10-06T02:07:44Z",
+  "runtime": 22,
+  "overview": "Monica gets a shock when she finds out her boyfriend is younger than she thought. Chandler finds out his colleagues don't like him when Phoebe temps as his secretary.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 22,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/79168/303842.jpg"
+   }
+  ],
+  "id": 33110
+ },
+ {
+  "seriesId": 294,
+  "tvdbId": 303843,
+  "episodeFileId": 31535,
+  "seasonNumber": 1,
+  "episodeNumber": 23,
+  "title": "The One with the Birth",
+  "airDate": "1995-05-11",
+  "airDateUtc": "1995-05-12T00:00:00Z",
+  "lastSearchTime": "2023-10-06T02:07:48Z",
+  "runtime": 22,
+  "overview": "As Carol goes into labor; Ross and Susan argue, Rachel flirts with Carol's doctor, and Joey assists a pregnant single mother.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 23,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/79168/303843.jpg"
+   }
+  ],
+  "id": 33111
+ },
+ {
+  "seriesId": 294,
+  "tvdbId": 303844,
+  "episodeFileId": 31536,
+  "seasonNumber": 1,
+  "episodeNumber": 24,
+  "title": "The One Where Rachel Finds Out",
+  "airDate": "1995-05-18",
+  "airDateUtc": "1995-05-19T00:00:00Z",
+  "lastSearchTime": "2023-10-06T02:02:51Z",
+  "runtime": 22,
+  "finaleType": "season",
+  "overview": "As Ross leaves for China, Chandler accidentally reveals Ross's feelings for Rachel. Joey takes part in a fertility study and is unable to sleep with his new girlfriend.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 24,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/79168/303844.jpg"
+   }
+  ],
+  "id": 33112
+ },
+ {
+  "seriesId": 294,
+  "tvdbId": 303845,
+  "episodeFileId": 31549,
+  "seasonNumber": 2,
+  "episodeNumber": 1,
+  "title": "The One with Ross's New Girlfriend",
+  "airDate": "1995-09-21",
+  "airDateUtc": "1995-09-22T00:00:00Z",
+  "runtime": 22,
+  "overview": "Rachel waits patiently at the airport for Ross, not knowing he is returning with a new girlfriend. Meanwhile, Phoebe is persuaded to cut Monica's hair and Chandler has an unpleasant experience with Joey's tailor.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 25,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/79168/303845.jpg"
+   }
+  ],
+  "id": 33113
+ },
+ {
+  "seriesId": 294,
+  "tvdbId": 303846,
+  "episodeFileId": 31555,
+  "seasonNumber": 2,
+  "episodeNumber": 2,
+  "title": "The One with the Breast Milk",
+  "airDate": "1995-09-28",
+  "airDateUtc": "1995-09-29T00:00:00Z",
+  "runtime": 22,
+  "overview": "Ross is grossed out by Carol's breast milk and Rachel is uncomfortable with Monica's growing friendship with Julie. Meanwhile, Joey competes with a fellow cologne spritzer..",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 26,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/79168/303846.jpg"
+   }
+  ],
+  "id": 33114
+ },
+ {
+  "seriesId": 294,
+  "tvdbId": 303847,
+  "episodeFileId": 31543,
+  "seasonNumber": 2,
+  "episodeNumber": 3,
+  "title": "The One Where Heckles Dies",
+  "airDate": "1995-10-05",
+  "airDateUtc": "1995-10-06T00:00:00Z",
+  "runtime": 22,
+  "overview": "After Mr. Heckles dies, Chandler discovers eerie similarities between the man and his own life. Ross and Phoebe argue over the progression of evolution.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 27,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/79168/303847.jpg"
+   }
+  ],
+  "id": 33115
+ },
+ {
+  "seriesId": 294,
+  "tvdbId": 303848,
+  "episodeFileId": 31562,
+  "seasonNumber": 2,
+  "episodeNumber": 4,
+  "title": "The One with Phoebe's Husband",
+  "airDate": "1995-10-12",
+  "airDateUtc": "1995-10-13T00:00:00Z",
+  "runtime": 22,
+  "overview": "The gang is amazed to learn that Phoebe married a gay Canadian ice dancer to help him get his green card. Ross seeks relationship advice from Rachel.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 28,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/79168/303848.jpg"
+   }
+  ],
+  "id": 33116
+ },
+ {
+  "seriesId": 294,
+  "tvdbId": 303849,
+  "episodeFileId": 31556,
+  "seasonNumber": 2,
+  "episodeNumber": 5,
+  "title": "The One with Five Steaks and an Eggplant",
+  "airDate": "1995-10-19",
+  "airDateUtc": "1995-10-20T00:00:00Z",
+  "runtime": 22,
+  "overview": "Income issues divide the friends: the well-off Ross, Chandler and Monica versus the not-so-well-off Phoebe, Rachel and Joey.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 29,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/79168/303849.jpg"
+   }
+  ],
+  "id": 33117
+ },
+ {
+  "seriesId": 294,
+  "tvdbId": 303850,
+  "episodeFileId": 31544,
+  "seasonNumber": 2,
+  "episodeNumber": 6,
+  "title": "The One with the Baby on the Bus",
+  "airDate": "1995-11-02",
+  "airDateUtc": "1995-11-03T01:00:00Z",
+  "runtime": 22,
+  "overview": "Chandler and Joey baby-sit Ben when Ross has an allergic reaction and has to go to the hospital. Phoebe loses her Central Perk singing gig to a professional singer.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 30,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/79168/303850.jpg"
+   }
+  ],
+  "id": 33118
+ },
+ {
+  "seriesId": 294,
+  "tvdbId": 303851,
+  "episodeFileId": 31551,
+  "seasonNumber": 2,
+  "episodeNumber": 7,
+  "title": "The One Where Ross Finds Out",
+  "airDate": "1995-11-09",
+  "airDateUtc": "1995-11-10T01:00:00Z",
+  "runtime": 22,
+  "overview": "A drunken Rachel calls Ross and reveals her feelings for him on his answering machine. Meanwhile, Monica finds work as Chandler's personal trainer and Phoebe has a hard time trying to get her boyfriend to sleep with her.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 31,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/79168/303851.jpg"
+   }
+  ],
+  "id": 33119
+ },
+ {
+  "seriesId": 294,
+  "tvdbId": 303852,
+  "episodeFileId": 31560,
+  "seasonNumber": 2,
+  "episodeNumber": 8,
+  "title": "The One with the List",
+  "airDate": "1995-11-16",
+  "airDateUtc": "1995-11-17T01:00:00Z",
+  "runtime": 22,
+  "overview": "Ross must choose between Rachel and Julie and enlists Joey and Chandler's help in making a pros and cons list. Meanwhile, Monica gets a job making food with a synthetic chocolate substitute.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 32,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/79168/303852.jpg"
+   }
+  ],
+  "id": 33120
+ },
+ {
+  "seriesId": 294,
+  "tvdbId": 303853,
+  "episodeFileId": 31550,
+  "seasonNumber": 2,
+  "episodeNumber": 9,
+  "title": "The One with Phoebe's Dad",
+  "airDate": "1995-12-14",
+  "airDateUtc": "1995-12-15T01:00:00Z",
+  "runtime": 22,
+  "overview": "Phoebe tracks down her real father. Chandler and Joey wait too late to shop for presents and Monica tips people using home-baked cookies.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 33,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/79168/303853.jpg"
+   }
+  ],
+  "id": 33121
+ },
+ {
+  "seriesId": 294,
+  "tvdbId": 303854,
+  "episodeFileId": 31559,
+  "seasonNumber": 2,
+  "episodeNumber": 10,
+  "title": "The One with Russ",
+  "airDate": "1996-01-04",
+  "airDateUtc": "1996-01-05T01:00:00Z",
+  "runtime": 22,
+  "overview": "Monica gets back together with 'Fun Bobby.' Rachel starts dating a guy named Russ who bears an uncanny resemblance to Ross.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 34,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/79168/303854.jpg"
+   }
+  ],
+  "id": 33122
+ },
+ {
+  "seriesId": 294,
+  "tvdbId": 303855,
+  "episodeFileId": 31557,
+  "seasonNumber": 2,
+  "episodeNumber": 11,
+  "title": "The One with the Lesbian Wedding",
+  "airDate": "1996-01-18",
+  "airDateUtc": "1996-01-19T01:00:00Z",
+  "runtime": 22,
+  "overview": "Rachel's mom comes to visit with big news. Monica caters Carol and Susan's wedding. Phoebe becomes 'possessed' by the spirit of a recently deceased client.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 35,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/79168/303855.jpg"
+   }
+  ],
+  "id": 33123
+ },
+ {
+  "seriesId": 294,
+  "tvdbId": 303856,
+  "episodeFileId": 31546,
+  "seasonNumber": 2,
+  "episodeNumber": 12,
+  "title": "The One After the Super Bowl (1)",
+  "airDate": "1996-01-28",
+  "airDateUtc": "1996-01-29T01:00:00Z",
+  "runtime": 22,
+  "overview": "Ross goes to visit Marcel while on a trip to California. Joey gets his first fan letter from an attractive but unstable woman. Phoebe is asked to sing for the children at the library.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 36,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/79168/303856.jpg"
+   }
+  ],
+  "id": 33124
+ },
+ {
+  "seriesId": 294,
+  "tvdbId": 303857,
+  "episodeFileId": 31540,
+  "seasonNumber": 2,
+  "episodeNumber": 13,
+  "title": "The One After the Super Bowl (2)",
+  "airDate": "1996-01-28",
+  "airDateUtc": "1996-01-29T01:22:00Z",
+  "runtime": 22,
+  "overview": "Ross finds Marcel on the set of a new movie, where Chandler bumps into a former schoolmate. Meanwhile, Rachel and Monica compete for the affections of Jean-Claude Van Damme.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 37,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/79168/303857.jpg"
+   }
+  ],
+  "id": 33125
+ },
+ {
+  "seriesId": 294,
+  "tvdbId": 303858,
+  "episodeFileId": 31545,
+  "seasonNumber": 2,
+  "episodeNumber": 14,
+  "title": "The One with the Prom Video",
+  "airDate": "1996-02-01",
+  "airDateUtc": "1996-02-02T01:00:00Z",
+  "runtime": 22,
+  "overview": "The gang watches a home video from the night of Monica and Rachel's prom. Joey gives Chandler a hideous bracelet.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 38,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/79168/303858.jpg"
+   }
+  ],
+  "id": 33126
+ },
+ {
+  "seriesId": 294,
+  "tvdbId": 303859,
+  "episodeFileId": 31539,
+  "seasonNumber": 2,
+  "episodeNumber": 15,
+  "title": "The One Where Ross and Rachel...You Know",
+  "airDate": "1996-02-08",
+  "airDateUtc": "1996-02-09T01:00:00Z",
+  "runtime": 22,
+  "overview": "Monica becomes infatuated with a friend of her parents when she caters a party for him. Ross and Rachel go on their first date. Joey and Chandler refuse to move when they get a new TV and two armchairs.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 39,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/79168/303859.jpg"
+   }
+  ],
+  "id": 33127
+ },
+ {
+  "seriesId": 294,
+  "tvdbId": 303860,
+  "episodeFileId": 31558,
+  "seasonNumber": 2,
+  "episodeNumber": 16,
+  "title": "The One Where Joey Moves Out",
+  "airDate": "1996-02-15",
+  "airDateUtc": "1996-02-16T01:00:00Z",
+  "runtime": 22,
+  "overview": "Joey decides to move out. Rachel and Phoebe decide to get tattoos. Monica worries about her parents finding out that she is dating Richard.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 40,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/79168/303860.jpg"
+   }
+  ],
+  "id": 33128
+ },
+ {
+  "seriesId": 294,
+  "tvdbId": 303861,
+  "episodeFileId": 31554,
+  "seasonNumber": 2,
+  "episodeNumber": 17,
+  "title": "The One Where Eddie Moves In",
+  "airDate": "1996-02-22",
+  "airDateUtc": "1996-02-23T01:00:00Z",
+  "runtime": 22,
+  "overview": "Phoebe is discovered by a record producer who wants to make \"Smelly Cat\" into a music video. Ross's new relationship with Rachel makes Monica feel like she's living with her brother again.  Chandler gets a new roommate.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 41,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/79168/303861.jpg"
+   }
+  ],
+  "id": 33129
+ },
+ {
+  "seriesId": 294,
+  "tvdbId": 303862,
+  "episodeFileId": 31552,
+  "seasonNumber": 2,
+  "episodeNumber": 18,
+  "title": "The One Where Dr. Ramoray Dies",
+  "airDate": "1996-03-21",
+  "airDateUtc": "1996-03-22T01:00:00Z",
+  "runtime": 22,
+  "overview": "Joey's faces consequences after he brags in an interview that he writes his own lines. Chandler is unnerved by Eddie's strange behavior, while Ross and Rachel compare their past lovers as do Richard and Monica.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 42,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/series/79168/episodes/5ed148ad6c52e.jpg"
+   }
+  ],
+  "id": 33130
+ },
+ {
+  "seriesId": 294,
+  "tvdbId": 303863,
+  "episodeFileId": 31547,
+  "seasonNumber": 2,
+  "episodeNumber": 19,
+  "title": "The One Where Eddie Won't Go",
+  "airDate": "1996-03-28",
+  "airDateUtc": "1996-03-29T01:00:00Z",
+  "runtime": 22,
+  "overview": "Creeped out by his bizarre new roommate, Chandler demands he move out.  Joey has trouble coming to terms with the change in his lifestyle. A new book on empowerment for women inspires the girls.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 43,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/79168/303863.jpg"
+   }
+  ],
+  "id": 33131
+ },
+ {
+  "seriesId": 294,
+  "tvdbId": 303864,
+  "episodeFileId": 31561,
+  "seasonNumber": 2,
+  "episodeNumber": 20,
+  "title": "The One Where Old Yeller Dies",
+  "airDate": "1996-04-04",
+  "airDateUtc": "1996-04-05T01:00:00Z",
+  "runtime": 22,
+  "overview": "Phoebe's world view is shattered when she learns how \"Old Yeller\" really ends. Monica becomes jealous when Richard begins hanging out with Joey and Chandler. Rachel panics when she learns that Ross has planned their whole life together.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 44,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/79168/303864.jpg"
+   }
+  ],
+  "id": 33132
+ },
+ {
+  "seriesId": 294,
+  "tvdbId": 303865,
+  "episodeFileId": 31548,
+  "seasonNumber": 2,
+  "episodeNumber": 21,
+  "title": "The One with the Bullies",
+  "airDate": "1996-04-25",
+  "airDateUtc": "1996-04-26T00:00:00Z",
+  "runtime": 22,
+  "overview": "Chandler and Ross run into two bullies at Central Perk. Monica tries her luck at the stock market to avoid taking a job at a 1950s themed diner. Phoebe drives upstate for a second time to meet her father while Joey and Rachel accompany her.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 45,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/79168/303865.jpg"
+   }
+  ],
+  "id": 33133
+ },
+ {
+  "seriesId": 294,
+  "tvdbId": 303866,
+  "episodeFileId": 31541,
+  "seasonNumber": 2,
+  "episodeNumber": 22,
+  "title": "The One with the Two Parties",
+  "airDate": "1996-05-02",
+  "airDateUtc": "1996-05-03T00:00:00Z",
+  "runtime": 22,
+  "overview": "The gang plans a surprise party for Rachel, but the real surprise is when both of her estranged parents show up for the same party.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 46,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/79168/303866.jpg"
+   }
+  ],
+  "id": 33134
+ },
+ {
+  "seriesId": 294,
+  "tvdbId": 303867,
+  "episodeFileId": 31553,
+  "seasonNumber": 2,
+  "episodeNumber": 23,
+  "title": "The One with the Chicken Pox",
+  "airDate": "1996-05-09",
+  "airDateUtc": "1996-05-10T00:00:00Z",
+  "runtime": 22,
+  "overview": "Phoebe catches chicken pox just as an old flame arrives in town on leave from the Navy. Joey gets a job at Chandler's office. Monica is upset that Richard doesn't have any quirks.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 47,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/79168/303867.jpg"
+   }
+  ],
+  "id": 33135
+ },
+ {
+  "seriesId": 294,
+  "tvdbId": 303868,
+  "episodeFileId": 31542,
+  "seasonNumber": 2,
+  "episodeNumber": 24,
+  "title": "The One with Barry and Mindy's Wedding",
+  "airDate": "1996-05-16",
+  "airDateUtc": "1996-05-17T00:00:00Z",
+  "runtime": 22,
+  "finaleType": "season",
+  "overview": "Rachel agrees to be maid of honor at her ex-fianc\u00e9's wedding. To get a role in Warren Beatty's new movie, Joey needs to practice kissing guys. Monica ponders her future with Richard.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 48,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/79168/303868.jpg"
+   }
+  ],
+  "id": 33136
+ },
+ {
+  "seriesId": 294,
+  "tvdbId": 303869,
+  "episodeFileId": 31587,
+  "seasonNumber": 3,
+  "episodeNumber": 1,
+  "title": "The One with the Princess Leia Fantasy",
+  "airDate": "1996-09-16",
+  "airDateUtc": "1996-09-17T00:00:00Z",
+  "runtime": 22,
+  "overview": "Monica suffers from insomnia and depression following her breakup with Richard. Joey struggles to accept Chandler and Janice's relationship. Ross confides in Rachel about one of his fantasies.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 49,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/79168/303869.jpg"
+   }
+  ],
+  "id": 33137
+ },
+ {
+  "seriesId": 294,
+  "tvdbId": 303870,
+  "episodeFileId": 31576,
+  "seasonNumber": 3,
+  "episodeNumber": 2,
+  "title": "The One Where No One's Ready",
+  "airDate": "1996-09-26",
+  "airDateUtc": "1996-09-27T00:00:00Z",
+  "runtime": 22,
+  "overview": "A stressed Ross desperately and insistently tries to get the rest of the gang ready for a black tie event at the museum, while Joey and Chandler clash over personal belongings and personal space.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 50,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/79168/303870.jpg"
+   }
+  ],
+  "id": 33138
+ },
+ {
+  "seriesId": 294,
+  "tvdbId": 303871,
+  "episodeFileId": 31566,
+  "seasonNumber": 3,
+  "episodeNumber": 3,
+  "title": "The One with the Jam",
+  "airDate": "1996-10-03",
+  "airDateUtc": "1996-10-04T00:00:00Z",
+  "runtime": 22,
+  "overview": "Phoebe dates a man who thinks she is her twin sister. Monica uses her free time to make jam in an effort to get over Richard and considers insemination through a sperm bank.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 51,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/79168/303871.jpg"
+   }
+  ],
+  "id": 33139
+ },
+ {
+  "seriesId": 294,
+  "tvdbId": 303872,
+  "episodeFileId": 31574,
+  "seasonNumber": 3,
+  "episodeNumber": 4,
+  "title": "The One with the Metaphorical Tunnel",
+  "airDate": "1996-10-10",
+  "airDateUtc": "1996-10-11T00:00:00Z",
+  "runtime": 22,
+  "overview": "Chandler tries to get over his fear of commitment. Phoebe poses as Joey's agent after she forgets to tell him about an audition. Ross panics after seeing Ben play with a Barbie doll and tries to convince him to play with more manly toys.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 52,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/79168/303872.jpg"
+   }
+  ],
+  "id": 33140
+ },
+ {
+  "seriesId": 294,
+  "tvdbId": 303873,
+  "episodeFileId": 31567,
+  "seasonNumber": 3,
+  "episodeNumber": 5,
+  "title": "The One with Frank Jr.",
+  "airDate": "1996-10-17",
+  "airDateUtc": "1996-10-18T00:00:00Z",
+  "runtime": 22,
+  "overview": "Phoebe's half-brother visits, but they have trouble bonding. Joey attempts to build an entertainment center. Ross is challenged to name the five celebrities he'd like to sleep with most.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 53,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/79168/303873.jpg"
+   }
+  ],
+  "id": 33141
+ },
+ {
+  "seriesId": 294,
+  "tvdbId": 303874,
+  "episodeFileId": 31585,
+  "seasonNumber": 3,
+  "episodeNumber": 6,
+  "title": "The One with the Flashback",
+  "airDate": "1996-10-31",
+  "airDateUtc": "1996-11-01T01:00:00Z",
+  "runtime": 22,
+  "overview": "When Janice asks the gang if any of them have ever slept together, the friends flash back to three years earlier.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 54,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/79168/303874.jpg"
+   }
+  ],
+  "id": 33142
+ },
+ {
+  "seriesId": 294,
+  "tvdbId": 303875,
+  "episodeFileId": 31582,
+  "seasonNumber": 3,
+  "episodeNumber": 7,
+  "title": "The One with the Race Car Bed",
+  "airDate": "1996-11-07",
+  "airDateUtc": "1996-11-08T01:00:00Z",
+  "runtime": 22,
+  "overview": "Monica buys a new bed from Janice's soon-to-be-ex-husband, but the wrong one is delivered.  Rachel's attempts to have her father and Ross bond. Joey gets a job teaching a soap opera acting class.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 55,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/79168/303875.jpg"
+   }
+  ],
+  "id": 33143
+ },
+ {
+  "seriesId": 294,
+  "tvdbId": 303876,
+  "episodeFileId": 31580,
+  "seasonNumber": 3,
+  "episodeNumber": 8,
+  "title": "The One with the Giant Poking Device",
+  "airDate": "1996-11-14",
+  "airDateUtc": "1996-11-15T01:00:00Z",
+  "runtime": 22,
+  "overview": "Chandler is devastated after Joey tells him he saw Janice kissing her ex-husband. Monica accidentally bumps Ben's head. Phoebe is paranoid about going to the dentist.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 56,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/79168/303876.jpg"
+   }
+  ],
+  "id": 33144
+ },
+ {
+  "seriesId": 294,
+  "tvdbId": 303877,
+  "episodeFileId": 31571,
+  "seasonNumber": 3,
+  "episodeNumber": 9,
+  "title": "The One with the Football",
+  "airDate": "1996-11-21",
+  "airDateUtc": "1996-11-22T01:00:00Z",
+  "runtime": 22,
+  "overview": "Old sibling rivalry between Monica and Ross resurfaces and postpones Thanksgiving dinner when the gang decide to play a game of \"touch\" football.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 57,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/79168/303877.jpg"
+   }
+  ],
+  "id": 33145
+ },
+ {
+  "seriesId": 294,
+  "tvdbId": 303878,
+  "episodeFileId": 31563,
+  "seasonNumber": 3,
+  "episodeNumber": 10,
+  "title": "The One Where Rachel Quits",
+  "airDate": "1996-12-12",
+  "airDateUtc": "1996-12-13T01:00:00Z",
+  "runtime": 22,
+  "overview": "Rachel makes a rash decision after Gunther tells her she needs to be retrained.  Phoebe tries to help Joey when he gets a job selling Christmas trees.  And Ross accidentally breaks a girl's leg and tries to make it up to her.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 58,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/79168/303878.jpg"
+   }
+  ],
+  "id": 33146
+ },
+ {
+  "seriesId": 294,
+  "tvdbId": 303879,
+  "episodeFileId": 31564,
+  "seasonNumber": 3,
+  "episodeNumber": 11,
+  "title": "The One Where Chandler Can't Remember Which Sister",
+  "airDate": "1997-01-09",
+  "airDateUtc": "1997-01-10T01:00:00Z",
+  "runtime": 22,
+  "overview": "Ross is suspicious about Rachel's possible job offer from a good-looking stranger.  And a drunken Chandler fools around with one of Joey's sisters, but can't remember which one.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 59,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/79168/303879.jpg"
+   }
+  ],
+  "id": 33147
+ },
+ {
+  "seriesId": 294,
+  "tvdbId": 303880,
+  "episodeFileId": 31583,
+  "seasonNumber": 3,
+  "episodeNumber": 12,
+  "title": "The One with All the Jealousy",
+  "airDate": "1997-01-16",
+  "airDateUtc": "1997-01-17T01:00:00Z",
+  "runtime": 22,
+  "overview": "Ross becomes jealous of Mark. After Joey lies on his resume, he is forced to teach a dance to a Broadway cast. Monica dates a busboy who hates Americans.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 60,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/79168/303880.jpg"
+   }
+  ],
+  "id": 33148
+ },
+ {
+  "seriesId": 294,
+  "tvdbId": 303881,
+  "episodeFileId": 31577,
+  "seasonNumber": 3,
+  "episodeNumber": 13,
+  "title": "The One Where Monica and Richard Are Just Friends",
+  "airDate": "1997-01-30",
+  "airDateUtc": "1997-01-31T01:00:00Z",
+  "runtime": 22,
+  "overview": "Monica's willpower is tested when she runs into Richard. Joey agrees to read Little Women while Rachel agrees to read The Shining. Phoebe's athletic date has a problem with his shorts.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 61,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/79168/303881.jpg"
+   }
+  ],
+  "id": 33149
+ },
+ {
+  "seriesId": 294,
+  "tvdbId": 303882,
+  "episodeFileId": 31569,
+  "seasonNumber": 3,
+  "episodeNumber": 14,
+  "title": "The One with Phoebe's Ex-Partner",
+  "airDate": "1997-02-06",
+  "airDateUtc": "1997-02-07T01:00:00Z",
+  "runtime": 22,
+  "overview": "Phoebe is reunited with her former singing partner. Chandler dates a woman with a prosthetic leg. Rachel's new job continues to put a strain on her relationship with Ross.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 62,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/79168/303882.jpg"
+   }
+  ],
+  "id": 33150
+ },
+ {
+  "seriesId": 294,
+  "tvdbId": 303883,
+  "episodeFileId": 31573,
+  "seasonNumber": 3,
+  "episodeNumber": 15,
+  "title": "The One Where Ross and Rachel Take A Break (1)",
+  "airDate": "1997-02-13",
+  "airDateUtc": "1997-02-14T01:00:00Z",
+  "runtime": 22,
+  "overview": "Ross seeks solace at a party after a bitter fight with Rachel. Phoebe dates a diplomat who needs an interpreter to communicate with her.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 63,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/79168/303883.jpg"
+   }
+  ],
+  "id": 33151
+ },
+ {
+  "seriesId": 294,
+  "tvdbId": 303884,
+  "episodeFileId": 31568,
+  "seasonNumber": 3,
+  "episodeNumber": 16,
+  "title": "The One with the Morning After (2)",
+  "airDate": "1997-02-20",
+  "airDateUtc": "1997-02-21T01:00:00Z",
+  "runtime": 22,
+  "overview": "Ross is guilt-ridden and tries to prevent Rachel from learning about what he did. When she finds out anyway, they have a fight. The other four friends are trapped in Monica's bedroom, forced to listen in.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 64,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/79168/303884.jpg"
+   }
+  ],
+  "id": 33152
+ },
+ {
+  "seriesId": 294,
+  "tvdbId": 303885,
+  "episodeFileId": 31572,
+  "seasonNumber": 3,
+  "episodeNumber": 17,
+  "title": "The One Without the Ski Trip",
+  "airDate": "1997-03-06",
+  "airDateUtc": "1997-03-07T01:00:00Z",
+  "runtime": 22,
+  "overview": "Ross and Rachel compete to spend time with their friends following their break-up.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 65,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/79168/303885.jpg"
+   }
+  ],
+  "id": 33153
+ },
+ {
+  "seriesId": 294,
+  "tvdbId": 303886,
+  "episodeFileId": 31579,
+  "seasonNumber": 3,
+  "episodeNumber": 18,
+  "title": "The One with the Hypnosis Tape",
+  "airDate": "1997-03-13",
+  "airDateUtc": "1997-03-14T01:00:00Z",
+  "runtime": 22,
+  "overview": "Monica agrees to a date with one of her restaurant customers. Phoebe's half-brother visits and announces he is getting married. Chandler uses a hypnosis tape to quit smoking, with surprising results.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 66,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/79168/303886.jpg"
+   }
+  ],
+  "id": 33154
+ },
+ {
+  "seriesId": 294,
+  "tvdbId": 303887,
+  "episodeFileId": 31570,
+  "seasonNumber": 3,
+  "episodeNumber": 19,
+  "title": "The One with the Tiny T-Shirt",
+  "airDate": "1997-03-27",
+  "airDateUtc": "1997-03-28T01:00:00Z",
+  "runtime": 22,
+  "overview": "Rachel goes on her first date after splitting from Ross.  Joey develops a crush on his costar.\r\nMonica continues to date Pete, even though she is still not attracted to him.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 67,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/79168/303887.jpg"
+   }
+  ],
+  "id": 33155
+ },
+ {
+  "seriesId": 294,
+  "tvdbId": 303888,
+  "episodeFileId": 31581,
+  "seasonNumber": 3,
+  "episodeNumber": 20,
+  "title": "The One with the Dollhouse",
+  "airDate": "1997-04-10",
+  "airDateUtc": "1997-04-11T00:00:00Z",
+  "runtime": 22,
+  "overview": "Rachel regrets setting up Chandler with her boss, Joanna. Monica's aunt dies and leaves her an antique dollhouse.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 68,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/79168/303888.jpg"
+   }
+  ],
+  "id": 33156
+ },
+ {
+  "seriesId": 294,
+  "tvdbId": 303889,
+  "episodeFileId": 31584,
+  "seasonNumber": 3,
+  "episodeNumber": 21,
+  "title": "The One with the Chick and the Duck",
+  "airDate": "1997-04-17",
+  "airDateUtc": "1997-04-18T00:00:00Z",
+  "runtime": 22,
+  "overview": "Monica considers a dream job in Pete's new restaurant. Joey buys Chandler an unusual pet. Ross makes a sacrifice for Rachel.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 69,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/79168/303889.jpg"
+   }
+  ],
+  "id": 33157
+ },
+ {
+  "seriesId": 294,
+  "tvdbId": 303890,
+  "episodeFileId": 31586,
+  "seasonNumber": 3,
+  "episodeNumber": 22,
+  "title": "The One with the Screamer",
+  "airDate": "1997-04-24",
+  "airDateUtc": "1997-04-25T00:00:00Z",
+  "runtime": 22,
+  "overview": "At the premiere of Joey's big play; Ross concludes that Rachel's date is insane. Joey gets upset when Kate is offered a job in Los Angeles. Phoebe is placed on hold by her phone company.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 70,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/79168/303890.jpg"
+   }
+  ],
+  "id": 33158
+ },
+ {
+  "seriesId": 294,
+  "tvdbId": 303891,
+  "episodeFileId": 31565,
+  "seasonNumber": 3,
+  "episodeNumber": 23,
+  "title": "The One with Ross's Thing",
+  "airDate": "1997-05-01",
+  "airDateUtc": "1997-05-02T00:00:00Z",
+  "runtime": 22,
+  "overview": "Afflicted with a mysterious skin condition, Ross seeks medical help. Phoebe can't decide between two guys. Monica can't decide what to do about Pete when she thinks he is going to propose.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 71,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/79168/303891.jpg"
+   }
+  ],
+  "id": 33159
+ },
+ {
+  "seriesId": 294,
+  "tvdbId": 303892,
+  "episodeFileId": 31575,
+  "seasonNumber": 3,
+  "episodeNumber": 24,
+  "title": "The One with the Ultimate Fighting Champion",
+  "airDate": "1997-05-08",
+  "airDateUtc": "1997-05-09T00:00:00Z",
+  "runtime": 22,
+  "overview": "Pete wants to become the Ultimate Fighting Champion, but Monica struggles to support him.\r\nChandler has a problem with his new boss. Phoebe sets Ross up on a date.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 72,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/79168/303892.jpg"
+   }
+  ],
+  "id": 33160
+ },
+ {
+  "seriesId": 294,
+  "tvdbId": 303893,
+  "episodeFileId": 31578,
+  "seasonNumber": 3,
+  "episodeNumber": 25,
+  "title": "The One at the Beach",
+  "airDate": "1997-05-15",
+  "airDateUtc": "1997-05-16T00:00:00Z",
+  "runtime": 22,
+  "finaleType": "season",
+  "overview": "The gang goes to the beach and Phoebe meets a family friend with links to her past. Ross discovers that Rachel still loves him and must choose between her and Bonnie.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 73,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/79168/303893.jpg"
+   }
+  ],
+  "id": 33161
+ },
+ {
+  "seriesId": 294,
+  "tvdbId": 303894,
+  "episodeFileId": 31602,
+  "seasonNumber": 4,
+  "episodeNumber": 1,
+  "title": "The One with the Jellyfish",
+  "airDate": "1997-09-25",
+  "airDateUtc": "1997-09-26T00:00:00Z",
+  "runtime": 22,
+  "overview": "Ross chooses between Rachel and his bald-headed girlfriend Bonnie. Phoebe struggles to deal with a new revelation. Monica gets stung by a jellyfish.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 74,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/79168/303894.jpg"
+   }
+  ],
+  "id": 33162
+ },
+ {
+  "seriesId": 294,
+  "tvdbId": 303895,
+  "episodeFileId": 31588,
+  "seasonNumber": 4,
+  "episodeNumber": 2,
+  "title": "The One with the Cat",
+  "airDate": "1997-10-02",
+  "airDateUtc": "1997-10-03T00:00:00Z",
+  "runtime": 22,
+  "overview": "Phoebe believes that her adoptive mother's spirit resides in a cat. Monica goes on a date with Rachel's high-school boyfriend. Meanwhile, Joey and Chandler are robbed.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 75,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/79168/303895.jpg"
+   }
+  ],
+  "id": 33163
+ },
+ {
+  "seriesId": 294,
+  "tvdbId": 303896,
+  "episodeFileId": 31590,
+  "seasonNumber": 4,
+  "episodeNumber": 3,
+  "title": "The One with the 'Cuffs",
+  "airDate": "1997-10-09",
+  "airDateUtc": "1997-10-10T00:00:00Z",
+  "runtime": 22,
+  "overview": "Monica caters a party for her mother. Chandler's encounter with Rachel's boss leads to an embarrassing situation.  An encyclopedia salesman takes advantage of Joey.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 76,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/79168/303896.jpg"
+   }
+  ],
+  "id": 33164
+ },
+ {
+  "seriesId": 294,
+  "tvdbId": 303897,
+  "episodeFileId": 31595,
+  "seasonNumber": 4,
+  "episodeNumber": 4,
+  "title": "The One with the Ballroom Dancing",
+  "airDate": "1997-10-16",
+  "airDateUtc": "1997-10-17T00:00:00Z",
+  "runtime": 22,
+  "overview": "Joey attempts ballroom dancing in order to help Monica and Rachel. Phoebe is attracted to one of her massage clients. Chandler has trouble attempting to quit a gym.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 77,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/79168/303897.jpg"
+   }
+  ],
+  "id": 33165
+ },
+ {
+  "seriesId": 294,
+  "tvdbId": 303898,
+  "episodeFileId": 31604,
+  "seasonNumber": 4,
+  "episodeNumber": 5,
+  "title": "The One with Joey's New Girlfriend",
+  "airDate": "1997-10-30",
+  "airDateUtc": "1997-10-31T01:00:00Z",
+  "runtime": 22,
+  "overview": "Chandler develops feelings for Joey's new girlfriend. Ross and Rachel try to make each other jealous. Phoebe desperately tries to catch a cold after discovering that it makes her singing voice sexier.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 78,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/79168/303898.jpg"
+   }
+  ],
+  "id": 33166
+ },
+ {
+  "seriesId": 294,
+  "tvdbId": 303899,
+  "episodeFileId": 31605,
+  "seasonNumber": 4,
+  "episodeNumber": 6,
+  "title": "The One with the Dirty Girl",
+  "airDate": "1997-11-06",
+  "airDateUtc": "1997-11-07T01:00:00Z",
+  "runtime": 22,
+  "overview": "Ross's new girlfriend seems nearly perfect until he visits her house and discovers that her apartment is incredibly dirty.  Chandler helps Joey pick out a present for Kathy. Phoebe helps Monica cater an event.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 79,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/79168/303899.jpg"
+   }
+  ],
+  "id": 33167
+ },
+ {
+  "seriesId": 294,
+  "tvdbId": 303900,
+  "episodeFileId": 31592,
+  "seasonNumber": 4,
+  "episodeNumber": 7,
+  "title": "The One Where Chandler Crosses the Line",
+  "airDate": "1997-11-13",
+  "airDateUtc": "1997-11-14T01:00:00Z",
+  "runtime": 22,
+  "overview": "Chandler feels guilty after kissing Kathy. Ross starts playing the keyboard again and no one wants to tell him how awful his is.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 80,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/79168/303900.jpg"
+   }
+  ],
+  "id": 33168
+ },
+ {
+  "seriesId": 294,
+  "tvdbId": 303901,
+  "episodeFileId": 31610,
+  "seasonNumber": 4,
+  "episodeNumber": 8,
+  "title": "The One with Chandler in a Box",
+  "airDate": "1997-11-20",
+  "airDateUtc": "1997-11-21T01:00:00Z",
+  "runtime": 22,
+  "overview": "Chandler agrees to spend Thanksgiving in a shipping crate as penance for kissing Kathy. The gang decides to give each other Secret Santa gifts. After Monica gets ice in her eye, her doctor ends up being Richard's son.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 81,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/79168/303901.jpg"
+   }
+  ],
+  "id": 33169
+ },
+ {
+  "seriesId": 294,
+  "tvdbId": 303902,
+  "episodeFileId": 31591,
+  "seasonNumber": 4,
+  "episodeNumber": 9,
+  "title": "The One Where They're Going to Party!",
+  "airDate": "1997-12-11",
+  "airDateUtc": "1997-12-12T01:00:00Z",
+  "runtime": 22,
+  "overview": "Chandler and Ross's college friend is coming to town. Joanna squashes Rachel's chance at a promotion. Monica must choose between a steady job as head chef of a restaurant or keeping her catering business with Phoebe.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 82,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/79168/303902.jpg"
+   }
+  ],
+  "id": 33170
+ },
+ {
+  "seriesId": 294,
+  "tvdbId": 303903,
+  "episodeFileId": 31606,
+  "seasonNumber": 4,
+  "episodeNumber": 10,
+  "title": "The One with the Girl from Poughkeepsie",
+  "airDate": "1997-12-18",
+  "airDateUtc": "1997-12-19T01:00:00Z",
+  "runtime": 22,
+  "overview": "Ross must choose between two girls. Chandler unsuccessfully tries setting Rachel up with a coworker. Monica is being treated poorly by her new coworkers.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 83,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/79168/303903.jpg"
+   }
+  ],
+  "id": 33171
+ },
+ {
+  "seriesId": 294,
+  "tvdbId": 303904,
+  "episodeFileId": 31594,
+  "seasonNumber": 4,
+  "episodeNumber": 11,
+  "title": "The One with Phoebe's Uterus",
+  "airDate": "1998-01-08",
+  "airDateUtc": "1998-01-09T01:00:00Z",
+  "runtime": 22,
+  "overview": "Phoebe considers her options when her brother and his new wife ask her to be their surrogate.  Joey works as a tour guide at Ross's museum. Chandler seeks advice from Monica and Rachel.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 84,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/79168/303904.jpg"
+   }
+  ],
+  "id": 33172
+ },
+ {
+  "seriesId": 294,
+  "tvdbId": 303905,
+  "episodeFileId": 31596,
+  "seasonNumber": 4,
+  "episodeNumber": 12,
+  "title": "The One with the Embryos",
+  "airDate": "1998-01-15",
+  "airDateUtc": "1998-01-16T01:00:00Z",
+  "runtime": 22,
+  "overview": "Phoebe's uterus is examined for implantation of the embryos. Meanwhile, a seemingly harmless game between Chandler and Joey against Monica and Rachel escalates into a full blown contest where the stakes are raised higher and higher.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 85,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/79168/303905.jpg"
+   }
+  ],
+  "id": 33173
+ },
+ {
+  "seriesId": 294,
+  "tvdbId": 303906,
+  "episodeFileId": 31603,
+  "seasonNumber": 4,
+  "episodeNumber": 13,
+  "title": "The One with Rachel's Crush",
+  "airDate": "1998-01-29",
+  "airDateUtc": "1998-01-30T01:00:00Z",
+  "runtime": 22,
+  "overview": "After seeing Kathy's play, Chandler becomes convinced she is cheating on him. Rachel develops a crush on one of her customers. Monica becomes jealous when she realizes she is no longer the 'hostess'.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 86,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/79168/303906.jpg"
+   }
+  ],
+  "id": 33174
+ },
+ {
+  "seriesId": 294,
+  "tvdbId": 303907,
+  "episodeFileId": 31608,
+  "seasonNumber": 4,
+  "episodeNumber": 14,
+  "title": "The One with Joey's Dirty Day",
+  "airDate": "1998-02-05",
+  "airDateUtc": "1998-02-06T01:00:00Z",
+  "runtime": 22,
+  "overview": "After a three-day fishing trip with his dad, Joey doesn't have time to take a shower before going to the set of a new movie.  Rachel sets Ross up with her boss's niece. Chandler is despondent after his breakup with Kathy.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 87,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/79168/303907.jpg"
+   }
+  ],
+  "id": 33175
+ },
+ {
+  "seriesId": 294,
+  "tvdbId": 303908,
+  "episodeFileId": 31597,
+  "seasonNumber": 4,
+  "episodeNumber": 15,
+  "title": "The One with All the Rugby",
+  "airDate": "1998-02-26",
+  "airDateUtc": "1998-02-27T01:00:00Z",
+  "runtime": 22,
+  "overview": "Ross attempts to learn how to play rugby to impress Emily. Monica obsesses over an electric lighting switch. Chandler runs into Janice and creates an elaborate plan to get away from her.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 88,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/79168/303908.jpg"
+   }
+  ],
+  "id": 33176
+ },
+ {
+  "seriesId": 294,
+  "tvdbId": 303909,
+  "episodeFileId": 31593,
+  "seasonNumber": 4,
+  "episodeNumber": 16,
+  "title": "The One with the Fake Party",
+  "airDate": "1998-03-19",
+  "airDateUtc": "1998-03-20T01:00:00Z",
+  "runtime": 22,
+  "overview": "Rachel throws a fake good bye party for Emily, just so that she can see Joshua outside of work. A pregnant Phoebe craves meat.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 89,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/79168/303909.jpg"
+   }
+  ],
+  "id": 33177
+ },
+ {
+  "seriesId": 294,
+  "tvdbId": 303910,
+  "episodeFileId": 31600,
+  "seasonNumber": 4,
+  "episodeNumber": 17,
+  "title": "The One with the Free Porn",
+  "airDate": "1998-03-26",
+  "airDateUtc": "1998-03-27T01:00:00Z",
+  "runtime": 22,
+  "overview": "Chandler and Joey discover that they're getting a free channel on their TV. Monica convinces Ross to tell Emily how he really feels before she leaves. At an OB/GYN appointment, Phoebe gets surprising news.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 90,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/79168/303910.jpg"
+   }
+  ],
+  "id": 33178
+ },
+ {
+  "seriesId": 294,
+  "tvdbId": 303911,
+  "episodeFileId": 31609,
+  "seasonNumber": 4,
+  "episodeNumber": 18,
+  "title": "The One with Rachel's New Dress",
+  "airDate": "1998-04-02",
+  "airDateUtc": "1998-04-03T01:00:00Z",
+  "runtime": 22,
+  "overview": "Rachel has an awkward encounter with Joshua's parents. Phoebe is offered the chance to name one of the triplets. Ross becomes paranoid when Emily goes to London with Susan.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 91,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/79168/303911.jpg"
+   }
+  ],
+  "id": 33179
+ },
+ {
+  "seriesId": 294,
+  "tvdbId": 303912,
+  "episodeFileId": 31607,
+  "seasonNumber": 4,
+  "episodeNumber": 19,
+  "title": "The One with All the Haste",
+  "airDate": "1998-04-09",
+  "airDateUtc": "1998-04-10T00:00:00Z",
+  "runtime": 22,
+  "overview": "Monica and Rachel try to win their apartment back from Chandler and Joey. Ross takes the next step in his relationship with Emily.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 92,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/79168/303912.jpg"
+   }
+  ],
+  "id": 33180
+ },
+ {
+  "seriesId": 294,
+  "tvdbId": 303913,
+  "episodeFileId": 31589,
+  "seasonNumber": 4,
+  "episodeNumber": 20,
+  "title": "The One with All the Wedding Dresses",
+  "airDate": "1998-04-16",
+  "airDateUtc": "1998-04-17T00:00:00Z",
+  "runtime": 22,
+  "overview": "Monica tries on Emily's wedding dress. Rachel is jealous of Ross's proposal to Emily. Chandler takes Joey to a sleep clinic when he starts snoring.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 93,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/79168/303913.jpg"
+   }
+  ],
+  "id": 33181
+ },
+ {
+  "seriesId": 294,
+  "tvdbId": 303914,
+  "episodeFileId": 31599,
+  "seasonNumber": 4,
+  "episodeNumber": 21,
+  "title": "The One with the Invitation",
+  "airDate": "1998-04-23",
+  "airDateUtc": "1998-04-24T00:00:00Z",
+  "runtime": 22,
+  "overview": "Ross and Emily discuss who to invite to their wedding. Ross and Rachel each reminisce about their up-and-down relationship.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 94,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/79168/303914.jpg"
+   }
+  ],
+  "id": 33182
+ },
+ {
+  "seriesId": 294,
+  "tvdbId": 303915,
+  "episodeFileId": 31601,
+  "seasonNumber": 4,
+  "episodeNumber": 22,
+  "title": "The One with the Worst Best Man Ever",
+  "airDate": "1998-04-30",
+  "airDateUtc": "1998-05-01T00:00:00Z",
+  "runtime": 22,
+  "overview": "Phoebe is tired of being pregnant and is experiencing major mood swings. Ross chooses Joey as his best man. After a mishap at his bachelor party, he rethinks his decision.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 95,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/79168/303915.jpg"
+   }
+  ],
+  "id": 33183
+ },
+ {
+  "seriesId": 294,
+  "tvdbId": 303916,
+  "episodeFileId": 31598,
+  "seasonNumber": 4,
+  "episodeNumber": 23,
+  "title": "The One with Ross's Wedding (1)",
+  "airDate": "1998-05-07",
+  "airDateUtc": "1998-05-08T00:00:00Z",
+  "runtime": 22,
+  "finaleType": "season",
+  "overview": "Phoebe tries to help Rachel deal with her feelings for Ross as the rest of the gang head to London. Someone else unexpectedly shows up to the wedding.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 96,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/79168/303916.jpg"
+   }
+  ],
+  "id": 33184
+ },
+ {
+  "seriesId": 294,
+  "tvdbId": 303917,
+  "episodeFileId": 31611,
+  "seasonNumber": 4,
+  "episodeNumber": 24,
+  "title": "The One with Ross's Wedding (2)",
+  "airDate": "1998-05-07",
+  "airDateUtc": "1998-05-08T00:22:00Z",
+  "runtime": 22,
+  "finaleType": "season",
+  "overview": "Phoebe calls to warn of Rachel's impending arrival. Ross and Emily's parents get into an argument. The wedding ends with a blunder.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 97,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/series/79168/episodes/5ed7f17eae991.jpg"
+   }
+  ],
+  "id": 33185
+ },
+ {
+  "seriesId": 294,
+  "tvdbId": 303918,
+  "episodeFileId": 31618,
+  "seasonNumber": 5,
+  "episodeNumber": 1,
+  "title": "The One After Ross Says Rachel",
+  "airDate": "1998-09-24",
+  "airDateUtc": "1998-09-25T00:00:00Z",
+  "runtime": 22,
+  "overview": "In the aftermath of the wedding, Ross tries to rescue his marriage with Emily.  Meanwhile, Chandler and Monica try to spend time alone together.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 98,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/series/79168/episodes/5ed7fdb5d2128.jpg"
+   }
+  ],
+  "id": 33186
+ },
+ {
+  "seriesId": 294,
+  "tvdbId": 303919,
+  "episodeFileId": 31619,
+  "seasonNumber": 5,
+  "episodeNumber": 2,
+  "title": "The One with All the Kissing",
+  "airDate": "1998-10-01",
+  "airDateUtc": "1998-10-02T00:00:00Z",
+  "runtime": 22,
+  "overview": "Ross continues to try and mend his marriage to Emily.  Chandler tries to hide his relationship with Monica.  Meanwhile, Phoebe starts getting irritated by everyone's London stories.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 99,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/79168/303919.jpg"
+   }
+  ],
+  "id": 33187
+ },
+ {
+  "seriesId": 294,
+  "tvdbId": 303920,
+  "episodeFileId": 31622,
+  "seasonNumber": 5,
+  "episodeNumber": 3,
+  "title": "The One Hundredth",
+  "airDate": "1998-10-08",
+  "airDateUtc": "1998-10-09T00:00:00Z",
+  "runtime": 22,
+  "overview": "Phoebe is rushed to the hospital to give birth. Joey winds up with kidney stones. Meanwhile, Rachel tries to set Monica up on a date with a male nurse.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 100,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/79168/303920.jpg"
+   }
+  ],
+  "id": 33188
+ },
+ {
+  "seriesId": 294,
+  "tvdbId": 303921,
+  "episodeFileId": 31621,
+  "seasonNumber": 5,
+  "episodeNumber": 4,
+  "title": "The One Where Phoebe Hates PBS",
+  "airDate": "1998-10-15",
+  "airDateUtc": "1998-10-16T00:00:00Z",
+  "runtime": 22,
+  "overview": "Joey lands a job with a PBS telethon. Monica tries to convince Rachel that she's dating someone from work to hide her relationship with Chandler.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 101,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/79168/303921.jpg"
+   }
+  ],
+  "id": 33189
+ },
+ {
+  "seriesId": 294,
+  "tvdbId": 303922,
+  "episodeFileId": 31630,
+  "seasonNumber": 5,
+  "episodeNumber": 5,
+  "title": "The One with the Kips",
+  "airDate": "1998-10-29",
+  "airDateUtc": "1998-10-30T01:00:00Z",
+  "runtime": 22,
+  "overview": "Chandler and Monica go away for the weekend but spend the entire time fighting. Ross tries to tell Rachel about his agreement with Emily.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 102,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/79168/303922.jpg"
+   }
+  ],
+  "id": 33190
+ },
+ {
+  "seriesId": 294,
+  "tvdbId": 303923,
+  "episodeFileId": 31631,
+  "seasonNumber": 5,
+  "episodeNumber": 6,
+  "title": "The One with the Yeti",
+  "airDate": "1998-11-05",
+  "airDateUtc": "1998-11-06T01:00:00Z",
+  "runtime": 22,
+  "overview": "The gang become frustrated with Emily's demands to Ross. Monica and Rachel mistake their new neighbor for a yeti. Phoebe receives a fur coat as a family heirloom from her mother.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 103,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/79168/303923.jpg"
+   }
+  ],
+  "id": 33191
+ },
+ {
+  "seriesId": 294,
+  "tvdbId": 303924,
+  "episodeFileId": 31635,
+  "seasonNumber": 5,
+  "episodeNumber": 7,
+  "title": "The One Where Ross Moves In",
+  "airDate": "1998-11-12",
+  "airDateUtc": "1998-11-13T01:00:00Z",
+  "runtime": 22,
+  "overview": "Chandler and Joey let Ross move in with them.  Meanwhile, Phoebe gets involved with the local health inspector and Rachel plays hard-to-get with Danny.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 104,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/79168/303924.jpg"
+   }
+  ],
+  "id": 33192
+ },
+ {
+  "seriesId": 294,
+  "tvdbId": 303925,
+  "episodeFileId": 31632,
+  "seasonNumber": 5,
+  "episodeNumber": 8,
+  "title": "The One with All the Thanksgivings",
+  "airDate": "1998-11-19",
+  "airDateUtc": "1998-11-20T01:00:00Z",
+  "runtime": 22,
+  "overview": "The group reminisces about their worst Thanksgivings.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 105,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/79168/303925.jpg"
+   }
+  ],
+  "id": 33193
+ },
+ {
+  "seriesId": 294,
+  "tvdbId": 303926,
+  "episodeFileId": 31620,
+  "seasonNumber": 5,
+  "episodeNumber": 9,
+  "title": "The One with Ross's Sandwich",
+  "airDate": "1998-12-10",
+  "airDateUtc": "1998-12-11T01:00:00Z",
+  "runtime": 22,
+  "overview": "Joey starts to get uncomfortable with protecting Monica and Chandler's secret. Meanwhile, Ross becomes enraged at work when someone steals his sandwich.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 106,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/79168/303926.jpg"
+   }
+  ],
+  "id": 33194
+ },
+ {
+  "seriesId": 294,
+  "tvdbId": 303927,
+  "episodeFileId": 31624,
+  "seasonNumber": 5,
+  "episodeNumber": 10,
+  "title": "The One with the Inappropriate Sister",
+  "airDate": "1998-12-17",
+  "airDateUtc": "1998-12-18T01:00:00Z",
+  "runtime": 22,
+  "overview": "Joey teaches Ross how to be unemployed. Phoebe is working for the Salvation Army during the holidays. Rachel meets Danny's sister and is dismayed when the two seem a little too playful.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 107,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/79168/303927.jpg"
+   }
+  ],
+  "id": 33195
+ },
+ {
+  "seriesId": 294,
+  "tvdbId": 303928,
+  "episodeFileId": 31633,
+  "seasonNumber": 5,
+  "episodeNumber": 11,
+  "title": "The One with All the Resolutions",
+  "airDate": "1999-01-07",
+  "airDateUtc": "1999-01-08T01:00:00Z",
+  "runtime": 22,
+  "overview": "With the New Year, the friends make resolutions. Rachel discovers a big secret that threatens to spoil her resolution.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 108,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/series/79168/episodes/5ed81273bfd58.jpg"
+   }
+  ],
+  "id": 33196
+ },
+ {
+  "seriesId": 294,
+  "tvdbId": 303929,
+  "episodeFileId": 31613,
+  "seasonNumber": 5,
+  "episodeNumber": 12,
+  "title": "The One with Chandler's Work Laugh",
+  "airDate": "1999-01-21",
+  "airDateUtc": "1999-01-22T01:00:00Z",
+  "runtime": 22,
+  "overview": "Monica learns that Chandler has a second, more annoying personality when he's around his boss. Ross learns that Emily is getting remarried.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 109,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/79168/303929.jpg"
+   }
+  ],
+  "id": 33197
+ },
+ {
+  "seriesId": 294,
+  "tvdbId": 303930,
+  "episodeFileId": 31628,
+  "seasonNumber": 5,
+  "episodeNumber": 13,
+  "title": "The One with Joey's Bag",
+  "airDate": "1999-02-04",
+  "airDateUtc": "1999-02-05T01:00:00Z",
+  "runtime": 22,
+  "overview": "Monica gives Chandler a painful massage. Phoebe's grandmother dies and she is shocked at who comes to the funeral. Rachel gives Joey a \"shoulder bag\" for an audition.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 110,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/79168/303930.jpg"
+   }
+  ],
+  "id": 33198
+ },
+ {
+  "seriesId": 294,
+  "tvdbId": 303931,
+  "episodeFileId": 31627,
+  "seasonNumber": 5,
+  "episodeNumber": 14,
+  "title": "The One Where Everybody Finds Out",
+  "airDate": "1999-02-11",
+  "airDateUtc": "1999-02-12T01:00:00Z",
+  "runtime": 22,
+  "overview": "When the friends discover that Ugly Naked Guy is moving out of his apartment, Ross leaps at the opportunity to get his own place. Phoebe finds out about Monica and Chandler and tries to get them to reveal the truth.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 111,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/v4/episode/303931/screencap/6586dc3c80a91.jpg"
+   }
+  ],
+  "id": 33199
+ },
+ {
+  "seriesId": 294,
+  "tvdbId": 303932,
+  "episodeFileId": 31625,
+  "seasonNumber": 5,
+  "episodeNumber": 15,
+  "title": "The One with the Girl Who Hits Joey",
+  "airDate": "1999-02-18",
+  "airDateUtc": "1999-02-19T01:00:00Z",
+  "runtime": 22,
+  "overview": "Joey starts dating a girl who likes to playfully punch him. Ross makes enemies with is new neighbors.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 112,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/79168/303932.jpg"
+   }
+  ],
+  "id": 33200
+ },
+ {
+  "seriesId": 294,
+  "tvdbId": 303933,
+  "episodeFileId": 31615,
+  "seasonNumber": 5,
+  "episodeNumber": 16,
+  "title": "The One with the Cop",
+  "airDate": "1999-02-25",
+  "airDateUtc": "1999-02-26T01:00:00Z",
+  "runtime": 22,
+  "overview": "Joey has a dream about Monica. Phoebe finds a police badge under her seat at Central Perk. Ross buys a sofa but has trouble moving it up the stairs into his new apartment.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 113,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/79168/303933.jpg"
+   }
+  ],
+  "id": 33201
+ },
+ {
+  "seriesId": 294,
+  "tvdbId": 303934,
+  "episodeFileId": 31629,
+  "seasonNumber": 5,
+  "episodeNumber": 17,
+  "title": "The One with Rachel's Inadvertent Kiss",
+  "airDate": "1999-03-18",
+  "airDateUtc": "1999-03-19T01:00:00Z",
+  "runtime": 22,
+  "overview": "Rachel has an awkward encounter when she interviews for a new job. Monica becomes jealous of Phoebe and Gary. Joey searches for a 'hot girl' in Ross's building.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 114,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/79168/303934.jpg"
+   }
+  ],
+  "id": 33202
+ },
+ {
+  "seriesId": 294,
+  "tvdbId": 303935,
+  "episodeFileId": 31623,
+  "seasonNumber": 5,
+  "episodeNumber": 18,
+  "title": "The One Where Rachel Smokes",
+  "airDate": "1999-04-08",
+  "airDateUtc": "1999-04-09T00:00:00Z",
+  "runtime": 22,
+  "overview": "Rachel decides to start smoking in order to avoid missing important meetings with her boss. Joey auditions for a soup commercial with Ross's son Ben. Monica and Phoebe plan a surprise birthday party for Rachel.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 115,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/79168/303935.jpg"
+   }
+  ],
+  "id": 33203
+ },
+ {
+  "seriesId": 294,
+  "tvdbId": 303936,
+  "episodeFileId": 31612,
+  "seasonNumber": 5,
+  "episodeNumber": 19,
+  "title": "The One Where Ross Can't Flirt",
+  "airDate": "1999-04-22",
+  "airDateUtc": "1999-04-23T00:00:00Z",
+  "runtime": 22,
+  "overview": "Joey's grandmother comes over to watch his network debut. Meanwhile, Ross tries unsuccessfully to flirt with the pizza delivery girl.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 116,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/79168/303936.jpg"
+   }
+  ],
+  "id": 33204
+ },
+ {
+  "seriesId": 294,
+  "tvdbId": 303937,
+  "episodeFileId": 31634,
+  "seasonNumber": 5,
+  "episodeNumber": 20,
+  "title": "The One with the Ride Along",
+  "airDate": "1999-04-29",
+  "airDateUtc": "1999-04-30T00:00:00Z",
+  "runtime": 22,
+  "overview": "As the date for Emily's remarriage draws closer, the group tries to keep Ross distracted.  As a result, Ross and the other guys get invited to take a ride along with Gary.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 117,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/series/79168/episodes/5ed82132e6b61.jpg"
+   }
+  ],
+  "id": 33205
+ },
+ {
+  "seriesId": 294,
+  "tvdbId": 303938,
+  "episodeFileId": 31626,
+  "seasonNumber": 5,
+  "episodeNumber": 21,
+  "title": "The One with the Ball",
+  "airDate": "1999-05-06",
+  "airDateUtc": "1999-05-07T00:00:00Z",
+  "runtime": 22,
+  "overview": "Gary asks Phoebe to move in with him. Overcome with boredom, Ross and Joey start throwing a ball to each other. Rachel buys an expensive cat.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 118,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/79168/303938.jpg"
+   }
+  ],
+  "id": 33206
+ },
+ {
+  "seriesId": 294,
+  "tvdbId": 303939,
+  "episodeFileId": 31616,
+  "seasonNumber": 5,
+  "episodeNumber": 22,
+  "title": "The One with Joey's Big Break",
+  "airDate": "1999-05-13",
+  "airDateUtc": "1999-05-14T00:00:00Z",
+  "runtime": 22,
+  "overview": "Joey gets offered a lead part in a movie shooting outside of Las Vegas. Meanwhile, Rachel gets an eye infection and Phoebe is mad at Ross.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 119,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/79168/303939.jpg"
+   }
+  ],
+  "id": 33207
+ },
+ {
+  "seriesId": 294,
+  "tvdbId": 303940,
+  "episodeFileId": 31614,
+  "seasonNumber": 5,
+  "episodeNumber": 23,
+  "title": "The One in Vegas (1)",
+  "airDate": "1999-05-20",
+  "airDateUtc": "1999-05-21T00:00:00Z",
+  "runtime": 22,
+  "finaleType": "season",
+  "overview": "The gang go to Las Vegas to visit Joey. Chandler is angry when he finds out Monica had lunch with Richard. Ross and Rachel try to embarrass each other after an awkward encounter.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 120,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/79168/303940.jpg"
+   }
+  ],
+  "id": 33208
+ },
+ {
+  "seriesId": 294,
+  "tvdbId": 303941,
+  "episodeFileId": 31617,
+  "seasonNumber": 5,
+  "episodeNumber": 24,
+  "title": "The One in Vegas (2)",
+  "airDate": "1999-05-20",
+  "airDateUtc": "1999-05-21T00:22:00Z",
+  "runtime": 22,
+  "finaleType": "season",
+  "overview": "Chandler and Monica reconcile and hastily decide to get married. Ross and Rachel get drunk and roam the casino. Phoebe deals with a 'lurker' on the slot machines.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 121,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/79168/303941.jpg"
+   }
+  ],
+  "id": 33209
+ },
+ {
+  "seriesId": 294,
+  "tvdbId": 303942,
+  "episodeFileId": 31638,
+  "seasonNumber": 6,
+  "episodeNumber": 1,
+  "title": "The One After Vegas",
+  "airDate": "1999-09-23",
+  "airDateUtc": "1999-09-24T00:00:00Z",
+  "runtime": 22,
+  "overview": "Ross and Rachel deal with the aftermath of their drunken night. Phoebe and Joey head back to New York in the taxi cab.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 122,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/79168/303942.jpg"
+   }
+  ],
+  "id": 33210
+ },
+ {
+  "seriesId": 294,
+  "tvdbId": 303943,
+  "episodeFileId": 31642,
+  "seasonNumber": 6,
+  "episodeNumber": 2,
+  "title": "The One Where Ross Hugs Rachel",
+  "airDate": "1999-09-30",
+  "airDateUtc": "1999-10-01T00:00:00Z",
+  "runtime": 22,
+  "overview": "Monica and Chandler decide to move in together. Ross tries to keep Rachel from learning that he hasn't kept his promise.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 123,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/79168/303943.jpg"
+   }
+  ],
+  "id": 33211
+ },
+ {
+  "seriesId": 294,
+  "tvdbId": 303944,
+  "episodeFileId": 31651,
+  "seasonNumber": 6,
+  "episodeNumber": 3,
+  "title": "The One with Ross' Denial",
+  "airDate": "1999-10-07",
+  "airDateUtc": "1999-10-08T00:00:00Z",
+  "runtime": 22,
+  "overview": "Monica and Chandler disagree over how to redecorate Rachel's old room. Joey advertises for a new roommate. Ross is unwilling to accept that he still has feelings for Rachel.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 124,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/79168/303944.jpg"
+   }
+  ],
+  "id": 33212
+ },
+ {
+  "seriesId": 294,
+  "tvdbId": 303945,
+  "episodeFileId": 31660,
+  "seasonNumber": 6,
+  "episodeNumber": 4,
+  "title": "The One Where Joey Loses His Insurance",
+  "airDate": "1999-10-14",
+  "airDateUtc": "1999-10-15T00:00:00Z",
+  "runtime": 22,
+  "overview": "Ross is asked to give a lecture at NYU.  Joey's SAG health insurance has lapsed due to his lack of work.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 125,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/79168/303945.jpg"
+   }
+  ],
+  "id": 33213
+ },
+ {
+  "seriesId": 294,
+  "tvdbId": 303946,
+  "episodeFileId": 31645,
+  "seasonNumber": 6,
+  "episodeNumber": 5,
+  "title": "The One with Joey's Porsche",
+  "airDate": "1999-10-21",
+  "airDateUtc": "1999-10-22T00:00:00Z",
+  "runtime": 22,
+  "overview": "Joey tries to find the owner of a Porsche who left their keys in Central Perk. Monica and Chandler agree to baby-sit the triplets for Phoebe. Meanwhile, Ross and Rachel try to get an annulment.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 126,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/79168/303946.jpg"
+   }
+  ],
+  "id": 33214
+ },
+ {
+  "seriesId": 294,
+  "tvdbId": 303947,
+  "episodeFileId": 31655,
+  "seasonNumber": 6,
+  "episodeNumber": 6,
+  "title": "The One on the Last Night",
+  "airDate": "1999-11-04",
+  "airDateUtc": "1999-11-05T01:00:00Z",
+  "runtime": 22,
+  "overview": "On the last night before Chandler and Monica move in together, Monica and Rachel argue, and Chandler tries to give Joey money to help him pay the bills.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 127,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/79168/303947.jpg"
+   }
+  ],
+  "id": 33215
+ },
+ {
+  "seriesId": 294,
+  "tvdbId": 303948,
+  "episodeFileId": 31644,
+  "seasonNumber": 6,
+  "episodeNumber": 7,
+  "title": "The One Where Phoebe Runs",
+  "airDate": "1999-11-11",
+  "airDateUtc": "1999-11-12T01:00:00Z",
+  "runtime": 22,
+  "overview": "Rachel and Phoebe decide to start running together. Joey finds a new roommate. Chandler decides to surprise Monica by cleaning the apartment, but forgets where everything goes.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 128,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/series/79168/episodes/5ed9413f1508d.jpg"
+   }
+  ],
+  "id": 33216
+ },
+ {
+  "seriesId": 294,
+  "tvdbId": 303949,
+  "episodeFileId": 31643,
+  "seasonNumber": 6,
+  "episodeNumber": 8,
+  "title": "The One with Ross's Teeth",
+  "airDate": "1999-11-18",
+  "airDateUtc": "1999-11-19T01:00:00Z",
+  "runtime": 22,
+  "overview": "Ross bleaches his teeth for a date. Chandler convinces Joey that Janine is trying to take over his apartment. Rachel uses gossip to impress her boss.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 129,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/79168/303949.jpg"
+   }
+  ],
+  "id": 33217
+ },
+ {
+  "seriesId": 294,
+  "tvdbId": 303950,
+  "episodeFileId": 31647,
+  "seasonNumber": 6,
+  "episodeNumber": 9,
+  "title": "The One Where Ross Got High",
+  "airDate": "1999-11-25",
+  "airDateUtc": "1999-11-26T01:00:00Z",
+  "runtime": 22,
+  "overview": "Ross and Monica's parents come for Thanksgiving. Rachel tries to make a dessert. Joey and Ross can't wait for dinner to end so they can go to Janine's party.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 130,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/79168/303950.jpg"
+   }
+  ],
+  "id": 33218
+ },
+ {
+  "seriesId": 294,
+  "tvdbId": 303951,
+  "episodeFileId": 31657,
+  "seasonNumber": 6,
+  "episodeNumber": 10,
+  "title": "The One with the Routine",
+  "airDate": "1999-12-16",
+  "airDateUtc": "1999-12-17T01:00:00Z",
+  "runtime": 22,
+  "overview": "Janine gets an invitation to dance on \"Dick Clark's New Year's Rockin' Eve\" and invites Joey, Monica and Ross to join her. Rachel, Phoebe and Chandler search for their Christmas presents.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 131,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/79168/303951.jpg"
+   }
+  ],
+  "id": 33219
+ },
+ {
+  "seriesId": 294,
+  "tvdbId": 303952,
+  "episodeFileId": 31646,
+  "seasonNumber": 6,
+  "episodeNumber": 11,
+  "title": "The One with the Apothecary Table",
+  "airDate": "2000-01-06",
+  "airDateUtc": "2000-01-07T01:00:00Z",
+  "runtime": 22,
+  "overview": "Rachel orders an apothecary table from a store that Phoebe hates. Janine and Joey double date with Chandler and Monica.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 132,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/79168/303952.jpg"
+   }
+  ],
+  "id": 33220
+ },
+ {
+  "seriesId": 294,
+  "tvdbId": 303953,
+  "episodeFileId": 31637,
+  "seasonNumber": 6,
+  "episodeNumber": 12,
+  "title": "The One with the Joke",
+  "airDate": "2000-01-13",
+  "airDateUtc": "2000-01-14T01:00:00Z",
+  "runtime": 22,
+  "overview": "Chandler and Ross fight over ownership of a joke and Joey starts working at Central Perk.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 133,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/79168/303953.jpg"
+   }
+  ],
+  "id": 33221
+ },
+ {
+  "seriesId": 294,
+  "tvdbId": 303954,
+  "episodeFileId": 31650,
+  "seasonNumber": 6,
+  "episodeNumber": 13,
+  "title": "The One with Rachel's Sister",
+  "airDate": "2000-02-03",
+  "airDateUtc": "2000-02-04T01:00:00Z",
+  "runtime": 22,
+  "overview": "A sick Monica desperately tries to convince Chandler that she's not sick. Rachel's sister Jill comes to town.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 134,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/79168/303954.jpg"
+   }
+  ],
+  "id": 33222
+ },
+ {
+  "seriesId": 294,
+  "tvdbId": 303955,
+  "episodeFileId": 31652,
+  "seasonNumber": 6,
+  "episodeNumber": 14,
+  "title": "The One Where Chandler Can't Cry",
+  "airDate": "2000-02-10",
+  "airDateUtc": "2000-02-11T01:00:00Z",
+  "runtime": 22,
+  "overview": "Chandler admits that he hasn't cried since he was a child. Phoebe discovers that Ursula is starring in porno movies using her name. Rachel desperately tries to stop Ross and Jill from starting a relationship.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 135,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/79168/303955.jpg"
+   }
+  ],
+  "id": 33223
+ },
+ {
+  "seriesId": 294,
+  "tvdbId": 303956,
+  "episodeFileId": 31659,
+  "seasonNumber": 6,
+  "episodeNumber": 15,
+  "title": "The One That Could Have Been (1)",
+  "airDate": "2000-02-17",
+  "airDateUtc": "2000-02-18T01:00:00Z",
+  "runtime": 22,
+  "overview": "Barry and Mindy's impending divorce prompts the gang to fantasize about what their lives might be like if they'd all taken different courses.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 136,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/79168/303956.jpg"
+   }
+  ],
+  "id": 33224
+ },
+ {
+  "seriesId": 294,
+  "tvdbId": 303957,
+  "episodeFileId": 31656,
+  "seasonNumber": 6,
+  "episodeNumber": 16,
+  "title": "The One That Could Have Been (2)",
+  "airDate": "2000-02-17",
+  "airDateUtc": "2000-02-18T01:22:00Z",
+  "runtime": 22,
+  "overview": "The gang continue to think about how different their lives could have been.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 137,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/series/79168/episodes/5ed956a0ad759.jpg"
+   }
+  ],
+  "id": 33225
+ },
+ {
+  "seriesId": 294,
+  "tvdbId": 303958,
+  "episodeFileId": 31653,
+  "seasonNumber": 6,
+  "episodeNumber": 17,
+  "title": "The One with Unagi",
+  "airDate": "2000-02-24",
+  "airDateUtc": "2000-02-25T01:00:00Z",
+  "runtime": 22,
+  "overview": "Joey needs money for new headshots, and tries to enter a medical study. Rachel and Phoebe are taking a self-defense class. Chandler needs a homemade present for Monica's Valentine's Day present.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 138,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/79168/303958.jpg"
+   }
+  ],
+  "id": 33226
+ },
+ {
+  "seriesId": 294,
+  "tvdbId": 303959,
+  "episodeFileId": 31639,
+  "seasonNumber": 6,
+  "episodeNumber": 18,
+  "title": "The One Where Ross Dates a Student",
+  "airDate": "2000-03-09",
+  "airDateUtc": "2000-03-10T01:00:00Z",
+  "runtime": 22,
+  "overview": "Ross considers dating a student. An ex-girlfriend of Chandler's is directing new movie and Joey wants an audition.  A fire starts in Phoebe and Rachel's apartment.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 139,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/79168/303959.jpg"
+   }
+  ],
+  "id": 33227
+ },
+ {
+  "seriesId": 294,
+  "tvdbId": 303960,
+  "episodeFileId": 31658,
+  "seasonNumber": 6,
+  "episodeNumber": 19,
+  "title": "The One with Joey's Fridge",
+  "airDate": "2000-03-23",
+  "airDateUtc": "2000-03-24T01:00:00Z",
+  "runtime": 22,
+  "overview": "Phoebe, Monica and Chandler compete to get Rachel a date. Joey's fridge is broken and he tries to trick everyone into buying him a new one. Elizabeth tells Ross her plans to visit Daytona Beach for spring break.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 140,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/79168/303960.jpg"
+   }
+  ],
+  "id": 33228
+ },
+ {
+  "seriesId": 294,
+  "tvdbId": 303961,
+  "episodeFileId": 31648,
+  "seasonNumber": 6,
+  "episodeNumber": 20,
+  "title": "The One with Mac and C.H.E.E.S.E.",
+  "airDate": "2000-04-13",
+  "airDateUtc": "2000-04-14T00:00:00Z",
+  "runtime": 22,
+  "overview": "Joey gets an audition for the lead character in a new TV show. When the audition is rescheduled, Chandler takes the message and forgets to tell Joey.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 141,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/series/79168/episodes/5ed9624d129a3.jpg"
+   }
+  ],
+  "id": 33229
+ },
+ {
+  "seriesId": 294,
+  "tvdbId": 303962,
+  "episodeFileId": 31636,
+  "seasonNumber": 6,
+  "episodeNumber": 21,
+  "title": "The One Where Ross Meets Elizabeth's Dad",
+  "airDate": "2000-04-27",
+  "airDateUtc": "2000-04-28T00:00:00Z",
+  "runtime": 22,
+  "overview": "Ross meets Elizabeth's dad for the first time. Phoebe decides to write a book about Monica and Chandler. Joey may be fired from his sitcom when he has a fight with C.H.E.E.S.E.'s operator.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 142,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/79168/303962.jpg"
+   }
+  ],
+  "id": 33230
+ },
+ {
+  "seriesId": 294,
+  "tvdbId": 303963,
+  "episodeFileId": 31640,
+  "seasonNumber": 6,
+  "episodeNumber": 22,
+  "title": "The One Where Paul's the Man",
+  "airDate": "2000-05-04",
+  "airDateUtc": "2000-05-05T00:00:00Z",
+  "runtime": 22,
+  "overview": "While visiting an art museum, Monica puts her name on a two-year wait list to use it as a wedding venue. Paul threatens to get Ross fired if he doesn't stop seeing his daughter.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 143,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/79168/303963.jpg"
+   }
+  ],
+  "id": 33231
+ },
+ {
+  "seriesId": 294,
+  "tvdbId": 303964,
+  "episodeFileId": 31641,
+  "seasonNumber": 6,
+  "episodeNumber": 23,
+  "title": "The One with the Ring",
+  "airDate": "2000-05-11",
+  "airDateUtc": "2000-05-12T00:00:00Z",
+  "runtime": 22,
+  "overview": "Chandler and Phoebe shop for a ring for Monica. Rachel wants Paul to open up to her.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 144,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/79168/303964.jpg"
+   }
+  ],
+  "id": 33232
+ },
+ {
+  "seriesId": 294,
+  "tvdbId": 303965,
+  "episodeFileId": 31654,
+  "seasonNumber": 6,
+  "episodeNumber": 24,
+  "title": "The One with the Proposal (1)",
+  "airDate": "2000-05-18",
+  "airDateUtc": "2000-05-19T00:00:00Z",
+  "runtime": 22,
+  "finaleType": "season",
+  "overview": "Chandler plans to propose to Monica, but his plans go awry. Phoebe and Joey join Rachel at a charity auction.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 145,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/series/79168/episodes/5ed967ea70d20.jpg"
+   }
+  ],
+  "id": 33233
+ },
+ {
+  "seriesId": 294,
+  "tvdbId": 303966,
+  "episodeFileId": 31649,
+  "seasonNumber": 6,
+  "episodeNumber": 25,
+  "title": "The One with the Proposal (2)",
+  "airDate": "2000-05-18",
+  "airDateUtc": "2000-05-19T00:22:00Z",
+  "runtime": 22,
+  "finaleType": "season",
+  "overview": "Chandler continues to pretend to hate the idea of marriage, unaware Richard wants Monica back. Meanwhile, Rachel and Phoebe discuss their 'back-up' plans.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 146,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/79168/303966.jpg"
+   }
+  ],
+  "id": 33234
+ },
+ {
+  "seriesId": 294,
+  "tvdbId": 303967,
+  "episodeFileId": 31668,
+  "seasonNumber": 7,
+  "episodeNumber": 1,
+  "title": "The One with Monica's Thunder",
+  "airDate": "2000-10-12",
+  "airDateUtc": "2000-10-13T00:00:00Z",
+  "runtime": 22,
+  "overview": "Everyone celebrates Monica and Chandler's engagement. Ross and Rachel upstage them by briefly reuniting. Joey prepares for an audition where he must play a 19-year-old.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 147,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/79168/303967.jpg"
+   }
+  ],
+  "id": 33235
+ },
+ {
+  "seriesId": 294,
+  "tvdbId": 303968,
+  "episodeFileId": 31663,
+  "seasonNumber": 7,
+  "episodeNumber": 2,
+  "title": "The One with Rachel's Book",
+  "airDate": "2000-10-12",
+  "airDateUtc": "2000-10-13T00:22:00Z",
+  "runtime": 22,
+  "overview": "Phoebe temporarily moves in with Ross, bringing her massage parlor with her. Joey discovers that Rachel has been reading a trashy romance novel. Monica finds out her parents spent her wedding money.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 148,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/79168/303968.jpg"
+   }
+  ],
+  "id": 33236
+ },
+ {
+  "seriesId": 294,
+  "tvdbId": 303969,
+  "episodeFileId": 31666,
+  "seasonNumber": 7,
+  "episodeNumber": 3,
+  "title": "The One with Phoebe's Cookies",
+  "airDate": "2000-10-19",
+  "airDateUtc": "2000-10-20T00:00:00Z",
+  "runtime": 22,
+  "overview": "Rachel teaches Joey how to sail his boat. Chandler attempts to bond with Monica's father. Monica tries desperately to reproduce Phoebe's grandmother's secret cookie recipe.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 149,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/79168/303969.jpg"
+   }
+  ],
+  "id": 33237
+ },
+ {
+  "seriesId": 294,
+  "tvdbId": 303970,
+  "episodeFileId": 31679,
+  "seasonNumber": 7,
+  "episodeNumber": 4,
+  "title": "The One with Rachel's Assistant",
+  "airDate": "2000-10-26",
+  "airDateUtc": "2000-10-27T00:00:00Z",
+  "runtime": 22,
+  "overview": "Rachel is tasked with hiring herself an assistant. Monica, Chandler and Ross engage in a war of secret sharing after Monica and Chandler vow to be more honest.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 150,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/79168/303970.jpg"
+   }
+  ],
+  "id": 33238
+ },
+ {
+  "seriesId": 294,
+  "tvdbId": 303971,
+  "episodeFileId": 31676,
+  "seasonNumber": 7,
+  "episodeNumber": 5,
+  "title": "The One with the Engagement Picture",
+  "airDate": "2000-11-02",
+  "airDateUtc": "2000-11-03T01:00:00Z",
+  "runtime": 22,
+  "overview": "While taking engagement photos, Chandler struggles to photograph well. Rachel enlists Joey to take Tag out for a night on the town. Phoebe and Ross date a couple in the middle of a divorce.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 151,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/79168/303971.jpg"
+   }
+  ],
+  "id": 33239
+ },
+ {
+  "seriesId": 294,
+  "tvdbId": 303972,
+  "episodeFileId": 31673,
+  "seasonNumber": 7,
+  "episodeNumber": 6,
+  "title": "The One with the Nap Partners",
+  "airDate": "2000-11-09",
+  "airDateUtc": "2000-11-10T01:00:00Z",
+  "runtime": 22,
+  "overview": "Rachel and Phoebe compete to be Monica's maid-of-honor. Joey and Ross find themselves in awkward positions after a nap.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 152,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/79168/303972.jpg"
+   }
+  ],
+  "id": 33240
+ },
+ {
+  "seriesId": 294,
+  "tvdbId": 303973,
+  "episodeFileId": 31680,
+  "seasonNumber": 7,
+  "episodeNumber": 7,
+  "title": "The One with Ross's Library Book",
+  "airDate": "2000-11-16",
+  "airDateUtc": "2000-11-17T01:00:00Z",
+  "runtime": 22,
+  "overview": "Rachel and Phoebe convince Joey to keep dating a girl that they like. Monica unintentionally invites Janice to the wedding. Ross is proud to find his book in the library, but gets upset about its location.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 153,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/79168/303973.jpg"
+   }
+  ],
+  "id": 33241
+ },
+ {
+  "seriesId": 294,
+  "tvdbId": 303974,
+  "episodeFileId": 31671,
+  "seasonNumber": 7,
+  "episodeNumber": 8,
+  "title": "The One Where Chandler Doesn't Like Dogs",
+  "airDate": "2000-11-23",
+  "airDateUtc": "2000-11-24T01:00:00Z",
+  "runtime": 22,
+  "overview": "Ross drives himself insane when he can't name all 50 states in a simple game. Tag joins the gang for Thanksgiving dinner. Phoebe sneaks a dog into the apartment, making Chandler extremely nervous.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 154,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/79168/303974.jpg"
+   }
+  ],
+  "id": 33242
+ },
+ {
+  "seriesId": 294,
+  "tvdbId": 303975,
+  "episodeFileId": 31667,
+  "seasonNumber": 7,
+  "episodeNumber": 9,
+  "title": "The One with All the Candy",
+  "airDate": "2000-12-07",
+  "airDateUtc": "2000-12-08T01:00:00Z",
+  "runtime": 22,
+  "overview": "Ross buys Phoebe a bike. Rachel and Tag try to hide their relationship at work. Meanwhile, Monica decides to make candy and leave it outside her door as a way to meet the neighbors.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 155,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/79168/303975.jpg"
+   }
+  ],
+  "id": 33243
+ },
+ {
+  "seriesId": 294,
+  "tvdbId": 303976,
+  "episodeFileId": 31669,
+  "seasonNumber": 7,
+  "episodeNumber": 10,
+  "title": "The One with the Holiday Armadillo",
+  "airDate": "2000-12-14",
+  "airDateUtc": "2000-12-15T01:00:00Z",
+  "runtime": 22,
+  "overview": "Ross tries to teach Ben about Hanukkah. Phoebe prepares to move back into her refurbished apartment and tries to convince Rachel to move back in with her.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 156,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/79168/303976.jpg"
+   }
+  ],
+  "id": 33244
+ },
+ {
+  "seriesId": 294,
+  "tvdbId": 303977,
+  "episodeFileId": 31670,
+  "seasonNumber": 7,
+  "episodeNumber": 11,
+  "title": "The One with All the Cheesecakes",
+  "airDate": "2001-01-04",
+  "airDateUtc": "2001-01-05T01:00:00Z",
+  "runtime": 22,
+  "overview": "Phoebe gets angry with Joey when he blows off dinner with her for a date. Chandler mistakenly gets a cheesecake delivered to his apartment.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 157,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/79168/303977.jpg"
+   }
+  ],
+  "id": 33245
+ },
+ {
+  "seriesId": 294,
+  "tvdbId": 303978,
+  "episodeFileId": 31672,
+  "seasonNumber": 7,
+  "episodeNumber": 12,
+  "title": "The One Where They're Up All Night",
+  "airDate": "2001-01-11",
+  "airDateUtc": "2001-01-12T01:00:00Z",
+  "runtime": 22,
+  "overview": "Ross assembles the gang on the roof to watch a passing comet.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 158,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/79168/303978.jpg"
+   }
+  ],
+  "id": 33246
+ },
+ {
+  "seriesId": 294,
+  "tvdbId": 303979,
+  "episodeFileId": 31661,
+  "seasonNumber": 7,
+  "episodeNumber": 13,
+  "title": "The One Where Rosita Dies",
+  "airDate": "2001-02-01",
+  "airDateUtc": "2001-02-02T01:00:00Z",
+  "runtime": 22,
+  "overview": "Phoebe takes a job as a telemarketer for an office supply company.  Monica and Ross discover that their parents are selling their house. Rachel accidently breaks Joey's favorite chair.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 159,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/79168/303979.jpg"
+   }
+  ],
+  "id": 33247
+ },
+ {
+  "seriesId": 294,
+  "tvdbId": 303980,
+  "episodeFileId": 31675,
+  "seasonNumber": 7,
+  "episodeNumber": 14,
+  "title": "The One Where They All Turn Thirty",
+  "airDate": "2001-02-08",
+  "airDateUtc": "2001-02-09T01:00:00Z",
+  "runtime": 22,
+  "overview": "When Rachel turns 30, the gang reminisces about their own 30th birthdays.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 160,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/79168/303980.jpg"
+   }
+  ],
+  "id": 33248
+ },
+ {
+  "seriesId": 294,
+  "tvdbId": 303981,
+  "episodeFileId": 31678,
+  "seasonNumber": 7,
+  "episodeNumber": 15,
+  "title": "The One with Joey's New Brain",
+  "airDate": "2001-02-15",
+  "airDateUtc": "2001-02-16T01:00:00Z",
+  "runtime": 22,
+  "overview": "Ross plans a surprise for Monica and Chandler's wedding. Drake Ramoray is coming out of his coma on Days of Our Lives. Phoebe and Rachel fight over a guy who left his cell phone in Central Perk.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 161,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/79168/303981.jpg"
+   }
+  ],
+  "id": 33249
+ },
+ {
+  "seriesId": 294,
+  "tvdbId": 303982,
+  "episodeFileId": 31677,
+  "seasonNumber": 7,
+  "episodeNumber": 16,
+  "title": "The One with the Truth About London",
+  "airDate": "2001-02-22",
+  "airDateUtc": "2001-02-23T01:00:00Z",
+  "runtime": 22,
+  "overview": "Chandler becomes upset after learning who Monica was actually looking for the first night they were together. Rachel gets in trouble after teaching Ben practical jokes.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 162,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/79168/303982.jpg"
+   }
+  ],
+  "id": 33250
+ },
+ {
+  "seriesId": 294,
+  "tvdbId": 303983,
+  "episodeFileId": 31684,
+  "seasonNumber": 7,
+  "episodeNumber": 17,
+  "title": "The One with the Cheap Wedding Dress",
+  "airDate": "2001-03-15",
+  "airDateUtc": "2001-03-16T01:00:00Z",
+  "runtime": 22,
+  "overview": "Monica regrets telling a woman about a discount bridal shop when they end up fighting over the same dress. Meanwhile, Joey and Ross discover that they're dating the same girl.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 163,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/79168/303983.jpg"
+   }
+  ],
+  "id": 33251
+ },
+ {
+  "seriesId": 294,
+  "tvdbId": 303984,
+  "episodeFileId": 31664,
+  "seasonNumber": 7,
+  "episodeNumber": 18,
+  "title": "The One with Joey's Award",
+  "airDate": "2001-03-29",
+  "airDateUtc": "2001-03-30T01:00:00Z",
+  "runtime": 22,
+  "overview": "Joey is nominated for a Soapy Award. One of Ross's students convinces him that he failed his midterm because he's in love.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 164,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/79168/303984.jpg"
+   }
+  ],
+  "id": 33252
+ },
+ {
+  "seriesId": 294,
+  "tvdbId": 303985,
+  "episodeFileId": 31665,
+  "seasonNumber": 7,
+  "episodeNumber": 19,
+  "title": "The One with Ross and Monica's Cousin",
+  "airDate": "2001-04-19",
+  "airDateUtc": "2001-04-20T00:00:00Z",
+  "runtime": 22,
+  "overview": "Joey auditions for a big movie role. Rachel and Phoebe plan Monica's wedding shower at the last minute. Ross and Monica's cousin visits and Ross becomes attracted to her.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 165,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/79168/303985.jpg"
+   }
+  ],
+  "id": 33253
+ },
+ {
+  "seriesId": 294,
+  "tvdbId": 303986,
+  "episodeFileId": 31674,
+  "seasonNumber": 7,
+  "episodeNumber": 20,
+  "title": "The One with Rachel's Big Kiss",
+  "airDate": "2001-04-26",
+  "airDateUtc": "2001-04-27T00:00:00Z",
+  "runtime": 22,
+  "overview": "Rachel's friend from college shows up at the coffee house which brings back memories of their past. Meanwhile, Chandler and Ross argue for possession of Val Kilmer's tuxedo.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 166,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/79168/303986.jpg"
+   }
+  ],
+  "id": 33254
+ },
+ {
+  "seriesId": 294,
+  "tvdbId": 303987,
+  "episodeFileId": 31683,
+  "seasonNumber": 7,
+  "episodeNumber": 21,
+  "title": "The One with the Vows",
+  "airDate": "2001-05-03",
+  "airDateUtc": "2001-05-04T00:00:00Z",
+  "runtime": 22,
+  "overview": "Chandler and Monica are faced with writing their wedding vows. They turn to memories of past events to help them.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 167,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/79168/303987.jpg"
+   }
+  ],
+  "id": 33255
+ },
+ {
+  "seriesId": 294,
+  "tvdbId": 303988,
+  "episodeFileId": 31662,
+  "seasonNumber": 7,
+  "episodeNumber": 22,
+  "title": "The One with Chandler's Dad",
+  "airDate": "2001-05-10",
+  "airDateUtc": "2001-05-11T00:00:00Z",
+  "runtime": 22,
+  "overview": "Rachel finds out she is the only one who hasn't driven Monica's Porsche. Meanwhile, Chandler and Monica go off to Vegas to find Chandler's dad.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 168,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/79168/303988.jpg"
+   }
+  ],
+  "id": 33256
+ },
+ {
+  "seriesId": 294,
+  "tvdbId": 303989,
+  "episodeFileId": 31682,
+  "seasonNumber": 7,
+  "episodeNumber": 23,
+  "title": "The One with Chandler and Monica's Wedding (1)",
+  "airDate": "2001-05-17",
+  "airDateUtc": "2001-05-18T00:00:00Z",
+  "runtime": 22,
+  "finaleType": "season",
+  "overview": "As the wedding gets closer, Chandler's becomes overwhelmed. Joey is starring in a movie with a prestigious actor who has a spitting problem.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 169,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/series/79168/episodes/5eda97b5d5866.jpg"
+   }
+  ],
+  "id": 33257
+ },
+ {
+  "seriesId": 294,
+  "tvdbId": 303990,
+  "episodeFileId": 31681,
+  "seasonNumber": 7,
+  "episodeNumber": 24,
+  "title": "The One With Chandler And Monica's Wedding (2)",
+  "airDate": "2001-05-17",
+  "airDateUtc": "2001-05-18T00:22:00Z",
+  "runtime": 22,
+  "finaleType": "season",
+  "overview": "Ross desperately searches for the missing Chandler. Joey encounters problems trying to get off the movie set.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 170,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/79168/303990.jpg"
+   }
+  ],
+  "id": 33258
+ },
+ {
+  "seriesId": 294,
+  "tvdbId": 303992,
+  "episodeFileId": 31701,
+  "seasonNumber": 8,
+  "episodeNumber": 1,
+  "title": "The One After I Do",
+  "airDate": "2001-09-27",
+  "airDateUtc": "2001-09-28T00:00:00Z",
+  "runtime": 22,
+  "overview": "Chandler's hopes of not embarrassing Monica on the dance floor are ruined by his new shoes. Ross attempts to flirt with an attractive wedding guest. The friends learn that someone may be pregnant.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 171,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/79168/303992.jpg"
+   }
+  ],
+  "id": 33259
+ },
+ {
+  "seriesId": 294,
+  "tvdbId": 303993,
+  "episodeFileId": 31705,
+  "seasonNumber": 8,
+  "episodeNumber": 2,
+  "title": "The One with the Red Sweater",
+  "airDate": "2001-10-04",
+  "airDateUtc": "2001-10-05T00:00:00Z",
+  "runtime": 22,
+  "overview": "Joey discovers a red sweater and it causes speculation as to who the father of Rachel's baby is. Meanwhile, Chandler and Ross search for the disposable cameras left behind at the wedding.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 172,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/79168/303993.jpg"
+   }
+  ],
+  "id": 33260
+ },
+ {
+  "seriesId": 294,
+  "tvdbId": 303994,
+  "episodeFileId": 31706,
+  "seasonNumber": 8,
+  "episodeNumber": 3,
+  "title": "The One Where Rachel Tells...",
+  "airDate": "2001-10-11",
+  "airDateUtc": "2001-10-12T00:00:00Z",
+  "runtime": 22,
+  "overview": "Chandler and Monica leave for their honeymoon. Rachel prepares to break the news to the father of her baby.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 173,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/79168/303994.jpg"
+   }
+  ],
+  "id": 33261
+ },
+ {
+  "seriesId": 294,
+  "tvdbId": 303995,
+  "episodeFileId": 31693,
+  "seasonNumber": 8,
+  "episodeNumber": 4,
+  "title": "The One with the Videotape",
+  "airDate": "2001-10-18",
+  "airDateUtc": "2001-10-19T00:00:00Z",
+  "runtime": 22,
+  "overview": "Ross and Rachel disagree over what happened when they slept together and Ross accidentally reveals that he has the encounter on videotape.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 174,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/79168/303995.jpg"
+   }
+  ],
+  "id": 33262
+ },
+ {
+  "seriesId": 294,
+  "tvdbId": 303996,
+  "episodeFileId": 31697,
+  "seasonNumber": 8,
+  "episodeNumber": 5,
+  "title": "The One with Rachel's Date",
+  "airDate": "2001-10-25",
+  "airDateUtc": "2001-10-26T00:00:00Z",
+  "runtime": 22,
+  "overview": "Phoebe begins dating a guy who works for Monica, while Joey sets Rachel up on a date with one of his co-stars.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 175,
+  "unverifiedSceneNumbering": false,
+  "images": [],
+  "id": 33263
+ },
+ {
+  "seriesId": 294,
+  "tvdbId": 303997,
+  "episodeFileId": 31689,
+  "seasonNumber": 8,
+  "episodeNumber": 6,
+  "title": "The One with the Halloween Party",
+  "airDate": "2001-11-01",
+  "airDateUtc": "2001-11-02T01:00:00Z",
+  "runtime": 22,
+  "overview": "Monica and Chandler decide to throw a costumed Halloween party. Phoebe runs into Ursula and invites her and her fianc\u00e9 to the party.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 176,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/79168/303997.jpg"
+   }
+  ],
+  "id": 33264
+ },
+ {
+  "seriesId": 294,
+  "tvdbId": 303998,
+  "episodeFileId": 31702,
+  "seasonNumber": 8,
+  "episodeNumber": 7,
+  "title": "The One with the Stain",
+  "airDate": "2001-11-08",
+  "airDateUtc": "2001-11-09T01:00:00Z",
+  "runtime": 22,
+  "overview": "Chandler hires a maid, whom Monica suspects is stealing her clothing. Eric breaks up with Ursula  to be with Phoebe.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 177,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/79168/303998.jpg"
+   }
+  ],
+  "id": 33265
+ },
+ {
+  "seriesId": 294,
+  "tvdbId": 303999,
+  "episodeFileId": 31699,
+  "seasonNumber": 8,
+  "episodeNumber": 8,
+  "title": "The One with the Stripper",
+  "airDate": "2001-11-15",
+  "airDateUtc": "2001-11-16T01:00:00Z",
+  "runtime": 22,
+  "overview": "Rachel prepares to have dinner with her dad and tell him that she's pregnant. Meanwhile, Chandler discovers that Monica had a bachelorette party with a stripper.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 178,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/79168/303999.jpg"
+   }
+  ],
+  "id": 33266
+ },
+ {
+  "seriesId": 294,
+  "tvdbId": 304000,
+  "episodeFileId": 31704,
+  "seasonNumber": 8,
+  "episodeNumber": 9,
+  "title": "The One with the Rumor",
+  "airDate": "2001-11-22",
+  "airDateUtc": "2001-11-23T01:00:00Z",
+  "runtime": 22,
+  "overview": "Monica invites an old friend from high school over for Thanksgiving dinner. Meanwhile, Joey vows to eat an entire turkey by himself.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 179,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/79168/304000.jpg"
+   }
+  ],
+  "id": 33267
+ },
+ {
+  "seriesId": 294,
+  "tvdbId": 304001,
+  "episodeFileId": 31694,
+  "seasonNumber": 8,
+  "episodeNumber": 10,
+  "title": "The One with Monica's Boots",
+  "airDate": "2001-12-06",
+  "airDateUtc": "2001-12-07T01:00:00Z",
+  "runtime": 22,
+  "overview": "Monica splurges on an expensive pair of boots. Phoebe learns that Ben goes to school with Sting's son.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 180,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/79168/304001.jpg"
+   }
+  ],
+  "id": 33268
+ },
+ {
+  "seriesId": 294,
+  "tvdbId": 304002,
+  "episodeFileId": 31700,
+  "seasonNumber": 8,
+  "episodeNumber": 11,
+  "title": "The One with Ross's Step Forward",
+  "airDate": "2001-12-13",
+  "airDateUtc": "2001-12-14T01:00:00Z",
+  "runtime": 22,
+  "overview": "Ross starts to panic when Mona gets an idea to send out a holiday card for the two of them. Chandler's newly divorced boss tries to get Monica and Chandler to come out to dinner with him.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 181,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/79168/304002.jpg"
+   }
+  ],
+  "id": 33269
+ },
+ {
+  "seriesId": 294,
+  "tvdbId": 304003,
+  "episodeFileId": 31707,
+  "seasonNumber": 8,
+  "episodeNumber": 12,
+  "title": "The One Where Joey Dates Rachel",
+  "airDate": "2002-01-10",
+  "airDateUtc": "2002-01-11T01:00:00Z",
+  "runtime": 22,
+  "overview": "Phoebe gives Monica and Chandler a late wedding gift. Ross gets the opportunity to teach an important class. Joey takes Rachel to dinner on a pretend date.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 182,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/79168/304003.jpg"
+   }
+  ],
+  "id": 33270
+ },
+ {
+  "seriesId": 294,
+  "tvdbId": 304004,
+  "episodeFileId": 31696,
+  "seasonNumber": 8,
+  "episodeNumber": 13,
+  "title": "The One Where Chandler Takes a Bath",
+  "airDate": "2002-01-17",
+  "airDateUtc": "2002-01-18T01:00:00Z",
+  "runtime": 22,
+  "overview": "Monica turns Chandler on to the concept of a bath to relax. Ross and Rachel discuss baby names and whether or not to learn the baby's sex.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 183,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/79168/304004.jpg"
+   }
+  ],
+  "id": 33271
+ },
+ {
+  "seriesId": 294,
+  "tvdbId": 304005,
+  "episodeFileId": 31688,
+  "seasonNumber": 8,
+  "episodeNumber": 14,
+  "title": "The One with the Secret Closet",
+  "airDate": "2002-01-31",
+  "airDateUtc": "2002-02-01T01:00:00Z",
+  "runtime": 22,
+  "overview": "Chandler realizes he's never seen what's in the closet by the bathroom and tries to break in.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 184,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/series/79168/episodes/5ee12989107c8.jpg"
+   }
+  ],
+  "id": 33272
+ },
+ {
+  "seriesId": 294,
+  "tvdbId": 304006,
+  "episodeFileId": 31692,
+  "seasonNumber": 8,
+  "episodeNumber": 15,
+  "title": "The One with the Birthing Video",
+  "airDate": "2002-02-07",
+  "airDateUtc": "2002-02-08T01:00:00Z",
+  "runtime": 22,
+  "overview": "Phoebe tries to cheer up Joey by lending him the world's happiest dog. Monica and Chandler's romantic Valentine's Day is interrupted when they watch a birthing video.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 185,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/79168/304006.jpg"
+   }
+  ],
+  "id": 33273
+ },
+ {
+  "seriesId": 294,
+  "tvdbId": 304007,
+  "episodeFileId": 31708,
+  "seasonNumber": 8,
+  "episodeNumber": 16,
+  "title": "The One Where Joey Tells Rachel",
+  "airDate": "2002-02-28",
+  "airDateUtc": "2002-03-01T01:00:00Z",
+  "runtime": 22,
+  "overview": "Ross has trouble understanding Joey's revelation. Meanwhile, Phoebe thinks she has met Monica's soulmate.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 186,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/79168/304007.jpg"
+   }
+  ],
+  "id": 33274
+ },
+ {
+  "seriesId": 294,
+  "tvdbId": 304008,
+  "episodeFileId": 31691,
+  "seasonNumber": 8,
+  "episodeNumber": 17,
+  "title": "The One with the Tea Leaves",
+  "airDate": "2002-03-07",
+  "airDateUtc": "2002-03-08T01:00:00Z",
+  "runtime": 22,
+  "overview": "Joey is avoiding Rachel and she tries to draw him into conversation. Phoebe resumes reading tea leaves. Ross tries to retrieve his favorite shirt from Mona's.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 187,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/79168/304008.jpg"
+   }
+  ],
+  "id": 33275
+ },
+ {
+  "seriesId": 294,
+  "tvdbId": 304009,
+  "episodeFileId": 31690,
+  "seasonNumber": 8,
+  "episodeNumber": 18,
+  "title": "The One in Massapequa",
+  "airDate": "2002-03-28",
+  "airDateUtc": "2002-03-29T01:00:00Z",
+  "runtime": 22,
+  "overview": "Everybody prepares for the Gellers' 35th wedding anniversary party.  Monica wants to write the perfect toast. Phoebe invites her new boyfriend, Parker.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 188,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/79168/304009.jpg"
+   }
+  ],
+  "id": 33276
+ },
+ {
+  "seriesId": 294,
+  "tvdbId": 304010,
+  "episodeFileId": 31695,
+  "seasonNumber": 8,
+  "episodeNumber": 19,
+  "title": "The One with Joey's Interview",
+  "airDate": "2002-04-04",
+  "airDateUtc": "2002-04-05T01:00:00Z",
+  "runtime": 22,
+  "overview": "Joey prepares for an interview with Soap Opera Digest. He reminisces about his past acting experiences, his friends, and his romantic life.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 189,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/79168/304010.jpg"
+   }
+  ],
+  "id": 33277
+ },
+ {
+  "seriesId": 294,
+  "tvdbId": 304011,
+  "episodeFileId": 31698,
+  "seasonNumber": 8,
+  "episodeNumber": 20,
+  "title": "The One with the Baby Shower",
+  "airDate": "2002-04-25",
+  "airDateUtc": "2002-04-26T00:00:00Z",
+  "runtime": 22,
+  "overview": "Rachel panics when she realizes that she is not ready to take care of her baby. Meanwhile, the guys help Joey practice for his audition as the host of a wild game show called \"Bamboozled.\"",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 190,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/79168/304011.jpg"
+   }
+  ],
+  "id": 33278
+ },
+ {
+  "seriesId": 294,
+  "tvdbId": 304012,
+  "episodeFileId": 31686,
+  "seasonNumber": 8,
+  "episodeNumber": 21,
+  "title": "The One with the Cooking Class",
+  "airDate": "2002-05-02",
+  "airDateUtc": "2002-05-03T00:00:00Z",
+  "runtime": 22,
+  "overview": "Monica's restaurant gets a bad review and decides to join a cooking class with Joey. Ross goes on a date with a clerk from a baby store, making Rachel jealous.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 191,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/79168/304012.jpg"
+   }
+  ],
+  "id": 33279
+ },
+ {
+  "seriesId": 294,
+  "tvdbId": 304013,
+  "episodeFileId": 31687,
+  "seasonNumber": 8,
+  "episodeNumber": 22,
+  "title": "The One Where Rachel Is Late",
+  "airDate": "2002-05-09",
+  "airDateUtc": "2002-05-10T00:00:00Z",
+  "runtime": 22,
+  "overview": "With the release of Joey's movie approaching, he must decide which friend to invite to the premiere. Monica and Phoebe bet on when Rachel's baby will be born.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 192,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/79168/304013.jpg"
+   }
+  ],
+  "id": 33280
+ },
+ {
+  "seriesId": 294,
+  "tvdbId": 304014,
+  "episodeFileId": 31703,
+  "seasonNumber": 8,
+  "episodeNumber": 23,
+  "title": "The One Where Rachel Has a Baby (1)",
+  "airDate": "2002-05-16",
+  "airDateUtc": "2002-05-17T00:00:00Z",
+  "runtime": 22,
+  "finaleType": "season",
+  "overview": "Rachel and Ross arrive at the hospital. Monica and Chandler decide they want to have a baby.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 193,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/79168/304014.jpg"
+   }
+  ],
+  "id": 33281
+ },
+ {
+  "seriesId": 294,
+  "tvdbId": 304015,
+  "episodeFileId": 31685,
+  "seasonNumber": 8,
+  "episodeNumber": 24,
+  "title": "The One Where Rachel Has A Baby (2)",
+  "airDate": "2002-05-16",
+  "airDateUtc": "2002-05-17T00:22:00Z",
+  "runtime": 22,
+  "finaleType": "season",
+  "overview": "After Rachel gives birth to her baby, she must confront relationship issues around her.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 194,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/79168/304015.jpg"
+   }
+  ],
+  "id": 33282
+ },
+ {
+  "seriesId": 294,
+  "tvdbId": 304016,
+  "episodeFileId": 31721,
+  "seasonNumber": 9,
+  "episodeNumber": 1,
+  "title": "The One Where No One Proposes",
+  "airDate": "2002-09-26",
+  "airDateUtc": "2002-09-27T00:00:00Z",
+  "runtime": 22,
+  "overview": "Confusion reigns in the wake of Joey's misguided proposal. Monica and Chandler begin trying to have a baby.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 195,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/79168/304016.jpg"
+   }
+  ],
+  "id": 33283
+ },
+ {
+  "seriesId": 294,
+  "tvdbId": 304017,
+  "episodeFileId": 31715,
+  "seasonNumber": 9,
+  "episodeNumber": 2,
+  "title": "The One Where Emma Cries",
+  "airDate": "2002-10-03",
+  "airDateUtc": "2002-10-04T00:00:00Z",
+  "runtime": 22,
+  "overview": "Chandler  falls asleep during an important work meeting.  Emma won't stop crying after Rachel interrupts her nap.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 196,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/79168/304017.jpg"
+   }
+  ],
+  "id": 33284
+ },
+ {
+  "seriesId": 294,
+  "tvdbId": 304018,
+  "episodeFileId": 31713,
+  "seasonNumber": 9,
+  "episodeNumber": 3,
+  "title": "The One with the Pediatrician",
+  "airDate": "2002-10-10",
+  "airDateUtc": "2002-10-11T00:00:00Z",
+  "runtime": 22,
+  "overview": "Rachel's pediatrician drops her as a client because she calls him incessantly. Joey arranges a blind date for Phoebe.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 197,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/79168/304018.jpg"
+   }
+  ],
+  "id": 33285
+ },
+ {
+  "seriesId": 294,
+  "tvdbId": 304019,
+  "episodeFileId": 31716,
+  "seasonNumber": 9,
+  "episodeNumber": 4,
+  "title": "The One with the Sharks",
+  "airDate": "2002-10-17",
+  "airDateUtc": "2002-10-18T00:00:00Z",
+  "runtime": 22,
+  "overview": "Phoebe realizes she's never had a long term relationship. Monica makes a discovery while visiting Chandler in Tulsa.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 198,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/series/79168/episodes/5ee3d5feef080.jpg"
+   }
+  ],
+  "id": 33286
+ },
+ {
+  "seriesId": 294,
+  "tvdbId": 304020,
+  "episodeFileId": 31720,
+  "seasonNumber": 9,
+  "episodeNumber": 5,
+  "title": "The One with Phoebe's Birthday Dinner",
+  "airDate": "2002-10-31",
+  "airDateUtc": "2002-11-01T01:00:00Z",
+  "runtime": 22,
+  "overview": "The friends are getting together to celebrate Phoebe's birthday, but everyone is late to dinner for various reasons.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 199,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/79168/304020.jpg"
+   }
+  ],
+  "id": 33287
+ },
+ {
+  "seriesId": 294,
+  "tvdbId": 304021,
+  "episodeFileId": 31709,
+  "seasonNumber": 9,
+  "episodeNumber": 6,
+  "title": "The One with the Male Nanny",
+  "airDate": "2002-11-07",
+  "airDateUtc": "2002-11-08T01:00:00Z",
+  "runtime": 22,
+  "overview": "Ross mocks Rachel's new male nanny. Monica says that somebody from her job is the funniest guy she's ever met, upsetting Chandler.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 200,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/79168/304021.jpg"
+   }
+  ],
+  "id": 33288
+ },
+ {
+  "seriesId": 294,
+  "tvdbId": 304022,
+  "episodeFileId": 31729,
+  "seasonNumber": 9,
+  "episodeNumber": 7,
+  "title": "The One with Ross' Inappropriate Song",
+  "airDate": "2002-11-14",
+  "airDateUtc": "2002-11-15T01:00:00Z",
+  "runtime": 22,
+  "overview": "Ross makes Emma laugh by singing \"Baby Got Back.\"  Joey and Chandler find a video tape in Richard's old apartment. Phoebe has dinner with Mike and his parents.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 201,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/79168/304022.jpg"
+   }
+  ],
+  "id": 33289
+ },
+ {
+  "seriesId": 294,
+  "tvdbId": 304023,
+  "episodeFileId": 31730,
+  "seasonNumber": 9,
+  "episodeNumber": 8,
+  "title": "The One with Rachel's Other Sister",
+  "airDate": "2002-11-21",
+  "airDateUtc": "2002-11-22T01:00:00Z",
+  "runtime": 22,
+  "overview": "Rachel's sister Amy shows up for Thanksgiving and causes arguments amongst the friends.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 202,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/79168/304023.jpg"
+   }
+  ],
+  "id": 33290
+ },
+ {
+  "seriesId": 294,
+  "tvdbId": 304024,
+  "episodeFileId": 31728,
+  "seasonNumber": 9,
+  "episodeNumber": 9,
+  "title": "The One with Rachel's Phone Number",
+  "airDate": "2002-12-05",
+  "airDateUtc": "2002-12-06T01:00:00Z",
+  "runtime": 22,
+  "overview": "Rachel is ready to start dating again and goes out to a bar with Phoebe.  Joey thinks Monica is cheating on Chandler.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 203,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/79168/304024.jpg"
+   }
+  ],
+  "id": 33291
+ },
+ {
+  "seriesId": 294,
+  "tvdbId": 304025,
+  "episodeFileId": 31731,
+  "seasonNumber": 9,
+  "episodeNumber": 10,
+  "title": "The One with Christmas in Tulsa",
+  "airDate": "2002-12-12",
+  "airDateUtc": "2002-12-13T01:00:00Z",
+  "runtime": 22,
+  "overview": "Chandler is stuck in Tulsa for Christmas with an attractive co-worker, worrying Monica.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 204,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/79168/304025.jpg"
+   }
+  ],
+  "id": 33292
+ },
+ {
+  "seriesId": 294,
+  "tvdbId": 304026,
+  "episodeFileId": 31718,
+  "seasonNumber": 9,
+  "episodeNumber": 11,
+  "title": "The One Where Rachel Goes Back to Work",
+  "airDate": "2003-01-09",
+  "airDateUtc": "2003-01-10T01:00:00Z",
+  "runtime": 22,
+  "overview": "Rachel decides to return to work, Chandler begins looking for a new job, and Phoebe gets a job as an extra on Joey's show.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 205,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/79168/304026.jpg"
+   }
+  ],
+  "id": 33293
+ },
+ {
+  "seriesId": 294,
+  "tvdbId": 304027,
+  "episodeFileId": 31723,
+  "seasonNumber": 9,
+  "episodeNumber": 12,
+  "title": "The One with Phoebe's Rats",
+  "airDate": "2003-01-16",
+  "airDateUtc": "2003-01-17T01:00:00Z",
+  "runtime": 22,
+  "overview": "Gavin gives Rachel a birthday gift and Ross makes  Joey to stay away from Emma's new nanny. Meanwhile, Mike accidentally kills Phoebe's pet rat.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 206,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/79168/304027.jpg"
+   }
+  ],
+  "id": 33294
+ },
+ {
+  "seriesId": 294,
+  "tvdbId": 304028,
+  "episodeFileId": 31725,
+  "seasonNumber": 9,
+  "episodeNumber": 13,
+  "title": "The One Where Monica Sings",
+  "airDate": "2003-01-30",
+  "airDateUtc": "2003-01-31T01:00:00Z",
+  "runtime": 22,
+  "overview": "A night at Mike's piano bar gives Monica a moment in the spotlight. Meanwhile, Chandler employs a secret skill to help Joey.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 207,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/79168/304028.jpg"
+   }
+  ],
+  "id": 33295
+ },
+ {
+  "seriesId": 294,
+  "tvdbId": 304029,
+  "episodeFileId": 31719,
+  "seasonNumber": 9,
+  "episodeNumber": 14,
+  "title": "The One with the Blind Dates",
+  "airDate": "2003-02-06",
+  "airDateUtc": "2003-02-07T01:00:00Z",
+  "runtime": 22,
+  "overview": "Joey and Phoebe conspire to set up Rachel and Ross on the worst blind dates ever. Meanwhile, Monica and Chandler babysit Emma.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 208,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/79168/304029.jpg"
+   }
+  ],
+  "id": 33296
+ },
+ {
+  "seriesId": 294,
+  "tvdbId": 304030,
+  "episodeFileId": 31722,
+  "seasonNumber": 9,
+  "episodeNumber": 15,
+  "title": "The One with the Mugging",
+  "airDate": "2003-02-13",
+  "airDateUtc": "2003-02-14T01:00:00Z",
+  "runtime": 22,
+  "overview": "Joey endures a draining audition. Ross and Phoebe discover a secret link after being mugged together on the street. Chandler starts an advertising internship.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 209,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/79168/304030.jpg"
+   }
+  ],
+  "id": 33297
+ },
+ {
+  "seriesId": 294,
+  "tvdbId": 304031,
+  "episodeFileId": 31727,
+  "seasonNumber": 9,
+  "episodeNumber": 16,
+  "title": "The One with the Boob Job",
+  "airDate": "2003-02-20",
+  "airDateUtc": "2003-02-21T01:00:00Z",
+  "runtime": 22,
+  "overview": "When Monica and Chandler are financially strapped, they both secretly ask Joey for a loan. Phoebe asks Mike to move in with her and Rachel tries to make the apartment baby-safe.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 210,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/series/79168/episodes/5ee7c12bc3974.jpg"
+   }
+  ],
+  "id": 33298
+ },
+ {
+  "seriesId": 294,
+  "tvdbId": 304032,
+  "episodeFileId": 31710,
+  "seasonNumber": 9,
+  "episodeNumber": 17,
+  "title": "The One with the Memorial Service",
+  "airDate": "2003-03-13",
+  "airDateUtc": "2003-03-14T01:00:00Z",
+  "runtime": 22,
+  "overview": "Chandler and Ross joke around on their college website. Joey refuses to give Emma his favorite stuffed animal. Phoebe begs Monica to help her avoid a post-breakup tryst with Mike.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 211,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/79168/304032.jpg"
+   }
+  ],
+  "id": 33299
+ },
+ {
+  "seriesId": 294,
+  "tvdbId": 304033,
+  "episodeFileId": 31724,
+  "seasonNumber": 9,
+  "episodeNumber": 18,
+  "title": "The One with the Lottery",
+  "airDate": "2003-04-03",
+  "airDateUtc": "2003-04-04T01:00:00Z",
+  "runtime": 22,
+  "overview": "The friends purchase lottery tickets in hopes to win a huge jackpot. Meanwhile, Chandler waits for a phone call that could mean a new paying job.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 212,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/series/79168/episodes/5ee7c401eb571.jpg"
+   }
+  ],
+  "id": 33300
+ },
+ {
+  "seriesId": 294,
+  "tvdbId": 304034,
+  "episodeFileId": 31717,
+  "seasonNumber": 9,
+  "episodeNumber": 19,
+  "title": "The One with Rachel's Dream",
+  "airDate": "2003-04-17",
+  "airDateUtc": "2003-04-18T00:00:00Z",
+  "runtime": 22,
+  "overview": "Rachel dreams about Joey. Chandler buys a non-refundable weekend getaway for himself and Monica, but when she can't get time off at work, Ross joins him.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 213,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/79168/304034.jpg"
+   }
+  ],
+  "id": 33301
+ },
+ {
+  "seriesId": 294,
+  "tvdbId": 304035,
+  "episodeFileId": 31712,
+  "seasonNumber": 9,
+  "episodeNumber": 20,
+  "title": "The One with the Soap Opera Party",
+  "airDate": "2003-04-24",
+  "airDateUtc": "2003-04-25T00:00:00Z",
+  "runtime": 22,
+  "overview": "Joey doesn't tell the gang about his plans to throw a party on the roof of the building. Ross meets a new colleague and is instantly attracted to her.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 214,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/79168/304035.jpg"
+   }
+  ],
+  "id": 33302
+ },
+ {
+  "seriesId": 294,
+  "tvdbId": 304036,
+  "episodeFileId": 31726,
+  "seasonNumber": 9,
+  "episodeNumber": 21,
+  "title": "The One with the Fertility Test",
+  "airDate": "2003-05-01",
+  "airDateUtc": "2003-05-02T00:00:00Z",
+  "runtime": 22,
+  "overview": "Chandler and Monica secretly go to a fertility clinic and run into someone they know. Ross helps Joey win over Charlie.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 215,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/79168/304036.jpg"
+   }
+  ],
+  "id": 33303
+ },
+ {
+  "seriesId": 294,
+  "tvdbId": 304037,
+  "episodeFileId": 31714,
+  "seasonNumber": 9,
+  "episodeNumber": 22,
+  "title": "The One with the Donor",
+  "airDate": "2003-05-08",
+  "airDateUtc": "2003-05-09T00:00:00Z",
+  "runtime": 22,
+  "overview": "Monica and Chandler begin sorting through potential sperm donors. Phoebe is nervous about going to a party to see Mike, but runs into someone from her past.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 216,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/79168/304037.jpg"
+   }
+  ],
+  "id": 33304
+ },
+ {
+  "seriesId": 294,
+  "tvdbId": 304038,
+  "episodeFileId": 31711,
+  "seasonNumber": 9,
+  "episodeNumber": 23,
+  "title": "The One in Barbados (1)",
+  "airDate": "2003-05-15",
+  "airDateUtc": "2003-05-16T00:00:00Z",
+  "runtime": 50,
+  "finaleType": "season",
+  "overview": "The friends support Ross as he prepares for a keynote paleontological address in Barbados. Phoebe has her hands full with two suitors, David and Mike.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 217,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/79168/304038.jpg"
+   }
+  ],
+  "id": 33305
+ },
+ {
+  "seriesId": 294,
+  "tvdbId": 304039,
+  "episodeFileId": 31711,
+  "seasonNumber": 9,
+  "episodeNumber": 24,
+  "title": "The One in Barbados (2)",
+  "airDate": "2003-05-15",
+  "airDateUtc": "2003-05-16T00:22:00Z",
+  "runtime": 50,
+  "finaleType": "season",
+  "overview": "Rachel finally tells Joey about her crush on him. Monica and Mike compete at a game of ping pong.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 218,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/series/79168/episodes/5ee7dc69caf24.jpg"
+   }
+  ],
+  "id": 33306
+ },
+ {
+  "seriesId": 294,
+  "tvdbId": 304040,
+  "episodeFileId": 31746,
+  "seasonNumber": 10,
+  "episodeNumber": 1,
+  "title": "The One After Joey and Rachel Kiss",
+  "airDate": "2003-09-25",
+  "airDateUtc": "2003-09-26T00:00:00Z",
+  "runtime": 22,
+  "overview": "Joey and Ross both attempt to tell each other about their new relationships. Phoebe discovers that Mike has a girlfriend.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 219,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/series/79168/episodes/5ee7e7c5067df.jpg"
+   }
+  ],
+  "id": 33307
+ },
+ {
+  "seriesId": 294,
+  "tvdbId": 304041,
+  "episodeFileId": 31738,
+  "seasonNumber": 10,
+  "episodeNumber": 2,
+  "title": "The One Where Ross Is Fine",
+  "airDate": "2003-10-02",
+  "airDateUtc": "2003-10-03T00:00:00Z",
+  "runtime": 22,
+  "overview": "Ross invites Joey and Rachel to dinner with him and Charlie. Chandler and Monica visit some friends of Phoebe's to learn about adoption. Frank Jr. visits with the triplets.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 220,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/79168/304041.jpg"
+   }
+  ],
+  "id": 33308
+ },
+ {
+  "seriesId": 294,
+  "tvdbId": 304042,
+  "episodeFileId": 31736,
+  "seasonNumber": 10,
+  "episodeNumber": 3,
+  "title": "The One with Ross' Tan",
+  "airDate": "2003-10-09",
+  "airDateUtc": "2003-10-10T00:00:00Z",
+  "runtime": 22,
+  "overview": "Joey and Rachel struggle to be more than friends. Ross gets a spray tan.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 221,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/79168/304042.jpg"
+   }
+  ],
+  "id": 33309
+ },
+ {
+  "seriesId": 294,
+  "tvdbId": 304043,
+  "episodeFileId": 31748,
+  "seasonNumber": 10,
+  "episodeNumber": 4,
+  "title": "The One with the Cake",
+  "airDate": "2003-10-23",
+  "airDateUtc": "2003-10-24T00:00:00Z",
+  "runtime": 22,
+  "overview": "It's Emma's first birthday and Rachel won't let the party start until Emma wakes from her nap.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 222,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/79168/304043.jpg"
+   }
+  ],
+  "id": 33310
+ },
+ {
+  "seriesId": 294,
+  "tvdbId": 304044,
+  "episodeFileId": 31733,
+  "seasonNumber": 10,
+  "episodeNumber": 5,
+  "title": "The One Where Rachel's Sister Babysits",
+  "airDate": "2003-10-30",
+  "airDateUtc": "2003-10-31T01:00:00Z",
+  "runtime": 22,
+  "overview": "Monica and Chandler ask Joey to write a letter to the adoption agency on their behalf. Rachel's sister Amy visits. Phoebe spoils Mike's plans to propose.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 223,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/79168/304044.jpg"
+   }
+  ],
+  "id": 33311
+ },
+ {
+  "seriesId": 294,
+  "tvdbId": 304045,
+  "episodeFileId": 31732,
+  "seasonNumber": 10,
+  "episodeNumber": 6,
+  "title": "The One with Ross's Grant",
+  "airDate": "2003-11-06",
+  "airDateUtc": "2003-11-07T01:00:00Z",
+  "runtime": 22,
+  "overview": "Rachel and Monica fight over who has to take Phoebe's ugly painting. Ross is up for a paleontology grant, but Charlie's ex-boyfriend is the one who reviews the applications.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 224,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/79168/304045.jpg"
+   }
+  ],
+  "id": 33312
+ },
+ {
+  "seriesId": 294,
+  "tvdbId": 304046,
+  "episodeFileId": 31741,
+  "seasonNumber": 10,
+  "episodeNumber": 7,
+  "title": "The One with the Home Study",
+  "airDate": "2003-11-13",
+  "airDateUtc": "2003-11-14T01:00:00Z",
+  "runtime": 22,
+  "overview": "Phoebe and Mike struggle over their decision to donate their wedding fund to charity. Ross discovers Rachel's irrational fear of swings.  Monica and Chandler prepare for a visit from an adoption worker.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 225,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/79168/304046.jpg"
+   }
+  ],
+  "id": 33313
+ },
+ {
+  "seriesId": 294,
+  "tvdbId": 304047,
+  "episodeFileId": 31742,
+  "seasonNumber": 10,
+  "episodeNumber": 8,
+  "title": "The One with the Late Thanksgiving",
+  "airDate": "2003-11-20",
+  "airDateUtc": "2003-11-21T01:00:00Z",
+  "runtime": 22,
+  "overview": "Joey, Ross, Rachel and Phoebe convince Monica and Chandler to host Thanksgiving, however the four of them arrive late.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 226,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/79168/304047.jpg"
+   }
+  ],
+  "id": 33314
+ },
+ {
+  "seriesId": 294,
+  "tvdbId": 304048,
+  "episodeFileId": 31739,
+  "seasonNumber": 10,
+  "episodeNumber": 9,
+  "title": "The One with the Birth Mother",
+  "airDate": "2004-01-08",
+  "airDateUtc": "2004-01-09T01:00:00Z",
+  "runtime": 22,
+  "overview": "Monica and Chandler travel to Ohio to meet a potential mother for their child. Rachel picks out an outfit for Ross to wear on a date, while Joey's date pick the food off of his plate.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 227,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/79168/304048.jpg"
+   }
+  ],
+  "id": 33315
+ },
+ {
+  "seriesId": 294,
+  "tvdbId": 304049,
+  "episodeFileId": 31745,
+  "seasonNumber": 10,
+  "episodeNumber": 10,
+  "title": "The One Where Chandler Gets Caught",
+  "airDate": "2004-01-15",
+  "airDateUtc": "2004-01-16T01:00:00Z",
+  "runtime": 22,
+  "overview": "Phoebe and Rachel think Chandler's having an affair, but it comes to be a big misunderstanding.  The friends reminisce about living in New York together.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 228,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/79168/304049.jpg"
+   }
+  ],
+  "id": 33316
+ },
+ {
+  "seriesId": 294,
+  "tvdbId": 304050,
+  "episodeFileId": 31747,
+  "seasonNumber": 10,
+  "episodeNumber": 11,
+  "title": "The One Where the Stripper Cries",
+  "airDate": "2004-02-05",
+  "airDateUtc": "2004-02-06T01:00:00Z",
+  "runtime": 22,
+  "overview": "Phoebe's bachelorette party features a rather unexpected surprise.  Joey appears on a game show. Old secrets come to light when Ross and Chandler attend a college reunion.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 229,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/79168/304050.jpg"
+   }
+  ],
+  "id": 33317
+ },
+ {
+  "seriesId": 294,
+  "tvdbId": 304051,
+  "episodeFileId": 31735,
+  "seasonNumber": 10,
+  "episodeNumber": 12,
+  "title": "The One with Phoebe's Wedding",
+  "airDate": "2004-02-12",
+  "airDateUtc": "2004-02-13T01:00:00Z",
+  "runtime": 22,
+  "overview": "A winter storm affects Phoebe's wedding. Monica takes control, and chaos ensues.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 230,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/79168/304051.jpg"
+   }
+  ],
+  "id": 33318
+ },
+ {
+  "seriesId": 294,
+  "tvdbId": 304052,
+  "episodeFileId": 31740,
+  "seasonNumber": 10,
+  "episodeNumber": 13,
+  "title": "The One Where Joey Speaks French",
+  "airDate": "2004-02-19",
+  "airDateUtc": "2004-02-20T01:00:00Z",
+  "runtime": 22,
+  "overview": "Phoebe tries to teach Joey to speak French for an audition. Ross and Rachel head out to Long Island after her dad has a heart attack.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 231,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/79168/304052.jpg"
+   }
+  ],
+  "id": 33319
+ },
+ {
+  "seriesId": 294,
+  "tvdbId": 304053,
+  "episodeFileId": 31744,
+  "seasonNumber": 10,
+  "episodeNumber": 14,
+  "title": "The One with Princess Consuela",
+  "airDate": "2004-02-26",
+  "airDateUtc": "2004-02-27T01:00:00Z",
+  "runtime": 22,
+  "overview": "Monica and Chandler bring Joey on a visit to their house. Phoebe learns that she can change her name to whatever she wants. Rachel has an interview, but it doesn't go as planned.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 232,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/79168/304053.jpg"
+   }
+  ],
+  "id": 33320
+ },
+ {
+  "seriesId": 294,
+  "tvdbId": 304054,
+  "episodeFileId": 31734,
+  "seasonNumber": 10,
+  "episodeNumber": 15,
+  "title": "The One Where Estelle Dies",
+  "airDate": "2004-04-22",
+  "airDateUtc": "2004-04-23T00:00:00Z",
+  "runtime": 22,
+  "overview": "Ross tries to get Rachel rehired at Ralph Lauren. Phoebe discovers that Joey's agent Estelle has died, but doesn't want to tell him. Chandler and Monica run into Janice.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 233,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/79168/304054.jpg"
+   }
+  ],
+  "id": 33321
+ },
+ {
+  "seriesId": 294,
+  "tvdbId": 304055,
+  "episodeFileId": 31743,
+  "seasonNumber": 10,
+  "episodeNumber": 16,
+  "title": "The One with Rachel's Going Away Party",
+  "airDate": "2004-04-29",
+  "airDateUtc": "2004-04-30T00:00:00Z",
+  "runtime": 22,
+  "overview": "The friends throw Rachel a small going away party and she proceeds to say goodbye to each of her friends individually.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 234,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/79168/304055.jpg"
+   }
+  ],
+  "id": 33322
+ },
+ {
+  "seriesId": 294,
+  "tvdbId": 852891,
+  "episodeFileId": 31737,
+  "seasonNumber": 10,
+  "episodeNumber": 17,
+  "title": "The Last One (1)",
+  "airDate": "2004-05-06",
+  "airDateUtc": "2004-05-07T00:00:00Z",
+  "runtime": 30,
+  "finaleType": "season",
+  "overview": "Erica gives birth, but there's one small added surprise. Ross realizes that he still loves Rachel.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 235,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/79168/852891.jpg"
+   }
+  ],
+  "id": 33323
+ },
+ {
+  "seriesId": 294,
+  "tvdbId": 852901,
+  "episodeFileId": 31737,
+  "seasonNumber": 10,
+  "episodeNumber": 18,
+  "title": "The Last One (2)",
+  "airDate": "2004-05-06",
+  "airDateUtc": "2004-05-07T00:22:00Z",
+  "runtime": 30,
+  "finaleType": "series",
+  "overview": "Ross and Phoebe chase Rachel to the airport. Meanwhile, Chandler and Monica pack up their apartment. Joey gets Monica and Chandler a surprising gift.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 236,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/79168/852901.jpg"
+   }
+  ],
+  "id": 33324
+ }
+]

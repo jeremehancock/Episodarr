@@ -1,0 +1,2595 @@
+[
+ {
+  "seriesId": 2,
+  "tvdbId": 4564302,
+  "episodeFileId": 0,
+  "seasonNumber": 0,
+  "episodeNumber": 1,
+  "title": "The Arrested Development Documentary Project",
+  "airDate": "2013-05-03",
+  "airDateUtc": "2013-05-03T07:00:00Z",
+  "runtime": 25,
+  "overview": "This documentary follows the story of the show through fan, cast and crew, and celebrity interviews.",
+  "hasFile": false,
+  "monitored": false,
+  "unverifiedSceneNumbering": false,
+  "images": [],
+  "id": 1
+ },
+ {
+  "seriesId": 2,
+  "tvdbId": 378723,
+  "episodeFileId": 0,
+  "seasonNumber": 0,
+  "episodeNumber": 2,
+  "title": "Extended Pilot",
+  "runtime": 28,
+  "overview": "28 minute version of the pilot episode.",
+  "hasFile": false,
+  "monitored": false,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/72173/378723.jpg"
+   }
+  ],
+  "id": 2
+ },
+ {
+  "seriesId": 2,
+  "tvdbId": 6774069,
+  "episodeFileId": 0,
+  "seasonNumber": 0,
+  "episodeNumber": 3,
+  "title": "Breaking Ground: Behind the scenes of Arrested Development",
+  "runtime": 17,
+  "hasFile": false,
+  "monitored": false,
+  "unverifiedSceneNumbering": false,
+  "images": [],
+  "id": 3
+ },
+ {
+  "seriesId": 2,
+  "tvdbId": 6774071,
+  "episodeFileId": 0,
+  "seasonNumber": 0,
+  "episodeNumber": 4,
+  "title": "Ron Howard talks about Arrested Development",
+  "runtime": 6,
+  "hasFile": false,
+  "monitored": false,
+  "unverifiedSceneNumbering": false,
+  "images": [],
+  "id": 4
+ },
+ {
+  "seriesId": 2,
+  "tvdbId": 1107531,
+  "episodeFileId": 0,
+  "seasonNumber": 0,
+  "episodeNumber": 5,
+  "title": "TV Land - \"Arrested Development: The Making of a Future Classic\"",
+  "runtime": 7,
+  "overview": "Cast members talk about what it means to get the TV Land Future Classic award in their first year",
+  "hasFile": false,
+  "monitored": false,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/72173/1107531.jpg"
+   }
+  ],
+  "id": 5
+ },
+ {
+  "seriesId": 2,
+  "tvdbId": 1107541,
+  "episodeFileId": 0,
+  "seasonNumber": 0,
+  "episodeNumber": 6,
+  "title": "The Museum of Television & Radio Cast Panel Discussion",
+  "runtime": 10,
+  "overview": "A panel of cast and crew members discuss the show, on-stage at the Paley Festival.",
+  "hasFile": false,
+  "monitored": false,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/72173/1107541.jpg"
+   }
+  ],
+  "id": 6
+ },
+ {
+  "seriesId": 2,
+  "tvdbId": 1107551,
+  "episodeFileId": 0,
+  "seasonNumber": 0,
+  "episodeNumber": 7,
+  "title": "\"TV Land Awards\" - The Future Classic Award",
+  "runtime": 4,
+  "finaleType": "season",
+  "overview": "The cast accepts their TV Land award",
+  "hasFile": false,
+  "monitored": false,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/72173/1107551.jpg"
+   }
+  ],
+  "id": 7
+ },
+ {
+  "seriesId": 2,
+  "tvdbId": 6691221,
+  "episodeFileId": 142,
+  "seasonNumber": 0,
+  "episodeNumber": 8,
+  "title": "Season 4 Remix: Re Cap'n Bluth",
+  "airDate": "2018-05-03",
+  "airDateUtc": "2018-05-03T07:00:00Z",
+  "runtime": 25,
+  "overview": "When an ill-fated boat ride puts the Bluths in figurative hot water (but literal cold water), Michael decides to leave his family behind for good.",
+  "hasFile": true,
+  "monitored": false,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/72173/6691221.jpg"
+   }
+  ],
+  "id": 8
+ },
+ {
+  "seriesId": 2,
+  "tvdbId": 6691226,
+  "episodeFileId": 153,
+  "seasonNumber": 0,
+  "episodeNumber": 9,
+  "title": "Season 4 Remix: Three Half Men",
+  "airDate": "2018-05-03",
+  "airDateUtc": "2018-05-03T07:26:00Z",
+  "runtime": 25,
+  "overview": "George Sr. and Lucille come up with a business scheme. Buster deals with some alone time in an unsettling way. Gob prepares to get married to ... her?",
+  "hasFile": true,
+  "monitored": false,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/72173/6691226.jpg"
+   }
+  ],
+  "id": 9
+ },
+ {
+  "seriesId": 2,
+  "tvdbId": 6691334,
+  "episodeFileId": 159,
+  "seasonNumber": 0,
+  "episodeNumber": 10,
+  "title": "Season 4 Remix: A Couple-A New Starts",
+  "airDate": "2018-05-03",
+  "airDateUtc": "2018-05-03T07:52:00Z",
+  "runtime": 25,
+  "overview": "Lindsay searches for answers far away from home, where a familiar face is also on a journey of discovery.",
+  "hasFile": true,
+  "monitored": false,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/72173/6691334.jpg"
+   }
+  ],
+  "id": 10
+ },
+ {
+  "seriesId": 2,
+  "tvdbId": 6691336,
+  "episodeFileId": 165,
+  "seasonNumber": 0,
+  "episodeNumber": 11,
+  "title": "Season 4 Remix: Just Deserters",
+  "airDate": "2018-05-03",
+  "airDateUtc": "2018-05-03T08:18:00Z",
+  "runtime": 25,
+  "overview": "George and Lucille hope a \"trial separation\" pays off, but it means Lucille has to spend her house arrest alone with Buster. Gob's big day arrives.",
+  "hasFile": true,
+  "monitored": false,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/72173/6691336.jpg"
+   }
+  ],
+  "id": 11
+ },
+ {
+  "seriesId": 2,
+  "tvdbId": 6691337,
+  "episodeFileId": 176,
+  "seasonNumber": 0,
+  "episodeNumber": 12,
+  "title": "Season 4 Remix: A Trial Run",
+  "airDate": "2018-05-03",
+  "airDateUtc": "2018-05-03T08:44:00Z",
+  "runtime": 25,
+  "overview": "When Lucille's maritime trial begins, her family is nowhere to be found. Lindsay and Tobias make new friends at a clinic they inadvertently attend.",
+  "hasFile": true,
+  "monitored": false,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/72173/6691337.jpg"
+   }
+  ],
+  "id": 12
+ },
+ {
+  "seriesId": 2,
+  "tvdbId": 6691338,
+  "episodeFileId": 183,
+  "seasonNumber": 0,
+  "episodeNumber": 13,
+  "title": "Season 4 Remix: The Parent Traps",
+  "airDate": "2018-05-03",
+  "airDateUtc": "2018-05-03T09:10:00Z",
+  "runtime": 25,
+  "overview": "Michael unwittingly causes friction when he moves into George-Michael's dorm room. Buster looks for companionship while his mother is gone.",
+  "hasFile": true,
+  "monitored": false,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/72173/6691338.jpg"
+   }
+  ],
+  "id": 13
+ },
+ {
+  "seriesId": 2,
+  "tvdbId": 6691339,
+  "episodeFileId": 188,
+  "seasonNumber": 0,
+  "episodeNumber": 14,
+  "title": "Season 4 Remix: One Degree of Separation",
+  "airDate": "2018-05-03",
+  "airDateUtc": "2018-05-03T09:36:00Z",
+  "runtime": 25,
+  "overview": "As she negotiates her senior year of high school for the third time, Maeby encounters George-Michael, who's having his own unusual school experience.",
+  "hasFile": true,
+  "monitored": false,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/72173/6691339.jpg"
+   }
+  ],
+  "id": 14
+ },
+ {
+  "seriesId": 2,
+  "tvdbId": 6691340,
+  "episodeFileId": 194,
+  "seasonNumber": 0,
+  "episodeNumber": 15,
+  "title": "Season 4 Remix: The Weak Become the Strong",
+  "airDate": "2018-05-03",
+  "airDateUtc": "2018-05-03T10:02:00Z",
+  "runtime": 25,
+  "overview": "With nowhere else to go, Buster returns to a place he knows he's welcome. Lindsay and Marky leave the desert for more comfortable surroundings.",
+  "hasFile": true,
+  "monitored": false,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/72173/6691340.jpg"
+   }
+  ],
+  "id": 15
+ },
+ {
+  "seriesId": 2,
+  "tvdbId": 6691341,
+  "episodeFileId": 207,
+  "seasonNumber": 0,
+  "episodeNumber": 16,
+  "title": "Season 4 Remix: Modern Marvels",
+  "airDate": "2018-05-03",
+  "airDateUtc": "2018-05-03T10:28:00Z",
+  "runtime": 25,
+  "overview": "Tobias learns some harsh truths about Debrie. Gob seeks out a long-lost family member, while Buster settles in with a new family.",
+  "hasFile": true,
+  "monitored": false,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/72173/6691341.jpg"
+   }
+  ],
+  "id": 16
+ },
+ {
+  "seriesId": 2,
+  "tvdbId": 6691342,
+  "episodeFileId": 212,
+  "seasonNumber": 0,
+  "episodeNumber": 17,
+  "title": "Season 4 Remix: Recurring Dreams",
+  "airDate": "2018-05-03",
+  "airDateUtc": "2018-05-03T10:54:00Z",
+  "runtime": 25,
+  "overview": "George-Michael attempts to follow his musical dreams. Gob tries to keep his new friends. Tobias passes up a job, then lands in a rocky situation.",
+  "hasFile": true,
+  "monitored": false,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/72173/6691342.jpg"
+   }
+  ],
+  "id": 17
+ },
+ {
+  "seriesId": 2,
+  "tvdbId": 6691343,
+  "episodeFileId": 218,
+  "seasonNumber": 0,
+  "episodeNumber": 18,
+  "title": "Season 4 Remix: Fun Night",
+  "airDate": "2018-05-03",
+  "airDateUtc": "2018-05-03T11:20:00Z",
+  "runtime": 25,
+  "overview": "Lindsay and Marky put their plan into action. Maeby receives a lifetime achievement award. George-Michael rebrands with a new name.",
+  "hasFile": true,
+  "monitored": false,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/72173/6691343.jpg"
+   }
+  ],
+  "id": 18
+ },
+ {
+  "seriesId": 2,
+  "tvdbId": 6691344,
+  "episodeFileId": 221,
+  "seasonNumber": 0,
+  "episodeNumber": 19,
+  "title": "Season 4 Remix: Moving Pictures",
+  "airDate": "2018-05-03",
+  "airDateUtc": "2018-05-03T11:46:00Z",
+  "runtime": 25,
+  "overview": "Desperate for a fresh start, Michael pursues an opportunity with Ron Howard. Oscar gets the lowdown on George's plan. Gob heads for the desert.",
+  "hasFile": true,
+  "monitored": false,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/72173/6691344.jpg"
+   }
+  ],
+  "id": 19
+ },
+ {
+  "seriesId": 2,
+  "tvdbId": 6691345,
+  "episodeFileId": 225,
+  "seasonNumber": 0,
+  "episodeNumber": 20,
+  "title": "Season 4 Remix: Get on Up",
+  "airDate": "2018-05-03",
+  "airDateUtc": "2018-05-03T12:12:00Z",
+  "runtime": 25,
+  "overview": "Michael starts assembling a \"dream team\" for the movie but still needs his family's signatures. George seeks medical attention for a troubling issue.",
+  "hasFile": true,
+  "monitored": false,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/72173/6691345.jpg"
+   }
+  ],
+  "id": 20
+ },
+ {
+  "seriesId": 2,
+  "tvdbId": 6691346,
+  "episodeFileId": 229,
+  "seasonNumber": 0,
+  "episodeNumber": 21,
+  "title": "Season 4 Remix: What Goes Around",
+  "airDate": "2018-05-03",
+  "airDateUtc": "2018-05-03T12:38:00Z",
+  "runtime": 25,
+  "overview": "Lucille takes control in prison. A new start brings things full circle for Tobias. Michael bonds with an actress, but still doesn't know her name.",
+  "hasFile": true,
+  "monitored": false,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/72173/6691346.jpg"
+   }
+  ],
+  "id": 21
+ },
+ {
+  "seriesId": 2,
+  "tvdbId": 6691347,
+  "episodeFileId": 233,
+  "seasonNumber": 0,
+  "episodeNumber": 22,
+  "title": "Season 4 Remix: Locked and Loaded",
+  "airDate": "2018-05-03",
+  "airDateUtc": "2018-05-03T13:04:00Z",
+  "runtime": 25,
+  "overview": "Michael and Gob connect over their strained relationships with their sons. Tobias looks for a place to live while working on his musical.",
+  "hasFile": true,
+  "monitored": false,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/72173/6691347.jpg"
+   }
+  ],
+  "id": 22
+ },
+ {
+  "seriesId": 2,
+  "tvdbId": 6691348,
+  "episodeFileId": 234,
+  "seasonNumber": 0,
+  "episodeNumber": 23,
+  "title": "Season 4 Remix: Mixed Messages",
+  "airDate": "2018-05-03",
+  "airDateUtc": "2018-05-03T13:30:00Z",
+  "runtime": 25,
+  "overview": "As George-Michael tries to keep up his ruse, Michael makes an attempt to reconnect with him. Maeby comes up with a creative way to bring in some cash.",
+  "hasFile": true,
+  "monitored": false,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/72173/6691348.jpg"
+   }
+  ],
+  "id": 23
+ },
+ {
+  "seriesId": 2,
+  "tvdbId": 6691349,
+  "episodeFileId": 235,
+  "seasonNumber": 0,
+  "episodeNumber": 24,
+  "title": "Season 4 Remix: Dire Straights",
+  "airDate": "2018-05-03",
+  "airDateUtc": "2018-05-03T13:56:00Z",
+  "lastSearchTime": "2022-03-10T02:09:25Z",
+  "runtime": 25,
+  "overview": "Tobias and Argyle seek funding for their musical. George-Michael benefits when Michael and Lindsay's impromptu double date goes south.",
+  "hasFile": true,
+  "monitored": false,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/72173/6691349.jpg"
+   }
+  ],
+  "id": 24
+ },
+ {
+  "seriesId": 2,
+  "tvdbId": 6691351,
+  "episodeFileId": 236,
+  "seasonNumber": 0,
+  "episodeNumber": 25,
+  "title": "Season 4 Remix: Turning on Each Other",
+  "airDate": "2018-05-03",
+  "airDateUtc": "2018-05-03T14:22:00Z",
+  "runtime": 25,
+  "overview": "Tobias stands in the way of Lucille's freedom. Michael discovers a revealing clue about Rebel's boyfriend. Gob has a heart-to-heart with Tony Wonder.",
+  "hasFile": true,
+  "monitored": false,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/72173/6691351.jpg"
+   }
+  ],
+  "id": 25
+ },
+ {
+  "seriesId": 2,
+  "tvdbId": 6691356,
+  "episodeFileId": 237,
+  "seasonNumber": 0,
+  "episodeNumber": 26,
+  "title": "Season 4 Remix: Fast Company",
+  "airDate": "2018-05-03",
+  "airDateUtc": "2018-05-03T14:48:00Z",
+  "runtime": 25,
+  "overview": "After a falling out with P-Hound, George-Michael gets new neighbors who really like hanging out with him. Maeby kicks Fakeblock into high gear.",
+  "hasFile": true,
+  "monitored": false,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/72173/6691356.jpg"
+   }
+  ],
+  "id": 26
+ },
+ {
+  "seriesId": 2,
+  "tvdbId": 6691357,
+  "episodeFileId": 238,
+  "seasonNumber": 0,
+  "episodeNumber": 27,
+  "title": "Season 4 Remix: Cinco de Cuatro I",
+  "airDate": "2018-05-03",
+  "airDateUtc": "2018-05-03T15:14:00Z",
+  "runtime": 25,
+  "overview": "After each has a bad experience with Love, Buster seeks out Lucille 2 and Lindsay realizes who she really is. Maeby learns the truth about Perfecto.",
+  "hasFile": true,
+  "monitored": false,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/72173/6691357.jpg"
+   }
+  ],
+  "id": 27
+ },
+ {
+  "seriesId": 2,
+  "tvdbId": 6691359,
+  "episodeFileId": 239,
+  "seasonNumber": 0,
+  "episodeNumber": 28,
+  "title": "Season 4 Remix: Cinco de Cuatro II",
+  "airDate": "2018-05-03",
+  "airDateUtc": "2018-05-03T15:40:00Z",
+  "runtime": 25,
+  "overview": "Walls are the center of attention as the Cinco de Cuatro celebration gets underway, and Tobias unknowingly becomes an active participant in two bombs.",
+  "hasFile": true,
+  "monitored": false,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/72173/6691359.jpg"
+   }
+  ],
+  "id": 28
+ },
+ {
+  "seriesId": 2,
+  "tvdbId": 6691361,
+  "episodeFileId": 240,
+  "seasonNumber": 0,
+  "episodeNumber": 29,
+  "title": "Season 4 Remix: Cinco de Cuatro III",
+  "airDate": "2018-05-03",
+  "airDateUtc": "2018-05-03T16:06:00Z",
+  "runtime": 25,
+  "finaleType": "season",
+  "overview": "George-Michael tries to make amends with his father, but things get weird. Gob gets shocking news when he runs into Ann at Cinco de Cuatro.",
+  "hasFile": true,
+  "monitored": false,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/72173/6691361.jpg"
+   }
+  ],
+  "id": 29
+ },
+ {
+  "seriesId": 2,
+  "tvdbId": 75834,
+  "episodeFileId": 54,
+  "seasonNumber": 1,
+  "episodeNumber": 1,
+  "title": "Pilot",
+  "airDate": "2003-11-02",
+  "airDateUtc": "2003-11-02T08:00:00Z",
+  "lastSearchTime": "2023-09-09T09:26:00Z",
+  "runtime": 25,
+  "overview": "Meet the Bluths. In the pilot, Michael decides to take a job in Arizona after being passed over by George Sr. for head of the Bluth Company. George Sr. is jailed, and the family realizes they need Michael.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 1,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/72173/75834.jpg"
+   }
+  ],
+  "id": 30
+ },
+ {
+  "seriesId": 2,
+  "tvdbId": 75835,
+  "episodeFileId": 59,
+  "seasonNumber": 1,
+  "episodeNumber": 2,
+  "title": "Top Banana",
+  "airDate": "2003-11-09",
+  "airDateUtc": "2003-11-09T08:00:00Z",
+  "lastSearchTime": "2023-09-09T09:26:00Z",
+  "runtime": 25,
+  "overview": "Michael puts George Michael in charge of the banana stand, but unfortunately puts Maeby there with him. Much to Michael's chagrin, George Sr. continues to run the business from prison. Tobias auditions for a commercial but Lindsay gets the part.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 2,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/72173/75835.jpg"
+   }
+  ],
+  "id": 31
+ },
+ {
+  "seriesId": 2,
+  "tvdbId": 75836,
+  "episodeFileId": 69,
+  "seasonNumber": 1,
+  "episodeNumber": 3,
+  "title": "Bringing Up Buster",
+  "airDate": "2003-11-16",
+  "airDateUtc": "2003-11-16T08:00:00Z",
+  "lastSearchTime": "2023-09-09T09:26:00Z",
+  "runtime": 25,
+  "overview": "Michael spends quality time with Buster. George Michael auditions for a school play to get closer to Maeby. Gob breaks up with his girlfriend and has nowhere to go.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 3,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/72173/75836.jpg"
+   }
+  ],
+  "id": 32
+ },
+ {
+  "seriesId": 2,
+  "tvdbId": 75837,
+  "episodeFileId": 81,
+  "seasonNumber": 1,
+  "episodeNumber": 4,
+  "title": "Key Decisions",
+  "airDate": "2003-11-23",
+  "airDateUtc": "2003-11-23T08:00:00Z",
+  "lastSearchTime": "2023-09-09T09:26:00Z",
+  "runtime": 25,
+  "overview": "Gob decides to lock himself in his father's prison for 24 hours to get back in with the alliance, and to spend quality time with his father. Michael takes Gob's girlfriend to an awards show, and Buster inadvertently flirts with his mother's rival.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 4,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/72173/75837.jpg"
+   }
+  ],
+  "id": 33
+ },
+ {
+  "seriesId": 2,
+  "tvdbId": 75838,
+  "episodeFileId": 92,
+  "seasonNumber": 1,
+  "episodeNumber": 5,
+  "title": "Charity Drive",
+  "airDate": "2003-11-30",
+  "airDateUtc": "2003-11-30T08:00:00Z",
+  "lastSearchTime": "2023-09-09T09:26:00Z",
+  "runtime": 25,
+  "overview": "Michael and Lindsay try to prove their charitable sides to each other. Gob demands George Michael's respect, and Buster continues avoiding Lucille 2.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 5,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/72173/75838.jpg"
+   }
+  ],
+  "id": 34
+ },
+ {
+  "seriesId": 2,
+  "tvdbId": 75839,
+  "episodeFileId": 105,
+  "seasonNumber": 1,
+  "episodeNumber": 6,
+  "title": "Visiting Ours",
+  "airDate": "2003-12-07",
+  "airDateUtc": "2003-12-07T08:00:00Z",
+  "lastSearchTime": "2023-09-09T09:26:00Z",
+  "runtime": 25,
+  "overview": "Michael sets up an \"intimate conjugal visit\" for his parents, while it is revealed that George Sr. had an affair with Kitty, his secretary who recently slept with Gob. Tobias and Lindsay see a marriage counselor.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 6,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/72173/75839.jpg"
+   }
+  ],
+  "id": 35
+ },
+ {
+  "seriesId": 2,
+  "tvdbId": 75840,
+  "episodeFileId": 117,
+  "seasonNumber": 1,
+  "episodeNumber": 7,
+  "title": "In God We Trust",
+  "airDate": "2003-12-14",
+  "airDateUtc": "2003-12-14T08:00:00Z",
+  "lastSearchTime": "2023-09-09T09:26:00Z",
+  "runtime": 25,
+  "overview": "Michael attempts to fire the family's incompetent, but likeable attorney. George Michael impresses Maeby with a muscle suit for a \"Living Classics\" pagent. Tobias has a psychological affliction where he is unable to take off his clothes.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 7,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/72173/75840.jpg"
+   }
+  ],
+  "id": 36
+ },
+ {
+  "seriesId": 2,
+  "tvdbId": 75841,
+  "episodeFileId": 130,
+  "seasonNumber": 1,
+  "episodeNumber": 8,
+  "title": "My Mother, The Car",
+  "airDate": "2003-12-21",
+  "airDateUtc": "2003-12-21T08:00:00Z",
+  "lastSearchTime": "2023-09-09T09:26:00Z",
+  "runtime": 25,
+  "overview": "Michael loses his short-term memory, which Lucille uses to her advantage. Gob attempts to use the family yacht before Michael sells it. George Michael and Maeby attempt to see an R-rated movie about cousins having an affair. Buster and Lucille 2 take \"the next step\".",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 8,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/72173/75841.jpg"
+   }
+  ],
+  "id": 37
+ },
+ {
+  "seriesId": 2,
+  "tvdbId": 75842,
+  "episodeFileId": 148,
+  "seasonNumber": 1,
+  "episodeNumber": 9,
+  "title": "Storming the Castle",
+  "airDate": "2004-01-04",
+  "airDateUtc": "2004-01-04T08:00:00Z",
+  "lastSearchTime": "2023-09-09T09:26:00Z",
+  "runtime": 25,
+  "overview": "Michael cannot go through with his plan to break up Gob and Marta. A thug magician wants to take Gob's \"legs\". Maeby wears all leather to get back at her mother, and Lucille decides to confront Buster's relationship with Lucille 2.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 9,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/72173/75842.jpg"
+   }
+  ],
+  "id": 38
+ },
+ {
+  "seriesId": 2,
+  "tvdbId": 75843,
+  "episodeFileId": 155,
+  "seasonNumber": 1,
+  "episodeNumber": 10,
+  "title": "Pier Pressure",
+  "airDate": "2004-01-11",
+  "airDateUtc": "2004-01-11T08:00:00Z",
+  "lastSearchTime": "2023-09-09T09:26:00Z",
+  "runtime": 25,
+  "overview": "Buster realizes that medical marijuana will help cure Lucille 2's vertigo, and pays George Michael to get it for him from Gob. Lindsay sends Maeby to spend a day with Lucille to punish her for bad grades. Michael thinks George Michael is on drugs and attempts to teach him a lesson.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 10,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/72173/75843.jpg"
+   }
+  ],
+  "id": 39
+ },
+ {
+  "seriesId": 2,
+  "tvdbId": 75844,
+  "episodeFileId": 163,
+  "seasonNumber": 1,
+  "episodeNumber": 11,
+  "title": "Public Relations",
+  "airDate": "2004-01-25",
+  "airDateUtc": "2004-01-25T08:00:00Z",
+  "lastSearchTime": "2023-09-09T09:26:00Z",
+  "runtime": 25,
+  "overview": "When George Michael is rejected by a private school due to the family's reputation, Michael hires a publicist from his gym who he's been flirting with to change the public perspective of the Bluths. Meanwhile, Tobias is sent to Boston to reclaim his medical license.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 11,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/72173/75844.jpg"
+   }
+  ],
+  "id": 40
+ },
+ {
+  "seriesId": 2,
+  "tvdbId": 75845,
+  "episodeFileId": 168,
+  "seasonNumber": 1,
+  "episodeNumber": 12,
+  "title": "Marta Complex",
+  "airDate": "2004-02-08",
+  "airDateUtc": "2004-02-08T08:00:00Z",
+  "lastSearchTime": "2023-09-09T09:26:00Z",
+  "runtime": 25,
+  "overview": "When Lucille throws an anniversary party for Tobias and Lindsay on Valentine's Day, Michael gives an impassioned speech about love. This makes Marta realize she has feelings for him and Lindsay realize she wants a divorce. Meanwhile, Buster decides to move out of the penthouse and Lucille revels in living alone for the first time.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 12,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/72173/75845.jpg"
+   }
+  ],
+  "id": 41
+ },
+ {
+  "seriesId": 2,
+  "tvdbId": 75846,
+  "episodeFileId": 180,
+  "seasonNumber": 1,
+  "episodeNumber": 13,
+  "title": "Beef Consomme",
+  "airDate": "2004-02-15",
+  "airDateUtc": "2004-02-15T08:00:00Z",
+  "lastSearchTime": "2023-09-09T09:26:00Z",
+  "runtime": 25,
+  "overview": "After learning that Marta has feelings for him, Michael goes to her and they decide to get permission from Gob before taking things to the next level. Meanwhile, Lindsay and Tobias finally get to the heart of his \"never-nude\" problem and George Sr. faces his first hearing.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 13,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/72173/75846.jpg"
+   }
+  ],
+  "id": 42
+ },
+ {
+  "seriesId": 2,
+  "tvdbId": 75847,
+  "episodeFileId": 185,
+  "seasonNumber": 1,
+  "episodeNumber": 14,
+  "title": "Shock and Aww",
+  "airDate": "2004-03-07",
+  "airDateUtc": "2004-03-07T08:00:00Z",
+  "lastSearchTime": "2023-09-09T09:26:00Z",
+  "runtime": 25,
+  "overview": "Michael falls for his George Michael's ethics teacher, whom his son also has a crush on. Meanwhile, Lucille adopts a 14-year old Korean boy, and George Sr.'s \"Caged Wisdom\" tapes have given him a new admirer.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 14,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/72173/75847.jpg"
+   }
+  ],
+  "id": 43
+ },
+ {
+  "seriesId": 2,
+  "tvdbId": 75848,
+  "episodeFileId": 190,
+  "seasonNumber": 1,
+  "episodeNumber": 15,
+  "title": "Staff Infection",
+  "airDate": "2004-03-14",
+  "airDateUtc": "2004-03-14T08:00:00Z",
+  "lastSearchTime": "2023-09-09T09:26:00Z",
+  "runtime": 25,
+  "overview": "When Michael discovers his family has been receiving paychecks without working, he forces them all to get jobs within the company. Lindsay questions his management skills, and Tobias checks himself in at George Sr.'s prison to research a film role.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 15,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/72173/75848.jpg"
+   }
+  ],
+  "id": 44
+ },
+ {
+  "seriesId": 2,
+  "tvdbId": 75851,
+  "episodeFileId": 203,
+  "seasonNumber": 1,
+  "episodeNumber": 16,
+  "title": "Altar Egos",
+  "airDate": "2004-03-17",
+  "airDateUtc": "2004-03-17T08:00:00Z",
+  "lastSearchTime": "2023-09-09T09:26:00Z",
+  "runtime": 25,
+  "overview": "Michael attempts to have a one-night stand with an attorney whom he doesn't know is not only blind, but the prosecutor who is trying to put his father in jail. Also, Gob gets married on a dare, Maeby pretends to be a girl with a made up disease, and George Sr.'s admirer turns out to be an undercover SEC agent who has truly fallen for him.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 18,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/72173/75851.jpg"
+   }
+  ],
+  "id": 45
+ },
+ {
+  "seriesId": 2,
+  "tvdbId": 75849,
+  "episodeFileId": 210,
+  "seasonNumber": 1,
+  "episodeNumber": 17,
+  "title": "Justice Is Blind",
+  "airDate": "2004-03-21",
+  "airDateUtc": "2004-03-21T08:00:00Z",
+  "lastSearchTime": "2023-09-09T09:26:00Z",
+  "runtime": 25,
+  "overview": "Gob steals a file on the government's case against the Bluth Company that Maggie had given to Michael. Tobias is sent to Maggie's house to get evidence, George Michael tries to prove Maeby's fraud, and Lindsay fights to remove the Ten Commandments from the courthouse lawn.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 16,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/72173/75849.jpg"
+   }
+  ],
+  "id": 46
+ },
+ {
+  "seriesId": 2,
+  "tvdbId": 75850,
+  "episodeFileId": 214,
+  "seasonNumber": 1,
+  "episodeNumber": 18,
+  "title": "Missing Kitty",
+  "airDate": "2004-03-28",
+  "airDateUtc": "2004-03-28T08:00:00Z",
+  "lastSearchTime": "2023-09-09T09:26:00Z",
+  "runtime": 25,
+  "overview": "Gob attempts to make good on his promise to make the family yacht disappear. Meanwhile, Lindsay and Maeby try to track down Lindsay's grandmother, Tobias seeks George Sr.'s respect, and Michael attempts to fire Kitty, who claims to have information that could bring down the company.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 17,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/72173/75850.jpg"
+   }
+  ],
+  "id": 47
+ },
+ {
+  "seriesId": 2,
+  "tvdbId": 75852,
+  "episodeFileId": 219,
+  "seasonNumber": 1,
+  "episodeNumber": 19,
+  "title": "Best Man for the Gob",
+  "airDate": "2004-04-04",
+  "airDateUtc": "2004-04-04T07:00:00Z",
+  "lastSearchTime": "2023-09-09T09:26:00Z",
+  "runtime": 25,
+  "overview": "George Sr. uses Gob's bachelor party as an opportunity to set up his accountant in a compromising position so that he can blackmail him.  Meanwhile, Michael tries to prove he's a fun guy, and the Funkes reunite their family folk-music band.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 19,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/72173/75852.jpg"
+   }
+  ],
+  "id": 48
+ },
+ {
+  "seriesId": 2,
+  "tvdbId": 75853,
+  "episodeFileId": 223,
+  "seasonNumber": 1,
+  "episodeNumber": 20,
+  "title": "Whistler's Mother",
+  "airDate": "2004-04-11",
+  "airDateUtc": "2004-04-11T07:00:00Z",
+  "lastSearchTime": "2023-09-09T09:26:00Z",
+  "runtime": 25,
+  "overview": "Michael deals with numerous requests for some unfrozen money, and chastises Lucille for being too coddling with Buster. Lindsay decides to protest the war to boost her self esteem while Tobias and Gob decide to start a coffee company.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 20,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/72173/75853.jpg"
+   }
+  ],
+  "id": 49
+ },
+ {
+  "seriesId": 2,
+  "tvdbId": 75854,
+  "episodeFileId": 227,
+  "seasonNumber": 1,
+  "episodeNumber": 21,
+  "title": "Not Without My Daughter",
+  "airDate": "2004-04-25",
+  "airDateUtc": "2004-04-25T07:00:00Z",
+  "lastSearchTime": "2023-09-09T09:26:00Z",
+  "runtime": 25,
+  "overview": "Michael takes Maeby to work with him on Take Your Daughter to Work Day. After being slighted by Michael, Tobias, George-Michael and Gob all go to the mall to prove that they are just manly. Oscar takes Lucille and Buster to Annyong's soceer game.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 21,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/72173/75854.jpg"
+   }
+  ],
+  "id": 50
+ },
+ {
+  "seriesId": 2,
+  "tvdbId": 75855,
+  "episodeFileId": 231,
+  "seasonNumber": 1,
+  "episodeNumber": 22,
+  "title": "Let 'Em Eat Cake",
+  "airDate": "2004-06-06",
+  "airDateUtc": "2004-06-06T07:00:00Z",
+  "lastSearchTime": "2023-09-09T09:26:00Z",
+  "runtime": 25,
+  "finaleType": "season",
+  "overview": "In the first season finale, George Sr. has a heart attack, and Maeby is jealous when George Michael likes another girl. Meanwhile, Lindsay decides to leave Tobias until a book he wrote a long time ago becomes a gay bestseller, and Buster and Annyong compete over women.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 22,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/72173/75855.jpg"
+   }
+  ],
+  "id": 51
+ },
+ {
+  "seriesId": 2,
+  "tvdbId": 75856,
+  "episodeFileId": 52,
+  "seasonNumber": 2,
+  "episodeNumber": 1,
+  "title": "The One Where Michael Leaves",
+  "airDate": "2004-11-07",
+  "airDateUtc": "2004-11-07T08:00:00Z",
+  "lastSearchTime": "2023-09-09T09:26:46Z",
+  "runtime": 25,
+  "overview": "Michael and George Michael leave for Phoenix but go back to ensure the family misses them. Lindsay wants to have an open marriage, which causes Tobias to try to join the Blue Man Group under the impression that they are a support group for depressed men. Lucille signs Buster up for the army after being goaded by a Michael Moore lookalike. Gob becomes president of the Bluth Company.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 23,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/72173/75856.jpg"
+   }
+  ],
+  "id": 52
+ },
+ {
+  "seriesId": 2,
+  "tvdbId": 75857,
+  "episodeFileId": 57,
+  "seasonNumber": 2,
+  "episodeNumber": 2,
+  "title": "The One Where They Build a House",
+  "airDate": "2004-11-14",
+  "airDateUtc": "2004-11-14T08:00:00Z",
+  "lastSearchTime": "2023-09-09T09:26:46Z",
+  "runtime": 25,
+  "overview": "Michael is driven crazy by Gob when he impresses the board as the new company figurehead due to Michael's legal troubles. Meanwhile, George Sr. is arrested in Mexico for a crime Oscar committed, and Buster witnesses something that utterly shocks him.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 24,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/72173/75857.jpg"
+   }
+  ],
+  "id": 53
+ },
+ {
+  "seriesId": 2,
+  "tvdbId": 75858,
+  "episodeFileId": 73,
+  "seasonNumber": 2,
+  "episodeNumber": 3,
+  "title": "\u00a1Amigos!",
+  "airDate": "2004-11-21",
+  "airDateUtc": "2004-11-21T08:00:00Z",
+  "lastSearchTime": "2023-09-09T09:26:46Z",
+  "runtime": 25,
+  "overview": "Michael is increasingly frustrated over being abandoned by the family, and when the staircar is found in Mexico, Michael vows to find his father and give him a piece of his mind. Also, Buster spends time with Lupe's family and thinks he's in Mexico.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 25,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/72173/75858.jpg"
+   }
+  ],
+  "id": 54
+ },
+ {
+  "seriesId": 2,
+  "tvdbId": 75859,
+  "episodeFileId": 83,
+  "seasonNumber": 2,
+  "episodeNumber": 4,
+  "title": "Good Grief",
+  "airDate": "2004-12-05",
+  "airDateUtc": "2004-12-05T08:00:00Z",
+  "lastSearchTime": "2023-09-09T09:26:46Z",
+  "runtime": 25,
+  "overview": "Lucille hires a bounty hunter, Ice, to find George Sr., who may be closer than everyone thinks. Gob tries to pull off an elaborate illusion, Maeby tries to set Lindsay up with Ice, and Michael tries to mend George Michael's broken relationship.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 26,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/72173/75859.jpg"
+   }
+  ],
+  "id": 55
+ },
+ {
+  "seriesId": 2,
+  "tvdbId": 75860,
+  "episodeFileId": 96,
+  "seasonNumber": 2,
+  "episodeNumber": 5,
+  "title": "Sad Sack",
+  "airDate": "2004-12-12",
+  "airDateUtc": "2004-12-12T08:00:00Z",
+  "lastSearchTime": "2023-09-09T09:26:46Z",
+  "runtime": 25,
+  "overview": "George Sr. fears he's losing Lucille to Oscar. Gob motivates Buster for the Army while Lindsay spends more time with Maeby to get closer to Steve Holt and Tobias starts working out.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 27,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/72173/75860.jpg"
+   }
+  ],
+  "id": 56
+ },
+ {
+  "seriesId": 2,
+  "tvdbId": 75861,
+  "episodeFileId": 104,
+  "seasonNumber": 2,
+  "episodeNumber": 6,
+  "title": "Afternoon Delight",
+  "airDate": "2004-12-19",
+  "airDateUtc": "2004-12-19T08:00:00Z",
+  "lastSearchTime": "2023-09-09T09:26:46Z",
+  "runtime": 25,
+  "overview": "Gob stages mass firings after being inadvertently roasted at the Bluth Company Christmas party. Michael is forced to rebuild the Banana Stand, and Buster plays hooky from the Army at an arcade game.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 28,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/72173/75861.jpg"
+   }
+  ],
+  "id": 57
+ },
+ {
+  "seriesId": 2,
+  "tvdbId": 75862,
+  "episodeFileId": 121,
+  "seasonNumber": 2,
+  "episodeNumber": 7,
+  "title": "Switch Hitter",
+  "airDate": "2005-01-16",
+  "airDateUtc": "2005-01-16T08:00:00Z",
+  "lastSearchTime": "2023-09-09T09:26:46Z",
+  "runtime": 25,
+  "overview": "The Bluths rival development company hires Gob, who finds the company president a father figure, in preparation for the Bluth-Sitwell softball game; Lindsay hallucinates from taking anti-depressants.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 29,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/72173/75862.jpg"
+   }
+  ],
+  "id": 58
+ },
+ {
+  "seriesId": 2,
+  "tvdbId": 75863,
+  "episodeFileId": 133,
+  "seasonNumber": 2,
+  "episodeNumber": 8,
+  "title": "Queen for a Day",
+  "airDate": "2005-01-23",
+  "airDateUtc": "2005-01-23T08:00:00Z",
+  "lastSearchTime": "2023-09-09T09:26:46Z",
+  "runtime": 25,
+  "overview": "Michael sells a portion of his stock in the Bluth company to buy a car, and Lucille 2 returns, only to discover that Buster is dating the company secretary Starla.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 30,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/72173/75863.jpg"
+   }
+  ],
+  "id": 59
+ },
+ {
+  "seriesId": 2,
+  "tvdbId": 75864,
+  "episodeFileId": 147,
+  "seasonNumber": 2,
+  "episodeNumber": 9,
+  "title": "Burning Love",
+  "airDate": "2005-01-30",
+  "airDateUtc": "2005-01-30T08:00:00Z",
+  "lastSearchTime": "2023-09-09T09:26:46Z",
+  "runtime": 25,
+  "overview": "Michael reunites with his long, lost love Sally Sitwell, but faces interference from parents. Meanwhile, the two Lucilles need someone to bid on them at the bachelorette auction with Buster already in a relationship.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 31,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/72173/75864.jpg"
+   }
+  ],
+  "id": 60
+ },
+ {
+  "seriesId": 2,
+  "tvdbId": 75865,
+  "episodeFileId": 157,
+  "seasonNumber": 2,
+  "episodeNumber": 10,
+  "title": "Ready, Aim, Marry Me!",
+  "airDate": "2005-02-13",
+  "airDateUtc": "2005-02-13T08:00:00Z",
+  "lastSearchTime": "2023-09-09T09:26:46Z",
+  "runtime": 25,
+  "overview": "With the company in dire financial straits and the Bluths no longer the primary shareholders, Michael must turn to old family friend \"Uncle\" Jack Dorso for financial assistance. Uncle Jack, however, wants something in return.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 32,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/72173/75865.jpg"
+   }
+  ],
+  "id": 61
+ },
+ {
+  "seriesId": 2,
+  "tvdbId": 75866,
+  "episodeFileId": 162,
+  "seasonNumber": 2,
+  "episodeNumber": 11,
+  "title": "Out on a Limb",
+  "airDate": "2005-03-06",
+  "airDateUtc": "2005-03-06T08:00:00Z",
+  "lastSearchTime": "2023-09-09T09:26:46Z",
+  "runtime": 25,
+  "overview": "Just as Michael's relationship with Sally starts to flourish, Maggie Lizer returns nine months pregnant, and Michael immediately assumes he's the father. George Michael attempts to break up with Ann, and Buster learns he's being deployed to Iraq.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 33,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/72173/75866.jpg"
+   }
+  ],
+  "id": 62
+ },
+ {
+  "seriesId": 2,
+  "tvdbId": 75867,
+  "episodeFileId": 170,
+  "seasonNumber": 2,
+  "episodeNumber": 12,
+  "title": "Hand to God",
+  "airDate": "2005-03-06",
+  "airDateUtc": "2005-03-06T08:26:00Z",
+  "lastSearchTime": "2023-09-09T09:26:46Z",
+  "runtime": 25,
+  "overview": "Michael tries to find out who's the father of Maggie's baby, or if it's just another of her lies; Gob tries to find out whether he was responsible for Buster's accident.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 34,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/72173/75867.jpg"
+   }
+  ],
+  "id": 63
+ },
+ {
+  "seriesId": 2,
+  "tvdbId": 75868,
+  "episodeFileId": 179,
+  "seasonNumber": 2,
+  "episodeNumber": 13,
+  "title": "Motherboy XXX",
+  "airDate": "2005-03-13",
+  "airDateUtc": "2005-03-13T08:00:00Z",
+  "lastSearchTime": "2023-09-09T09:26:46Z",
+  "runtime": 25,
+  "overview": "Lucille abducts George Michael for a mother-son dance, Buster adjusts to having a hook for a hand and Gob reunites with his estranged wife. Also, Tobias stars as George Sr. in a biopic about the Bluth family, which causes Lindsay to become more attracted to him.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 35,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/72173/75868.jpg"
+   }
+  ],
+  "id": 64
+ },
+ {
+  "seriesId": 2,
+  "tvdbId": 75869,
+  "episodeFileId": 186,
+  "seasonNumber": 2,
+  "episodeNumber": 14,
+  "title": "The Immaculate Election",
+  "airDate": "2005-03-20",
+  "airDateUtc": "2005-03-20T08:00:00Z",
+  "lastSearchTime": "2023-09-09T09:26:46Z",
+  "runtime": 25,
+  "overview": "George Michael runs for student body president, which Gob manages to ruin. Buster has an affair with Lupe, who is being sought after by Lindsay and Tobias attempts to move out of the model home, then develops a new persona when he regrets his decision.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 36,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/72173/75869.jpg"
+   }
+  ],
+  "id": 65
+ },
+ {
+  "seriesId": 2,
+  "tvdbId": 75870,
+  "episodeFileId": 192,
+  "seasonNumber": 2,
+  "episodeNumber": 15,
+  "title": "Sword of Destiny",
+  "airDate": "2005-03-27",
+  "airDateUtc": "2005-03-27T08:00:00Z",
+  "lastSearchTime": "2023-09-09T09:26:46Z",
+  "runtime": 25,
+  "overview": "Gob and Buster team up for some magic tricks with the help of Buster's fake hand, but when Tony Wonder, a rival magician, starts to mentor them, somebody gets the finger. Meanwhile, Michael is forced to delegate some work when he's hospitalized and Lindsay teaches George Michael how to drive using the staircar.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 37,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/72173/75870.jpg"
+   }
+  ],
+  "id": 66
+ },
+ {
+  "seriesId": 2,
+  "tvdbId": 75871,
+  "episodeFileId": 205,
+  "seasonNumber": 2,
+  "episodeNumber": 16,
+  "title": "Meat the Veals",
+  "airDate": "2005-04-03",
+  "airDateUtc": "2005-04-03T07:00:00Z",
+  "lastSearchTime": "2023-09-09T09:26:46Z",
+  "runtime": 25,
+  "overview": "George Sr. tries to find a way to attend an anniversary dinner for Lucille while Michael deliberately offends Ann's devout Christian parents. Tobias goes overboard performing his \"Mrs. Featherbottom\" persona.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 38,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/72173/75871.jpg"
+   }
+  ],
+  "id": 67
+ },
+ {
+  "seriesId": 2,
+  "tvdbId": 75872,
+  "episodeFileId": 208,
+  "seasonNumber": 2,
+  "episodeNumber": 17,
+  "title": "Spring Breakout",
+  "airDate": "2005-04-10",
+  "airDateUtc": "2005-04-10T07:00:00Z",
+  "lastSearchTime": "2023-09-09T09:26:46Z",
+  "runtime": 25,
+  "overview": "Gob confronts the editor of the videos that showcased his magic mistakes. Michael tricks Lucille in to rehab, and then attempts to get her out after George Sr. is kidnapped.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 39,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/72173/75872.jpg"
+   }
+  ],
+  "id": 68
+ },
+ {
+  "seriesId": 2,
+  "tvdbId": 75873,
+  "episodeFileId": 216,
+  "seasonNumber": 2,
+  "episodeNumber": 18,
+  "title": "Righteous Brothers",
+  "airDate": "2005-04-17",
+  "airDateUtc": "2005-04-17T07:00:00Z",
+  "lastSearchTime": "2023-09-09T09:26:46Z",
+  "runtime": 25,
+  "finaleType": "season",
+  "overview": "Gob hides George Sr. while the model home's plumbing is checked; George Michael helps Ann protest Maeby's new movie; Tobias takes a liking to Kitty after Michael asks him to keep an eye on her.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 40,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/72173/75873.jpg"
+   }
+  ],
+  "id": 69
+ },
+ {
+  "seriesId": 2,
+  "tvdbId": 302635,
+  "episodeFileId": 49,
+  "seasonNumber": 3,
+  "episodeNumber": 1,
+  "title": "The Cabin Show",
+  "airDate": "2005-09-19",
+  "airDateUtc": "2005-09-19T07:00:00Z",
+  "runtime": 25,
+  "overview": "Michael learns that it's actually George Sr.'s twin brother Oscar serving time in prison, not George. After getting a tip from Barry, Michael heads to Reno to find George, but that costs him a camping trip he promised his son.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 41,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/72173/302635.jpg"
+   }
+  ],
+  "id": 70
+ },
+ {
+  "seriesId": 2,
+  "tvdbId": 306154,
+  "episodeFileId": 61,
+  "seasonNumber": 3,
+  "episodeNumber": 2,
+  "title": "For British Eyes Only",
+  "airDate": "2005-09-26",
+  "airDateUtc": "2005-09-26T07:00:00Z",
+  "runtime": 25,
+  "overview": "Investigating his father's claim that a British group set him up, Michael goes to \"Wee Britain\" and is smitten with a beautiful woman named Rita. Lindsay attempts to seduce the new family attorney, and Gob goes to extremes to avoid his newly discovered son.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 42,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/72173/306154.jpg"
+   }
+  ],
+  "id": 71
+ },
+ {
+  "seriesId": 2,
+  "tvdbId": 306155,
+  "episodeFileId": 71,
+  "seasonNumber": 3,
+  "episodeNumber": 3,
+  "title": "Forget Me Now",
+  "airDate": "2005-10-03",
+  "airDateUtc": "2005-10-03T07:00:00Z",
+  "runtime": 25,
+  "overview": "George Sr. is placed under house arrest by the family's new attorney Bob Loblaw, and finds that it's not exactly a walk in the park. Michael sets up his first date with Rita, but Rita has an unfortunate encounter with the family beforehand.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 43,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/72173/306155.jpg"
+   }
+  ],
+  "id": 72
+ },
+ {
+  "seriesId": 2,
+  "tvdbId": 306156,
+  "episodeFileId": 87,
+  "seasonNumber": 3,
+  "episodeNumber": 4,
+  "title": "Notapusy",
+  "airDate": "2005-11-07",
+  "airDateUtc": "2005-11-07T08:00:00Z",
+  "runtime": 25,
+  "overview": "To prove he's a man to Rita, Michael and his nephew Steve Holt compete in the Church And State Fair's annual triathlon. George Sr. tries to scare some at-risk youth, and Tobias tries to help George-Michael's girlfriend Ann to compete in the fairs' \"inner beauty\" pageant.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 44,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/72173/306156.jpg"
+   }
+  ],
+  "id": 73
+ },
+ {
+  "seriesId": 2,
+  "tvdbId": 306157,
+  "episodeFileId": 98,
+  "seasonNumber": 3,
+  "episodeNumber": 5,
+  "title": "Mr. F",
+  "airDate": "2005-11-07",
+  "airDateUtc": "2005-11-07T08:26:00Z",
+  "runtime": 25,
+  "overview": "Michael must deal with a huge mole problem in order to salvage a major real estate deal with Japanese investors. In an effort to help Michael, Gob and Buster team up with George Sr.'s surrogate, Larry, to devise a plan and save the deal, but their plan falls apart in a big way. Meanwhile, Tobias mistakes a CIA agent for a CAA agent and inadvertently betrays the family, and Michael makes Rita a proposal she can't refuse. Frankie Muniz makes a cameo as himself.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 45,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/72173/306157.jpg"
+   }
+  ],
+  "id": 74
+ },
+ {
+  "seriesId": 2,
+  "tvdbId": 306158,
+  "episodeFileId": 109,
+  "seasonNumber": 3,
+  "episodeNumber": 6,
+  "title": "The Ocean Walker",
+  "airDate": "2005-12-05",
+  "airDateUtc": "2005-12-05T08:00:00Z",
+  "runtime": 25,
+  "overview": "After Michael announces he's marrying Rita, George Sr. worries that she's after the family's money. But when Rita's Uncle Trevor tries to stop the wedding by revealing some surprising information about Rita, Michael must decide if he wants to walk down the aisle.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 46,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/72173/306158.jpg"
+   }
+  ],
+  "id": 75
+ },
+ {
+  "seriesId": 2,
+  "tvdbId": 306159,
+  "episodeFileId": 120,
+  "seasonNumber": 3,
+  "episodeNumber": 7,
+  "title": "Prison Break-In",
+  "airDate": "2005-12-12",
+  "airDateUtc": "2005-12-12T08:00:00Z",
+  "runtime": 25,
+  "overview": "The family plans their annual fund raiser, and they actually have a cause this time. Tobias is ailing due to his transplanted hair plugs, which appear to be rejecting him. Lindsay uses the illness as her ticket back into high society, and Michael learns of the prison warden's true intentions with his mother after reading the warden's screenplay.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 47,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/72173/306159.jpg"
+   }
+  ],
+  "id": 76
+ },
+ {
+  "seriesId": 2,
+  "tvdbId": 302606,
+  "episodeFileId": 136,
+  "seasonNumber": 3,
+  "episodeNumber": 8,
+  "title": "Making a Stand",
+  "airDate": "2005-12-19",
+  "airDateUtc": "2005-12-19T08:00:00Z",
+  "runtime": 25,
+  "overview": "Michael is tired of his father always having Gob compete with him, so Michael gets Gob his own banana stand franchise, only to find that Gob has set it up 20 feet from the old one. After the two compete, they decide to teach their father an elaborate lesson, and Buster refuses to use his handicap to scare kids. Meanwhile, Maeby uses Lucille's surgery in a horror film.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 48,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/72173/302606.jpg"
+   }
+  ],
+  "id": 77
+ },
+ {
+  "seriesId": 2,
+  "tvdbId": 304984,
+  "episodeFileId": 150,
+  "seasonNumber": 3,
+  "episodeNumber": 9,
+  "title": "S.O.B.s",
+  "airDate": "2006-01-02",
+  "airDateUtc": "2006-01-02T08:00:00Z",
+  "runtime": 25,
+  "overview": "George Sr. suggests a last-ditch effort to save the family by holding a fund raiser to raise money to pay their legal expenses. Michael suggests to Lindsay that she take over the house work, and he sends George-Michael to an expensive boarding school. Meanwhile, Maeby has trouble with a snowboarding film and Tobias tries to be a \"discipline daddy\".",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 49,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/72173/304984.jpg"
+   }
+  ],
+  "id": 78
+ },
+ {
+  "seriesId": 2,
+  "tvdbId": 306160,
+  "episodeFileId": 156,
+  "seasonNumber": 3,
+  "episodeNumber": 10,
+  "title": "Fakin' It",
+  "airDate": "2006-02-10",
+  "airDateUtc": "2006-02-10T08:00:00Z",
+  "runtime": 25,
+  "overview": "George, Sr. hires a new attorney who asks the Bluths to participate in a mock trial to help prepare them for the real thing. The attorney gets actor Judge Reinhold to preside over the mock case. Meanwhile, Buster fakes a coma to get out of testifying, and George Michael and Maeby participate in a mock wedding to entertain hospital patients. Back at the office, Michael discovers that he may have a long-lost sister named Nellie Bluth.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 50,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/72173/306160.jpg"
+   }
+  ],
+  "id": 79
+ },
+ {
+  "seriesId": 2,
+  "tvdbId": 306161,
+  "episodeFileId": 161,
+  "seasonNumber": 3,
+  "episodeNumber": 11,
+  "title": "Family Ties",
+  "airDate": "2006-02-10",
+  "airDateUtc": "2006-02-10T08:00:00Z",
+  "runtime": 25,
+  "overview": "In an effort to get to the bottom of things, Michael tracks Nellie down and hires her as a consultant for the Bluth Co. Unfortunately, Michael discovers Nellie's hands-on approach is more than he bargained for.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 51,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/72173/306161.jpg"
+   }
+  ],
+  "id": 80
+ },
+ {
+  "seriesId": 2,
+  "tvdbId": 306162,
+  "episodeFileId": 172,
+  "seasonNumber": 3,
+  "episodeNumber": 12,
+  "title": "Exit Strategy",
+  "airDate": "2006-02-10",
+  "airDateUtc": "2006-02-10T08:00:00Z",
+  "runtime": 25,
+  "overview": "Gob goes to Iraq to perform his Christian magic act on the USO tour and ends up incarcerated. Michael learns George, Sr. sent Gob to Iraq to burn down the model home he built there, so Michael and Buster fly to Iraq to spring their brother from prison.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 52,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/72173/306162.jpg"
+   }
+  ],
+  "id": 81
+ },
+ {
+  "seriesId": 2,
+  "tvdbId": 306163,
+  "episodeFileId": 181,
+  "seasonNumber": 3,
+  "episodeNumber": 13,
+  "title": "Development Arrested",
+  "airDate": "2006-02-10",
+  "airDateUtc": "2006-02-10T08:00:00Z",
+  "runtime": 25,
+  "finaleType": "season",
+  "overview": "After returning home from Iraq, George Sr. is finally cleared of all charges, and Michael is relieved to be the head of a successful company for a change. The real brains behind the madness is revealed, and just as the family begins to celebrate their victory, a whole new set of problems emerge.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 53,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/72173/306163.jpg"
+   }
+  ],
+  "id": 82
+ },
+ {
+  "seriesId": 2,
+  "tvdbId": 4392165,
+  "episodeFileId": 48,
+  "seasonNumber": 4,
+  "episodeNumber": 1,
+  "title": "Flight of the Phoenix",
+  "airDate": "2013-05-26",
+  "airDateUtc": "2013-05-26T07:00:00Z",
+  "lastSearchTime": "2022-03-10T02:10:11Z",
+  "runtime": 25,
+  "overview": "Michael says goodbye to the family business and starts his own. And the life of the family is turned upside down when their mail man Pete dies.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 54,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/72173/4392165.jpg"
+   }
+  ],
+  "id": 83
+ },
+ {
+  "seriesId": 2,
+  "tvdbId": 4460000,
+  "episodeFileId": 64,
+  "seasonNumber": 4,
+  "episodeNumber": 2,
+  "title": "Borderline Personalities",
+  "airDate": "2013-05-26",
+  "airDateUtc": "2013-05-26T07:00:00Z",
+  "runtime": 25,
+  "overview": "George Sr. comes up with a get rich quick scam after his family falls apart.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 55,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/72173/4460000.jpg"
+   }
+  ],
+  "id": 84
+ },
+ {
+  "seriesId": 2,
+  "tvdbId": 4460002,
+  "episodeFileId": 67,
+  "seasonNumber": 4,
+  "episodeNumber": 3,
+  "title": "Indian Takers",
+  "airDate": "2013-05-26",
+  "airDateUtc": "2013-05-26T07:00:00Z",
+  "runtime": 25,
+  "overview": "Lindsay tries to reclaim her sense of self while traveling and getting back to her political activist roots.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 56,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/72173/4460002.jpg"
+   }
+  ],
+  "id": 85
+ },
+ {
+  "seriesId": 2,
+  "tvdbId": 4460003,
+  "episodeFileId": 79,
+  "seasonNumber": 4,
+  "episodeNumber": 4,
+  "title": "The B. Team",
+  "airDate": "2013-05-26",
+  "airDateUtc": "2013-05-26T07:00:00Z",
+  "runtime": 25,
+  "overview": "Michael is presented with a new business opportunity that could change his life, but unfortunately, he needs his family to sign off.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 57,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/72173/4460003.jpg"
+   }
+  ],
+  "id": 86
+ },
+ {
+  "seriesId": 2,
+  "tvdbId": 4460004,
+  "episodeFileId": 91,
+  "seasonNumber": 4,
+  "episodeNumber": 5,
+  "title": "A New Start",
+  "airDate": "2013-05-26",
+  "airDateUtc": "2013-05-26T07:00:00Z",
+  "runtime": 25,
+  "overview": "Tobias searches for meaning after splitting with Lindsay, only to find that old habits die hard.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 58,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/72173/4460004.jpg"
+   }
+  ],
+  "id": 87
+ },
+ {
+  "seriesId": 2,
+  "tvdbId": 4460005,
+  "episodeFileId": 102,
+  "seasonNumber": 4,
+  "episodeNumber": 6,
+  "title": "Double Crossers",
+  "airDate": "2013-05-26",
+  "airDateUtc": "2013-05-26T07:00:00Z",
+  "runtime": 25,
+  "overview": "George Sr.'s new business hits a rough patch, and he must bribe a politician to get his scam back on track.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 59,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/72173/4460005.jpg"
+   }
+  ],
+  "id": 88
+ },
+ {
+  "seriesId": 2,
+  "tvdbId": 4460007,
+  "episodeFileId": 114,
+  "seasonNumber": 4,
+  "episodeNumber": 7,
+  "title": "Colony Collapse",
+  "airDate": "2013-05-26",
+  "airDateUtc": "2013-05-26T07:00:00Z",
+  "runtime": 25,
+  "overview": "Gob finds a new group of friends after his relationship falls apart and his family abandons him.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 60,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/72173/4460007.jpg"
+   }
+  ],
+  "id": 89
+ },
+ {
+  "seriesId": 2,
+  "tvdbId": 4460008,
+  "episodeFileId": 127,
+  "seasonNumber": 4,
+  "episodeNumber": 8,
+  "title": "Red Hairing",
+  "airDate": "2013-05-26",
+  "airDateUtc": "2013-05-26T07:00:00Z",
+  "runtime": 25,
+  "overview": "Lindsay continues to push away from being a Bluth by embracing a relationship and finding a new career.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 61,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/72173/4460008.jpg"
+   }
+  ],
+  "id": 90
+ },
+ {
+  "seriesId": 2,
+  "tvdbId": 4460009,
+  "episodeFileId": 144,
+  "seasonNumber": 4,
+  "episodeNumber": 9,
+  "title": "Smashed",
+  "airDate": "2013-05-26",
+  "airDateUtc": "2013-05-26T07:00:00Z",
+  "runtime": 25,
+  "overview": "Tobias returns to his roots and reunites with his leading lady after a rough few weeks.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 62,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/72173/4460009.jpg"
+   }
+  ],
+  "id": 91
+ },
+ {
+  "seriesId": 2,
+  "tvdbId": 4460011,
+  "episodeFileId": 154,
+  "seasonNumber": 4,
+  "episodeNumber": 10,
+  "title": "Queen B.",
+  "airDate": "2013-05-26",
+  "airDateUtc": "2013-05-26T07:00:00Z",
+  "runtime": 25,
+  "overview": "Lucille finds that her children have started dividing up her things, and adjusts to her new home.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 63,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/72173/4460011.jpg"
+   }
+  ],
+  "id": 92
+ },
+ {
+  "seriesId": 2,
+  "tvdbId": 4460012,
+  "episodeFileId": 160,
+  "seasonNumber": 4,
+  "episodeNumber": 11,
+  "title": "A New Attitude",
+  "airDate": "2013-05-26",
+  "airDateUtc": "2013-05-26T07:00:00Z",
+  "runtime": 25,
+  "overview": "Gob accepts a job from his brother, but is distracted by a scheme of his own.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 64,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/72173/4460012.jpg"
+   }
+  ],
+  "id": 93
+ },
+ {
+  "seriesId": 2,
+  "tvdbId": 4460013,
+  "episodeFileId": 166,
+  "seasonNumber": 4,
+  "episodeNumber": 12,
+  "title": "Se\u00f1oritis",
+  "airDate": "2013-05-26",
+  "airDateUtc": "2013-05-26T07:00:00Z",
+  "runtime": 25,
+  "overview": "Maeby moves out on her own and reconnects with her cousin George-Michael.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 65,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/72173/4460013.jpg"
+   }
+  ],
+  "id": 94
+ },
+ {
+  "seriesId": 2,
+  "tvdbId": 4460014,
+  "episodeFileId": 178,
+  "seasonNumber": 4,
+  "episodeNumber": 13,
+  "title": "It Gets Better",
+  "airDate": "2013-05-26",
+  "airDateUtc": "2013-05-26T07:00:00Z",
+  "runtime": 25,
+  "overview": "At UC Irvine things get steamy when George-Michael finds himself in a love triangle with his best friend Ray and his girlfriend Becky.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 66,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/72173/4460014.jpg"
+   }
+  ],
+  "id": 95
+ },
+ {
+  "seriesId": 2,
+  "tvdbId": 4460015,
+  "episodeFileId": 184,
+  "seasonNumber": 4,
+  "episodeNumber": 14,
+  "title": "Off the Hook",
+  "airDate": "2013-05-26",
+  "airDateUtc": "2013-05-26T07:00:00Z",
+  "runtime": 25,
+  "overview": "Buster struggles to make it on his own and break away from his overbearing mother.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 67,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/72173/4460015.jpg"
+   }
+  ],
+  "id": 96
+ },
+ {
+  "seriesId": 2,
+  "tvdbId": 4543822,
+  "episodeFileId": 189,
+  "seasonNumber": 4,
+  "episodeNumber": 15,
+  "title": "Blockheads",
+  "airDate": "2013-05-26",
+  "airDateUtc": "2013-05-26T07:00:00Z",
+  "runtime": 25,
+  "finaleType": "season",
+  "overview": "George-Michael tries to reconnect with his father, but is finding himself overwhelmed by the responsibility of running his business.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 68,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/72173/4543822.jpg"
+   }
+  ],
+  "id": 97
+ },
+ {
+  "seriesId": 2,
+  "tvdbId": 6681021,
+  "episodeFileId": 55,
+  "seasonNumber": 5,
+  "episodeNumber": 1,
+  "title": "Family Leave",
+  "airDate": "2018-05-29",
+  "airDateUtc": "2018-05-29T07:00:00Z",
+  "runtime": 26,
+  "overview": "Surprises greet Michael at the penthouse and Sudden Valley. George-Michael confides in Maeby, who's trying to avoid Sudden Valley.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 69,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/72173/6681021.jpg"
+   }
+  ],
+  "id": 98
+ },
+ {
+  "seriesId": 2,
+  "tvdbId": 6692426,
+  "episodeFileId": 65,
+  "seasonNumber": 5,
+  "episodeNumber": 2,
+  "title": "Self-Deportation",
+  "airDate": "2018-05-29",
+  "airDateUtc": "2018-05-29T07:00:00Z",
+  "runtime": 28,
+  "overview": "For varying reasons, most of the Bluths (even Steve Holt) feel compelled to run off to Mexico. Michael tries to convince Buster to go to the police.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 70,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/72173/6692426.jpg"
+   }
+  ],
+  "id": 99
+ },
+ {
+  "seriesId": 2,
+  "tvdbId": 6692428,
+  "episodeFileId": 75,
+  "seasonNumber": 5,
+  "episodeNumber": 3,
+  "title": "Everyone Gets Atrophy",
+  "airDate": "2018-05-29",
+  "airDateUtc": "2018-05-29T07:00:00Z",
+  "runtime": 27,
+  "overview": "The family unites behind Lindsay\u2019s campaign, but Michael senses that something is amiss. Maeby has an idea that George-Michael likes a little too much.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 71,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/72173/6692428.jpg"
+   }
+  ],
+  "id": 100
+ },
+ {
+  "seriesId": 2,
+  "tvdbId": 6692429,
+  "episodeFileId": 89,
+  "seasonNumber": 5,
+  "episodeNumber": 4,
+  "title": "An Old Start",
+  "airDate": "2018-05-29",
+  "airDateUtc": "2018-05-29T07:00:00Z",
+  "runtime": 28,
+  "overview": "Gob acquires a new office for the company with a \"premium view.\" Michael gets a shock when he returns to a place that holds a lot of memories.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 72,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/72173/6692429.jpg"
+   }
+  ],
+  "id": 101
+ },
+ {
+  "seriesId": 2,
+  "tvdbId": 6692430,
+  "episodeFileId": 101,
+  "seasonNumber": 5,
+  "episodeNumber": 5,
+  "title": "Sinking Feelings",
+  "airDate": "2018-05-29",
+  "airDateUtc": "2018-05-29T07:00:00Z",
+  "runtime": 27,
+  "overview": "The Bluths receive/present their award, but it weighs on George Sr. and creates new problems. Michael and George-Michael have a deep conversation.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 73,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/72173/6692430.jpg"
+   }
+  ],
+  "id": 102
+ },
+ {
+  "seriesId": 2,
+  "tvdbId": 6692431,
+  "episodeFileId": 112,
+  "seasonNumber": 5,
+  "episodeNumber": 6,
+  "title": "Emotional Baggage",
+  "airDate": "2018-05-29",
+  "airDateUtc": "2018-05-29T07:00:00Z",
+  "runtime": 33,
+  "overview": "Michael attempts to bail out Buster. George-Michael finally meets the Howards, and Ron informs Michael that his plans for the movie have changed.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 74,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/72173/6692431.jpg"
+   }
+  ],
+  "id": 103
+ },
+ {
+  "seriesId": 2,
+  "tvdbId": 6692432,
+  "episodeFileId": 125,
+  "seasonNumber": 5,
+  "episodeNumber": 7,
+  "title": "Rom-Traum",
+  "airDate": "2018-05-29",
+  "airDateUtc": "2018-05-29T07:00:00Z",
+  "runtime": 31,
+  "overview": "George-Michael thinks he's being lied to by Michael, who thinks he's being lied to by George Sr. Gob hires guys to help with his \"closet conversion.\"",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 75,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/72173/6692432.jpg"
+   }
+  ],
+  "id": 104
+ },
+ {
+  "seriesId": 2,
+  "tvdbId": 6692433,
+  "episodeFileId": 139,
+  "seasonNumber": 5,
+  "episodeNumber": 8,
+  "title": "Premature Independence",
+  "airDate": "2018-05-29",
+  "airDateUtc": "2018-05-29T07:00:00Z",
+  "runtime": 36,
+  "overview": "As the Second of July parade approaches, Sally steps up her campaign against Lindsay while the Bluths again struggle to keep their stories straight.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 76,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/72173/6692433.jpg"
+   }
+  ],
+  "id": 105
+ },
+ {
+  "seriesId": 2,
+  "tvdbId": 7015885,
+  "episodeFileId": 152,
+  "seasonNumber": 5,
+  "episodeNumber": 9,
+  "title": "Unexpected Company",
+  "airDate": "2019-03-15",
+  "airDateUtc": "2019-03-15T07:00:00Z",
+  "runtime": 27,
+  "overview": "Buster fails to show for his own prison release party. Michael examines company financial records. George-Michael seeks Anonymous help to deceive Rebel.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 77,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/72173/7015885.jpg"
+   }
+  ],
+  "id": 106
+ },
+ {
+  "seriesId": 2,
+  "tvdbId": 7068745,
+  "episodeFileId": 158,
+  "seasonNumber": 5,
+  "episodeNumber": 10,
+  "title": "Taste Makers",
+  "airDate": "2019-03-15",
+  "airDateUtc": "2019-03-15T07:00:00Z",
+  "runtime": 25,
+  "overview": "Michael jumps at a chance to spend more time with George-Michael, who seeks a clueless president for Fakeblock. Tobias relocates his makeshift family.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 78,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/72173/7068745.jpg"
+   }
+  ],
+  "id": 107
+ },
+ {
+  "seriesId": 2,
+  "tvdbId": 7068746,
+  "episodeFileId": 164,
+  "seasonNumber": 5,
+  "episodeNumber": 11,
+  "title": "Chain Migration",
+  "airDate": "2019-03-15",
+  "airDateUtc": "2019-03-15T07:00:00Z",
+  "lastSearchTime": "2022-03-10T02:08:35Z",
+  "runtime": 23,
+  "overview": "As George Sr. attempts to win back Lucille, Michael assembles a mold of their scheme. Meanwhile, Buster gets caught up in Tobias and Gob's business.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 79,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/72173/7068746.jpg"
+   }
+  ],
+  "id": 108
+ },
+ {
+  "seriesId": 2,
+  "tvdbId": 7068748,
+  "episodeFileId": 174,
+  "seasonNumber": 5,
+  "episodeNumber": 12,
+  "title": "Check Mates",
+  "airDate": "2019-03-15",
+  "airDateUtc": "2019-03-15T07:00:00Z",
+  "runtime": 25,
+  "overview": "George Sr., Lucille and Maeby give honesty a try. Good news becomes bad for George-Michael. Michael remembers there's always money ... somewhere.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 80,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/72173/7068748.jpg"
+   }
+  ],
+  "id": 109
+ },
+ {
+  "seriesId": 2,
+  "tvdbId": 7068749,
+  "episodeFileId": 182,
+  "seasonNumber": 5,
+  "episodeNumber": 13,
+  "title": "The Untethered Sole",
+  "airDate": "2019-03-15",
+  "airDateUtc": "2019-03-15T07:00:00Z",
+  "lastSearchTime": "2023-08-08T03:40:24Z",
+  "runtime": 28,
+  "overview": "Buster's brief appearance in a TV weather report puts the Bluths back in hot water, but Michael has a plan involving his son's definitely real company.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 81,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/72173/7068749.jpg"
+   }
+  ],
+  "id": 110
+ },
+ {
+  "seriesId": 2,
+  "tvdbId": 7068750,
+  "episodeFileId": 187,
+  "seasonNumber": 5,
+  "episodeNumber": 14,
+  "title": "Saving for Arraignment Day",
+  "airDate": "2019-03-15",
+  "airDateUtc": "2019-03-15T07:00:00Z",
+  "runtime": 28,
+  "overview": "As the trial kicks off, the Guilty Guys throw the family for a loop. Lucille learns surprising news about Dusty. George-Michael plots a distraction.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 82,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/72173/7068750.jpg"
+   }
+  ],
+  "id": 111
+ },
+ {
+  "seriesId": 2,
+  "tvdbId": 7068751,
+  "episodeFileId": 198,
+  "seasonNumber": 5,
+  "episodeNumber": 15,
+  "title": "Courting Disasters",
+  "airDate": "2019-03-15",
+  "airDateUtc": "2019-03-15T07:00:00Z",
+  "runtime": 30,
+  "overview": "George and Lucille overestimate their new lawyer's expertise in the courtroom. Two familiar faces testify, and a video sheds more light on the case.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 83,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/72173/7068751.jpg"
+   }
+  ],
+  "id": 112
+ },
+ {
+  "seriesId": 2,
+  "tvdbId": 7068752,
+  "episodeFileId": 200,
+  "seasonNumber": 5,
+  "episodeNumber": 16,
+  "title": "The Fallout",
+  "airDate": "2019-03-15",
+  "airDateUtc": "2019-03-15T07:00:00Z",
+  "lastSearchTime": "2023-08-08T03:40:09Z",
+  "runtime": 47,
+  "finaleType": "series",
+  "overview": "As the Bluths come together to unveil a wall, they once again discover that they deserve nothing more than to be saddled with each other forever.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 84,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/72173/7068752.jpg"
+   }
+  ],
+  "id": 113
+ }
+]

@@ -1,0 +1,1787 @@
+[
+ {
+  "seriesId": 283,
+  "tvdbId": 7388888,
+  "episodeFileId": 0,
+  "seasonNumber": 0,
+  "episodeNumber": 1,
+  "title": "Casting Special",
+  "airDate": "2019-10-03",
+  "airDateUtc": "2019-10-03T07:00:00Z",
+  "runtime": 38,
+  "overview": "A look behind the casting process for the couples and singles of \"Temptation Island\" Season 2.",
+  "hasFile": false,
+  "monitored": false,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/355456/7388888.jpg"
+   }
+  ],
+  "id": 32394
+ },
+ {
+  "seriesId": 283,
+  "tvdbId": 6903929,
+  "episodeFileId": 50883,
+  "seasonNumber": 1,
+  "episodeNumber": 1,
+  "title": "Temptation Begins",
+  "airDate": "2019-01-15",
+  "airDateUtc": "2019-01-15T08:00:00Z",
+  "lastSearchTime": "2023-08-09T14:35:29Z",
+  "runtime": 40,
+  "overview": "Four couples at a crossroads try single life to decide if they should ultimately stay together.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 1,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/355456/6903929.jpg"
+   }
+  ],
+  "id": 32395
+ },
+ {
+  "seriesId": 283,
+  "tvdbId": 6984095,
+  "episodeFileId": 50894,
+  "seasonNumber": 1,
+  "episodeNumber": 2,
+  "title": "Single Again",
+  "airDate": "2019-01-22",
+  "airDateUtc": "2019-01-22T08:00:00Z",
+  "lastSearchTime": "2023-08-09T14:35:41Z",
+  "runtime": 40,
+  "overview": "The men and women go on their first dates with the singles.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 2,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/355456/6984095.jpg"
+   }
+  ],
+  "id": 32396
+ },
+ {
+  "seriesId": 283,
+  "tvdbId": 6987695,
+  "episodeFileId": 50901,
+  "seasonNumber": 1,
+  "episodeNumber": 3,
+  "title": "The Epiphany",
+  "airDate": "2019-01-29",
+  "airDateUtc": "2019-01-29T08:00:00Z",
+  "lastSearchTime": "2023-08-09T14:35:54Z",
+  "runtime": 40,
+  "overview": "As connections are formed, some couples start to question their relationships.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 3,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/355456/6987695.jpg"
+   }
+  ],
+  "id": 32397
+ },
+ {
+  "seriesId": 283,
+  "tvdbId": 6998850,
+  "episodeFileId": 50908,
+  "seasonNumber": 1,
+  "episodeNumber": 4,
+  "title": "Rock My World",
+  "airDate": "2019-02-05",
+  "airDateUtc": "2019-02-05T08:00:00Z",
+  "lastSearchTime": "2023-08-09T14:36:08Z",
+  "runtime": 40,
+  "overview": "New connections are forming on the island and some temptations are proving too hard to resist.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 4,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/355456/6998850.jpg"
+   }
+  ],
+  "id": 32398
+ },
+ {
+  "seriesId": 283,
+  "tvdbId": 7009111,
+  "episodeFileId": 50915,
+  "seasonNumber": 1,
+  "episodeNumber": 5,
+  "title": "Rules Are Made to Be Broken",
+  "airDate": "2019-02-12",
+  "airDateUtc": "2019-02-12T08:00:00Z",
+  "lastSearchTime": "2023-08-09T14:36:21Z",
+  "runtime": 40,
+  "overview": "After a couple of dates, couples consider whether the grass might be greener on the other side.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 5,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/355456/7009111.jpg"
+   }
+  ],
+  "id": 32399
+ },
+ {
+  "seriesId": 283,
+  "tvdbId": 7019538,
+  "episodeFileId": 50922,
+  "seasonNumber": 1,
+  "episodeNumber": 6,
+  "title": "Head in the Sand",
+  "airDate": "2019-02-19",
+  "airDateUtc": "2019-02-19T08:00:00Z",
+  "lastSearchTime": "2023-08-09T14:36:34Z",
+  "runtime": 40,
+  "overview": "Couples reflect on their relationships and realize coming to the island might have been a mistake.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 6,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/355456/7019538.jpg"
+   }
+  ],
+  "id": 32400
+ },
+ {
+  "seriesId": 283,
+  "tvdbId": 7030436,
+  "episodeFileId": 50929,
+  "seasonNumber": 1,
+  "episodeNumber": 7,
+  "title": "Mixed Messages",
+  "airDate": "2019-02-26",
+  "airDateUtc": "2019-02-26T08:00:00Z",
+  "lastSearchTime": "2023-08-09T14:36:50Z",
+  "runtime": 40,
+  "overview": "The couples have an opportunity to communicate with their significant others.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 7,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/355456/7030436.jpg"
+   }
+  ],
+  "id": 32401
+ },
+ {
+  "seriesId": 283,
+  "tvdbId": 7044412,
+  "episodeFileId": 50936,
+  "seasonNumber": 1,
+  "episodeNumber": 8,
+  "title": "The Beginning of the End",
+  "airDate": "2019-03-05",
+  "airDateUtc": "2019-03-05T08:00:00Z",
+  "lastSearchTime": "2023-08-09T14:37:03Z",
+  "runtime": 40,
+  "overview": "The couples ponder the consequences of their actions on the island.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 8,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/355456/7044412.jpg"
+   }
+  ],
+  "id": 32402
+ },
+ {
+  "seriesId": 283,
+  "tvdbId": 7055483,
+  "episodeFileId": 50943,
+  "seasonNumber": 1,
+  "episodeNumber": 9,
+  "title": "Romantic Getaways",
+  "airDate": "2019-03-12",
+  "airDateUtc": "2019-03-12T07:00:00Z",
+  "lastSearchTime": "2023-08-09T14:37:20Z",
+  "runtime": 40,
+  "overview": "An overnight date off the island triggers emotions as the couples face the end of their journey.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 9,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/355456/7055483.jpg"
+   }
+  ],
+  "id": 32403
+ },
+ {
+  "seriesId": 283,
+  "tvdbId": 7068867,
+  "episodeFileId": 50948,
+  "seasonNumber": 1,
+  "episodeNumber": 10,
+  "title": "Final Bonfire (1)",
+  "airDate": "2019-03-19",
+  "airDateUtc": "2019-03-19T07:00:00Z",
+  "lastSearchTime": "2023-08-09T14:37:33Z",
+  "runtime": 40,
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 10,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/355456/7068867.jpg"
+   }
+  ],
+  "id": 32404
+ },
+ {
+  "seriesId": 283,
+  "tvdbId": 7078586,
+  "episodeFileId": 50952,
+  "seasonNumber": 1,
+  "episodeNumber": 11,
+  "title": "Final Bonfire (2)",
+  "airDate": "2019-03-26",
+  "airDateUtc": "2019-03-26T07:00:00Z",
+  "lastSearchTime": "2023-08-09T14:37:46Z",
+  "runtime": 50,
+  "finaleType": "season",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 11,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/355456/7078586.jpg"
+   }
+  ],
+  "id": 32405
+ },
+ {
+  "seriesId": 283,
+  "tvdbId": 7364821,
+  "episodeFileId": 50884,
+  "seasonNumber": 2,
+  "episodeNumber": 1,
+  "title": "The Journey Begins",
+  "airDate": "2019-10-10",
+  "airDateUtc": "2019-10-10T07:00:00Z",
+  "lastSearchTime": "2023-08-09T14:05:31Z",
+  "runtime": 40,
+  "overview": "Four couples at a crossroads arrive on Temptation Island to test their relationships.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 12,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/355456/7364821.jpg"
+   }
+  ],
+  "id": 32406
+ },
+ {
+  "seriesId": 283,
+  "tvdbId": 7399893,
+  "episodeFileId": 50892,
+  "seasonNumber": 2,
+  "episodeNumber": 2,
+  "title": "The Cuffs Are Off",
+  "airDate": "2019-10-17",
+  "airDateUtc": "2019-10-17T07:00:00Z",
+  "lastSearchTime": "2023-08-09T14:05:49Z",
+  "runtime": 40,
+  "overview": "Now separated, the couples must navigate through their newly single lifestyle.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 13,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/355456/7399893.jpg"
+   }
+  ],
+  "id": 32407
+ },
+ {
+  "seriesId": 283,
+  "tvdbId": 7399894,
+  "episodeFileId": 50899,
+  "seasonNumber": 2,
+  "episodeNumber": 3,
+  "title": "Guilt Ridden",
+  "airDate": "2019-10-24",
+  "airDateUtc": "2019-10-24T07:00:00Z",
+  "lastSearchTime": "2023-08-09T14:06:01Z",
+  "runtime": 40,
+  "overview": "Reeling from her temptation, Ashley G. must face the consequences of her decision.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 14,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/355456/7399894.jpg"
+   }
+  ],
+  "id": 32408
+ },
+ {
+  "seriesId": 283,
+  "tvdbId": 7412258,
+  "episodeFileId": 50906,
+  "seasonNumber": 2,
+  "episodeNumber": 4,
+  "title": "Something's in the Air",
+  "airDate": "2019-10-31",
+  "airDateUtc": "2019-10-31T07:00:00Z",
+  "lastSearchTime": "2023-08-09T14:06:17Z",
+  "runtime": 40,
+  "overview": "Temperatures on the island heat up as the connections multiply in ways none of the couples dreamed.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 15,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/episodes/355456/7412258.jpg"
+   }
+  ],
+  "id": 32409
+ },
+ {
+  "seriesId": 283,
+  "tvdbId": 7420503,
+  "episodeFileId": 50913,
+  "seasonNumber": 2,
+  "episodeNumber": 5,
+  "title": "The Walk of Shame",
+  "airDate": "2019-11-07",
+  "airDateUtc": "2019-11-07T08:00:00Z",
+  "lastSearchTime": "2023-08-09T14:06:29Z",
+  "runtime": 40,
+  "overview": "The morning after a night of temptation, the guys feel the effect of their actions.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 16,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/series/355456/episodes/602b0a665e8f0.jpg"
+   }
+  ],
+  "id": 32410
+ },
+ {
+  "seriesId": 283,
+  "tvdbId": 7430885,
+  "episodeFileId": 50920,
+  "seasonNumber": 2,
+  "episodeNumber": 6,
+  "title": "A Real Man",
+  "airDate": "2019-11-14",
+  "airDateUtc": "2019-11-14T08:00:00Z",
+  "lastSearchTime": "2023-08-09T14:06:42Z",
+  "runtime": 40,
+  "overview": "As more time is spent on the island, choices are made that could change the couples' futures.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 17,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/series/355456/episodes/7430885.jpg"
+   }
+  ],
+  "id": 32411
+ },
+ {
+  "seriesId": 283,
+  "tvdbId": 7444151,
+  "episodeFileId": 50924,
+  "seasonNumber": 2,
+  "episodeNumber": 7,
+  "title": "She Didn't Say, I Love You",
+  "airDate": "2019-11-21",
+  "airDateUtc": "2019-11-21T08:00:00Z",
+  "lastSearchTime": "2023-08-09T14:06:54Z",
+  "runtime": 55,
+  "overview": "Following the most intense bonfire yet, the couples send video messages to each other.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 18,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/series/355456/episodes/7444151.jpg"
+   }
+  ],
+  "id": 32412
+ },
+ {
+  "seriesId": 283,
+  "tvdbId": 7457339,
+  "episodeFileId": 50934,
+  "seasonNumber": 2,
+  "episodeNumber": 8,
+  "title": "Role Reversal",
+  "airDate": "2019-11-28",
+  "airDateUtc": "2019-11-28T08:00:00Z",
+  "lastSearchTime": "2023-08-09T14:07:07Z",
+  "runtime": 40,
+  "overview": "The guys struggle to process the future of their relationships while the women forge new paths.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 19,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/series/355456/episodes/7457339.jpg"
+   }
+  ],
+  "id": 32413
+ },
+ {
+  "seriesId": 283,
+  "tvdbId": 7457345,
+  "episodeFileId": 50941,
+  "seasonNumber": 2,
+  "episodeNumber": 9,
+  "title": "Tonight Can Change Everything",
+  "airDate": "2019-12-05",
+  "airDateUtc": "2019-12-05T08:00:00Z",
+  "lastSearchTime": "2023-08-09T14:07:19Z",
+  "runtime": 40,
+  "overview": "The couples go on overnight dates and try to resist temptation.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 20,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/series/355456/episodes/7457345.jpg"
+   }
+  ],
+  "id": 32414
+ },
+ {
+  "seriesId": 283,
+  "tvdbId": 7474037,
+  "episodeFileId": 50947,
+  "seasonNumber": 2,
+  "episodeNumber": 10,
+  "title": "Final Bonfire (1)",
+  "airDate": "2019-12-12",
+  "airDateUtc": "2019-12-12T08:00:00Z",
+  "lastSearchTime": "2023-08-09T14:07:32Z",
+  "runtime": 40,
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 21,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/series/355456/episodes/7474037.jpg"
+   }
+  ],
+  "id": 32415
+ },
+ {
+  "seriesId": 283,
+  "tvdbId": 7474038,
+  "episodeFileId": 50954,
+  "seasonNumber": 2,
+  "episodeNumber": 11,
+  "title": "Final Bonfire (2)",
+  "airDate": "2019-12-19",
+  "airDateUtc": "2019-12-19T08:00:00Z",
+  "lastSearchTime": "2023-08-09T14:07:46Z",
+  "runtime": 40,
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 22,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/series/355456/episodes/7474038.jpg"
+   }
+  ],
+  "id": 32416
+ },
+ {
+  "seriesId": 283,
+  "tvdbId": 7492574,
+  "episodeFileId": 50957,
+  "seasonNumber": 2,
+  "episodeNumber": 12,
+  "title": "The Reunion",
+  "airDate": "2019-12-19",
+  "airDateUtc": "2019-12-19T08:46:00Z",
+  "lastSearchTime": "2023-08-09T14:07:58Z",
+  "runtime": 40,
+  "finaleType": "season",
+  "overview": "Emotions run high as the couples and singles reunite after the final bonfires.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 23,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/series/355456/episodes/7492574.jpg"
+   }
+  ],
+  "id": 32417
+ },
+ {
+  "seriesId": 283,
+  "tvdbId": 8175235,
+  "episodeFileId": 50887,
+  "seasonNumber": 3,
+  "episodeNumber": 1,
+  "title": "Don't Drop a Dime For a Nickel",
+  "airDate": "2021-02-16",
+  "airDateUtc": "2021-02-16T08:00:00Z",
+  "lastSearchTime": "2023-08-09T13:55:28Z",
+  "runtime": 40,
+  "overview": "Temptation Island welcomes four new couples. Let the fun, drama, and partying begin.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 24,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/series/355456/episodes/602cf5b9ec34c.jpg"
+   }
+  ],
+  "id": 32418
+ },
+ {
+  "seriesId": 283,
+  "tvdbId": 8175236,
+  "episodeFileId": 50893,
+  "seasonNumber": 3,
+  "episodeNumber": 2,
+  "title": "He's Been a Bad Boy",
+  "airDate": "2021-02-23",
+  "airDateUtc": "2021-02-23T08:00:00Z",
+  "lastSearchTime": "2023-08-09T13:55:40Z",
+  "runtime": 40,
+  "overview": "The couples adjust to single life. Some struggle letting go, others dive straight into temptation.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 25,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/v4/episode/8175236/screencap/6050d02da73ef.jpg"
+   }
+  ],
+  "id": 32419
+ },
+ {
+  "seriesId": 283,
+  "tvdbId": 8175237,
+  "episodeFileId": 50900,
+  "seasonNumber": 3,
+  "episodeNumber": 3,
+  "title": "You Did Me Dirty",
+  "airDate": "2021-03-02",
+  "airDateUtc": "2021-03-02T08:00:00Z",
+  "lastSearchTime": "2023-08-09T13:55:52Z",
+  "runtime": 40,
+  "overview": "After the first bonfire, the couples start realizing the island holds more than they bargained for.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 26,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/v4/episode/8175237/screencap/6050d060870ac.jpg"
+   }
+  ],
+  "id": 32420
+ },
+ {
+  "seriesId": 283,
+  "tvdbId": 8175238,
+  "episodeFileId": 50907,
+  "seasonNumber": 3,
+  "episodeNumber": 4,
+  "title": "Blake the Fake",
+  "airDate": "2021-03-09",
+  "airDateUtc": "2021-03-09T08:00:00Z",
+  "lastSearchTime": "2023-08-09T13:56:05Z",
+  "runtime": 42,
+  "overview": "Things are heating up in the guys\u2019 villa, while their girlfriends question the singles\u2019 intentions.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 27,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/v4/episode/8175238/screencap/6050d098a45f3.jpg"
+   }
+  ],
+  "id": 32421
+ },
+ {
+  "seriesId": 283,
+  "tvdbId": 8175239,
+  "episodeFileId": 50914,
+  "seasonNumber": 3,
+  "episodeNumber": 5,
+  "title": "Three's Company",
+  "airDate": "2021-03-16",
+  "airDateUtc": "2021-03-16T07:00:00Z",
+  "lastSearchTime": "2023-08-09T13:56:17Z",
+  "runtime": 42,
+  "overview": "The couples eliminate drama in the house, and begin to explore what it means to have \u201cno rules.\u201d",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 28,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/v4/episode/8175239/screencap/6075b4a0861e5.jpg"
+   }
+  ],
+  "id": 32422
+ },
+ {
+  "seriesId": 283,
+  "tvdbId": 8175240,
+  "episodeFileId": 50921,
+  "seasonNumber": 3,
+  "episodeNumber": 6,
+  "title": "Unexpected Loss",
+  "airDate": "2021-03-23",
+  "airDateUtc": "2021-03-23T07:00:00Z",
+  "lastSearchTime": "2023-08-09T13:56:30Z",
+  "runtime": 42,
+  "overview": "Kristen and Julian find a way to confront the issues that are preventing them from moving forward.",
+  "hasFile": true,
+  "monitored": false,
+  "absoluteEpisodeNumber": 29,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/v4/episode/8175240/screencap/6075b46a39420.jpg"
+   }
+  ],
+  "id": 32423
+ },
+ {
+  "seriesId": 283,
+  "tvdbId": 8290118,
+  "episodeFileId": 50928,
+  "seasonNumber": 3,
+  "episodeNumber": 7,
+  "title": "Message in a Box",
+  "airDate": "2021-03-30",
+  "airDateUtc": "2021-03-30T07:00:00Z",
+  "lastSearchTime": "2023-08-09T13:56:42Z",
+  "runtime": 70,
+  "overview": "The couples have an opportunity to send a message. But actions speak louder than words.",
+  "hasFile": true,
+  "monitored": false,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/v4/episode/8290118/screencap/6075b43549fcb.jpg"
+   }
+  ],
+  "id": 32424
+ },
+ {
+  "seriesId": 283,
+  "tvdbId": 8338402,
+  "episodeFileId": 50935,
+  "seasonNumber": 3,
+  "episodeNumber": 8,
+  "title": "The Tables Have Turned",
+  "airDate": "2021-04-06",
+  "airDateUtc": "2021-04-06T07:00:00Z",
+  "lastSearchTime": "2023-08-09T13:56:54Z",
+  "runtime": 45,
+  "overview": "Emotions run high at the villas as the reality of life after the island starts to set in.",
+  "hasFile": true,
+  "monitored": false,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/v4/episode/8338402/screencap/6075b3f14ce78.jpg"
+   }
+  ],
+  "id": 32425
+ },
+ {
+  "seriesId": 283,
+  "tvdbId": 8338403,
+  "episodeFileId": 50942,
+  "seasonNumber": 3,
+  "episodeNumber": 9,
+  "title": "No Regrets",
+  "airDate": "2021-04-13",
+  "airDateUtc": "2021-04-13T07:00:00Z",
+  "lastSearchTime": "2023-08-09T13:57:07Z",
+  "runtime": 45,
+  "overview": "The remaining singles join the couples on final overnight dates.",
+  "hasFile": true,
+  "monitored": false,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/v4/episode/8338403/screencap/608d607f33a2a.jpg"
+   }
+  ],
+  "id": 32426
+ },
+ {
+  "seriesId": 283,
+  "tvdbId": 8338404,
+  "episodeFileId": 50949,
+  "seasonNumber": 3,
+  "episodeNumber": 10,
+  "title": "Final Bonfire (1)",
+  "airDate": "2021-04-20",
+  "airDateUtc": "2021-04-20T07:00:00Z",
+  "lastSearchTime": "2023-08-09T13:57:19Z",
+  "runtime": 45,
+  "overview": "The couples reunite at their final bonfire. Will they leave together, alone, or with someone new?",
+  "hasFile": true,
+  "monitored": false,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/v4/episode/8338404/screencap/608d5e138905a.jpg"
+   }
+  ],
+  "id": 32427
+ },
+ {
+  "seriesId": 283,
+  "tvdbId": 8389894,
+  "episodeFileId": 50953,
+  "seasonNumber": 3,
+  "episodeNumber": 11,
+  "title": "Final Bonfire (2)",
+  "airDate": "2021-04-27",
+  "airDateUtc": "2021-04-27T07:00:00Z",
+  "lastSearchTime": "2023-08-09T13:57:32Z",
+  "runtime": 45,
+  "overview": "The couples reunite at their final bonfire. Will they leave together, alone, or with someone new?",
+  "hasFile": true,
+  "monitored": false,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/v4/episode/8389894/screencap/608d5f0ae78a6.jpg"
+   }
+  ],
+  "id": 32428
+ },
+ {
+  "seriesId": 283,
+  "tvdbId": 8389895,
+  "episodeFileId": 50958,
+  "seasonNumber": 3,
+  "episodeNumber": 12,
+  "title": "The Reunion",
+  "airDate": "2021-04-27",
+  "airDateUtc": "2021-04-27T07:46:00Z",
+  "lastSearchTime": "2023-08-09T13:57:44Z",
+  "runtime": 45,
+  "finaleType": "season",
+  "hasFile": true,
+  "monitored": false,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/v4/episode/8389895/screencap/608d5f8c852bf.jpg"
+   }
+  ],
+  "id": 32429
+ },
+ {
+  "seriesId": 283,
+  "tvdbId": 9040081,
+  "episodeFileId": 50885,
+  "seasonNumber": 4,
+  "episodeNumber": 1,
+  "title": "Don't Tempt Me",
+  "airDate": "2022-03-16",
+  "airDateUtc": "2022-03-16T07:00:00Z",
+  "lastSearchTime": "2023-08-09T12:50:56Z",
+  "runtime": 40,
+  "overview": "Four new couples take a journey to Temptation Island to see if their relationships are meant to be.",
+  "hasFile": true,
+  "monitored": false,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/v4/episode/9040081/screencap/6236dbdae542f.jpg"
+   }
+  ],
+  "id": 32430
+ },
+ {
+  "seriesId": 283,
+  "tvdbId": 9069158,
+  "episodeFileId": 50889,
+  "seasonNumber": 4,
+  "episodeNumber": 2,
+  "title": "Out of Sight, Out of Mind",
+  "airDate": "2022-03-23",
+  "airDateUtc": "2022-03-23T07:00:00Z",
+  "lastSearchTime": "2023-08-09T12:51:08Z",
+  "runtime": 40,
+  "overview": "The singles move in and things get wild; the first bonfire results in painful wake-up calls.",
+  "hasFile": true,
+  "monitored": false,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/v4/episode/9069158/screencap/624552395de7f.jpg"
+   }
+  ],
+  "id": 32431
+ },
+ {
+  "seriesId": 283,
+  "tvdbId": 9069159,
+  "episodeFileId": 50896,
+  "seasonNumber": 4,
+  "episodeNumber": 3,
+  "title": "Taste of Independence",
+  "airDate": "2022-03-30",
+  "airDateUtc": "2022-03-30T07:00:00Z",
+  "lastSearchTime": "2023-08-09T12:51:21Z",
+  "runtime": 42,
+  "overview": "Some couples start to enjoy their newfound independence, while others remain stuck in the past.",
+  "hasFile": true,
+  "monitored": false,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/v4/episode/9069159/screencap/6248558530105.jpg"
+   }
+  ],
+  "id": 32432
+ },
+ {
+  "seriesId": 283,
+  "tvdbId": 9069160,
+  "episodeFileId": 50905,
+  "seasonNumber": 4,
+  "episodeNumber": 4,
+  "title": "Broken Promises",
+  "airDate": "2022-04-06",
+  "airDateUtc": "2022-04-06T07:00:00Z",
+  "lastSearchTime": "2023-08-09T12:51:33Z",
+  "runtime": 42,
+  "overview": "Tensions rise in the villas and lines get blurred at the \"Anything but Clothes\" party.",
+  "hasFile": true,
+  "monitored": false,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/v4/episode/9069160/screencap/625128e58c470.jpg"
+   }
+  ],
+  "id": 32433
+ },
+ {
+  "seriesId": 283,
+  "tvdbId": 9069161,
+  "episodeFileId": 50910,
+  "seasonNumber": 4,
+  "episodeNumber": 5,
+  "title": "Plot Twist",
+  "airDate": "2022-04-13",
+  "airDateUtc": "2022-04-13T07:00:00Z",
+  "lastSearchTime": "2023-08-09T12:51:45Z",
+  "runtime": 42,
+  "overview": "Mark delivers a plot twist at the eliminations, which leaves both villas shook.",
+  "hasFile": true,
+  "monitored": false,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/v4/episode/9069161/screencap/625d04c0133e1.jpg"
+   }
+  ],
+  "id": 32434
+ },
+ {
+  "seriesId": 283,
+  "tvdbId": 9069162,
+  "episodeFileId": 50917,
+  "seasonNumber": 4,
+  "episodeNumber": 6,
+  "title": "Cheers to New Beginnings",
+  "airDate": "2022-04-20",
+  "airDateUtc": "2022-04-20T07:00:00Z",
+  "lastSearchTime": "2023-08-09T12:51:58Z",
+  "runtime": 42,
+  "overview": "Emotions run high after the most dramatic bonfire yet; surprise guests arrive to shake things up.",
+  "hasFile": true,
+  "monitored": false,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/v4/episode/9069162/screencap/6262a7acce381.jpg"
+   }
+  ],
+  "id": 32435
+ },
+ {
+  "seriesId": 283,
+  "tvdbId": 9069163,
+  "episodeFileId": 50923,
+  "seasonNumber": 4,
+  "episodeNumber": 7,
+  "title": "Message Received",
+  "airDate": "2022-04-27",
+  "airDateUtc": "2022-04-27T07:00:00Z",
+  "lastSearchTime": "2023-08-09T12:52:11Z",
+  "runtime": 53,
+  "overview": "The couples send video messages to their partners as their connections intensify with the singles.",
+  "hasFile": true,
+  "monitored": false,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/v4/episode/9069163/screencap/626a7e3f2b391.jpg"
+   }
+  ],
+  "id": 32436
+ },
+ {
+  "seriesId": 283,
+  "tvdbId": 9136967,
+  "episodeFileId": 50931,
+  "seasonNumber": 4,
+  "episodeNumber": 8,
+  "title": "Where Are You Sleeping?",
+  "airDate": "2022-05-04",
+  "airDateUtc": "2022-05-04T07:00:00Z",
+  "lastSearchTime": "2023-08-09T12:52:23Z",
+  "runtime": 48,
+  "overview": "Reeling from their video messages, or lack thereof, the couples face new uncertainties.",
+  "hasFile": true,
+  "monitored": false,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/v4/episode/9136967/screencap/6275273b0887d.jpg"
+   }
+  ],
+  "id": 32437
+ },
+ {
+  "seriesId": 283,
+  "tvdbId": 9136968,
+  "episodeFileId": 50939,
+  "seasonNumber": 4,
+  "episodeNumber": 9,
+  "title": "Big Decisions",
+  "airDate": "2022-05-11",
+  "airDateUtc": "2022-05-11T07:00:00Z",
+  "lastSearchTime": "2023-08-09T12:52:36Z",
+  "runtime": 42,
+  "overview": "Couples go on their final overnight dates; old love strains under the weight of new prospects.",
+  "hasFile": true,
+  "monitored": false,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/v4/episode/9136968/screencap/6280ebeb097f8.jpg"
+   }
+  ],
+  "id": 32438
+ },
+ {
+  "seriesId": 283,
+  "tvdbId": 9136969,
+  "episodeFileId": 50946,
+  "seasonNumber": 4,
+  "episodeNumber": 10,
+  "title": "Final Bonfire (1)",
+  "airDate": "2022-05-18",
+  "airDateUtc": "2022-05-18T07:00:00Z",
+  "lastSearchTime": "2023-08-09T12:52:50Z",
+  "runtime": 42,
+  "hasFile": true,
+  "monitored": false,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/v4/episode/9136969/screencap/628624bfc5cf2.jpg"
+   }
+  ],
+  "id": 32439
+ },
+ {
+  "seriesId": 283,
+  "tvdbId": 9136970,
+  "episodeFileId": 50951,
+  "seasonNumber": 4,
+  "episodeNumber": 11,
+  "title": "Final Bonfire (2)",
+  "airDate": "2022-05-25",
+  "airDateUtc": "2022-05-25T07:00:00Z",
+  "lastSearchTime": "2023-08-09T12:53:02Z",
+  "runtime": 42,
+  "hasFile": true,
+  "monitored": false,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/v4/episode/9136970/screencap/6290e6d8d2262.jpg"
+   }
+  ],
+  "id": 32440
+ },
+ {
+  "seriesId": 283,
+  "tvdbId": 9136971,
+  "episodeFileId": 50955,
+  "seasonNumber": 4,
+  "episodeNumber": 12,
+  "title": "The Reunion",
+  "airDate": "2022-05-25",
+  "airDateUtc": "2022-05-25T07:46:00Z",
+  "lastSearchTime": "2023-08-09T12:53:16Z",
+  "runtime": 69,
+  "finaleType": "season",
+  "overview": "Following the dramatic final bonfires, emotions run high as the couples and singles reunite.",
+  "hasFile": true,
+  "monitored": false,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/v4/episode/9136971/screencap/6290e72e6ff1d.jpg"
+   }
+  ],
+  "id": 32441
+ },
+ {
+  "seriesId": 283,
+  "tvdbId": 9784261,
+  "episodeFileId": 50882,
+  "seasonNumber": 5,
+  "episodeNumber": 1,
+  "title": "Same Island, New Twists",
+  "airDate": "2023-06-14",
+  "airDateUtc": "2023-06-14T07:00:00Z",
+  "lastSearchTime": "2023-08-09T11:37:33Z",
+  "runtime": 41,
+  "overview": "In the season five premiere, four new couples face challenging situations that put their relationships to the test.",
+  "hasFile": true,
+  "monitored": false,
+  "unverifiedSceneNumbering": false,
+  "images": [],
+  "id": 32442
+ },
+ {
+  "seriesId": 283,
+  "tvdbId": 9854365,
+  "episodeFileId": 50888,
+  "seasonNumber": 5,
+  "episodeNumber": 2,
+  "title": "Tiki Lights and Freaky Nights",
+  "airDate": "2023-06-21",
+  "airDateUtc": "2023-06-21T07:00:00Z",
+  "lastSearchTime": "2023-08-09T11:37:45Z",
+  "runtime": 41,
+  "hasFile": true,
+  "monitored": false,
+  "unverifiedSceneNumbering": false,
+  "images": [],
+  "id": 32443
+ },
+ {
+  "seriesId": 283,
+  "tvdbId": 9859824,
+  "episodeFileId": 50895,
+  "seasonNumber": 5,
+  "episodeNumber": 3,
+  "title": "If There Were No Cameras \u2026",
+  "airDate": "2023-06-28",
+  "airDateUtc": "2023-06-28T07:00:00Z",
+  "lastSearchTime": "2023-08-09T11:37:57Z",
+  "runtime": 41,
+  "hasFile": true,
+  "monitored": false,
+  "unverifiedSceneNumbering": false,
+  "images": [],
+  "id": 32444
+ },
+ {
+  "seriesId": 283,
+  "tvdbId": 9859825,
+  "episodeFileId": 50903,
+  "seasonNumber": 5,
+  "episodeNumber": 4,
+  "title": "Marriage, Then What?",
+  "airDate": "2023-07-05",
+  "airDateUtc": "2023-07-05T07:00:00Z",
+  "lastSearchTime": "2023-08-09T11:38:09Z",
+  "runtime": 41,
+  "hasFile": true,
+  "monitored": false,
+  "unverifiedSceneNumbering": false,
+  "images": [],
+  "id": 32445
+ },
+ {
+  "seriesId": 283,
+  "tvdbId": 9895505,
+  "episodeFileId": 50909,
+  "seasonNumber": 5,
+  "episodeNumber": 5,
+  "title": "The Temptation Light",
+  "airDate": "2023-07-12",
+  "airDateUtc": "2023-07-12T07:00:00Z",
+  "lastSearchTime": "2023-08-09T11:38:21Z",
+  "runtime": 41,
+  "overview": "A new twist lights up both villas proving more than ever that the island is always watching.",
+  "hasFile": true,
+  "monitored": false,
+  "unverifiedSceneNumbering": false,
+  "images": [],
+  "id": 32519
+ },
+ {
+  "seriesId": 283,
+  "tvdbId": 9905411,
+  "episodeFileId": 50916,
+  "seasonNumber": 5,
+  "episodeNumber": 6,
+  "title": "The Island Is Always Watching",
+  "airDate": "2023-07-19",
+  "airDateUtc": "2023-07-19T07:00:00Z",
+  "lastSearchTime": "2023-08-09T11:38:36Z",
+  "runtime": 41,
+  "hasFile": true,
+  "monitored": false,
+  "unverifiedSceneNumbering": false,
+  "images": [],
+  "id": 32522
+ },
+ {
+  "seriesId": 283,
+  "tvdbId": 9905413,
+  "episodeFileId": 50925,
+  "seasonNumber": 5,
+  "episodeNumber": 7,
+  "title": "Message in a Box",
+  "airDate": "2023-07-26",
+  "airDateUtc": "2023-07-26T07:00:00Z",
+  "lastSearchTime": "2023-08-09T11:38:48Z",
+  "runtime": 41,
+  "hasFile": true,
+  "monitored": false,
+  "unverifiedSceneNumbering": false,
+  "images": [],
+  "id": 32523
+ },
+ {
+  "seriesId": 283,
+  "tvdbId": 9905416,
+  "episodeFileId": 50930,
+  "seasonNumber": 5,
+  "episodeNumber": 8,
+  "title": "Are You Serious, Hall?",
+  "airDate": "2023-08-02",
+  "airDateUtc": "2023-08-02T07:00:00Z",
+  "lastSearchTime": "2023-08-09T11:39:01Z",
+  "runtime": 46,
+  "hasFile": true,
+  "monitored": false,
+  "unverifiedSceneNumbering": false,
+  "images": [],
+  "id": 32524
+ },
+ {
+  "seriesId": 283,
+  "tvdbId": 9905418,
+  "episodeFileId": 50938,
+  "seasonNumber": 5,
+  "episodeNumber": 9,
+  "title": "Mile Under Club",
+  "airDate": "2023-08-09",
+  "airDateUtc": "2023-08-09T07:00:00Z",
+  "lastSearchTime": "2023-08-09T11:39:14Z",
+  "runtime": 41,
+  "hasFile": true,
+  "monitored": false,
+  "unverifiedSceneNumbering": false,
+  "images": [],
+  "id": 32525
+ },
+ {
+  "seriesId": 283,
+  "tvdbId": 9905420,
+  "episodeFileId": 50945,
+  "seasonNumber": 5,
+  "episodeNumber": 10,
+  "title": "Final Bonfire - Part 1",
+  "airDate": "2023-08-16",
+  "airDateUtc": "2023-08-16T07:00:00Z",
+  "lastSearchTime": "2023-08-09T11:39:27Z",
+  "runtime": 41,
+  "hasFile": true,
+  "monitored": false,
+  "unverifiedSceneNumbering": false,
+  "images": [],
+  "id": 32526
+ },
+ {
+  "seriesId": 283,
+  "tvdbId": 9905421,
+  "episodeFileId": 50950,
+  "seasonNumber": 5,
+  "episodeNumber": 11,
+  "title": "Final Bonfire - Part 2",
+  "airDate": "2023-08-23",
+  "airDateUtc": "2023-08-23T07:00:00Z",
+  "lastSearchTime": "2023-08-17T22:53:03Z",
+  "runtime": 41,
+  "hasFile": true,
+  "monitored": false,
+  "unverifiedSceneNumbering": false,
+  "images": [],
+  "id": 32527
+ },
+ {
+  "seriesId": 283,
+  "tvdbId": 9945696,
+  "episodeFileId": 50956,
+  "seasonNumber": 5,
+  "episodeNumber": 12,
+  "title": "Reunion",
+  "airDate": "2023-08-23",
+  "airDateUtc": "2023-08-23T07:46:00Z",
+  "lastSearchTime": "2023-08-08T23:22:22Z",
+  "runtime": 61,
+  "finaleType": "season",
+  "hasFile": true,
+  "monitored": false,
+  "unverifiedSceneNumbering": false,
+  "images": [],
+  "id": 32528
+ },
+ {
+  "seriesId": 283,
+  "tvdbId": 9964815,
+  "episodeFileId": 0,
+  "seasonNumber": 0,
+  "episodeNumber": 2,
+  "title": "Secrets Revealed",
+  "airDate": "2023-08-16",
+  "airDateUtc": "2023-08-16T07:00:00Z",
+  "runtime": 42,
+  "finaleType": "season",
+  "overview": "An hour of never-before-seen footage including striking bonfire moments, cast confessions and more.",
+  "hasFile": false,
+  "monitored": false,
+  "unverifiedSceneNumbering": false,
+  "images": [],
+  "id": 32642
+ },
+ {
+  "seriesId": 283,
+  "tvdbId": 10957463,
+  "episodeFileId": 50886,
+  "seasonNumber": 6,
+  "episodeNumber": 1,
+  "title": "Bring on the Temptation",
+  "airDate": "2025-03-12",
+  "airDateUtc": "2025-03-12T07:00:00Z",
+  "runtime": 53,
+  "overview": "The couples meet the swimsuit-clad singles they'll be living with for three weeks. When each partner chooses one to date first, paradise turns tense.",
+  "hasFile": true,
+  "monitored": false,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/v4/episode/10957463/screencap/691e90727e9d2.jpg"
+   }
+  ],
+  "id": 40318
+ },
+ {
+  "seriesId": 283,
+  "tvdbId": 11020876,
+  "episodeFileId": 50890,
+  "seasonNumber": 6,
+  "episodeNumber": 2,
+  "title": "Testing the Waters",
+  "airDate": "2025-03-12",
+  "airDateUtc": "2025-03-12T07:00:00Z",
+  "lastSearchTime": "2025-03-12T20:16:08Z",
+  "runtime": 56,
+  "overview": "As the tempters get to know their new housemates, a boozy lingerie party for the men and poolside lap-dancing for the women help break the ice.",
+  "hasFile": true,
+  "monitored": false,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/v4/episode/11020876/screencap/691e9109c0d84.jpg"
+   }
+  ],
+  "id": 40705
+ },
+ {
+  "seriesId": 283,
+  "tvdbId": 11020877,
+  "episodeFileId": 50898,
+  "seasonNumber": 6,
+  "episodeNumber": 3,
+  "title": "Playing with Fire",
+  "airDate": "2025-03-12",
+  "airDateUtc": "2025-03-12T07:00:00Z",
+  "lastSearchTime": "2025-03-12T20:16:33Z",
+  "runtime": 56,
+  "overview": "Emotions boil over when the women see their significant others getting affectionate with the tempters and the men learn what's said behind their backs.",
+  "hasFile": true,
+  "monitored": false,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/v4/episode/11020877/screencap/691e913dd184c.jpg"
+   }
+  ],
+  "id": 40706
+ },
+ {
+  "seriesId": 283,
+  "tvdbId": 11020896,
+  "episodeFileId": 50902,
+  "seasonNumber": 6,
+  "episodeNumber": 4,
+  "title": "Getting Steamy",
+  "airDate": "2025-03-12",
+  "airDateUtc": "2025-03-12T07:00:00Z",
+  "lastSearchTime": "2025-03-12T20:16:58Z",
+  "runtime": 58,
+  "overview": "Mark gives the group a tough assignment. As new couples connect, boundaries are crossed and bonfire night delivers some harsh realities.",
+  "hasFile": true,
+  "monitored": false,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/v4/episode/11020896/screencap/691e917c42b9b.jpg"
+   }
+  ],
+  "id": 40707
+ },
+ {
+  "seriesId": 283,
+  "tvdbId": 11020897,
+  "episodeFileId": 50911,
+  "seasonNumber": 6,
+  "episodeNumber": 5,
+  "title": "Temptation Haven",
+  "airDate": "2025-03-12",
+  "airDateUtc": "2025-03-12T07:00:00Z",
+  "lastSearchTime": "2025-03-12T20:17:22Z",
+  "runtime": 58,
+  "overview": "The Temptation Haven tents open \u2014 and they're a popular destination because no cameras are allowed. One of the women makes a major announcement.",
+  "hasFile": true,
+  "monitored": false,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/v4/episode/11020897/screencap/691e91c1889f1.jpg"
+   }
+  ],
+  "id": 40708
+ },
+ {
+  "seriesId": 283,
+  "tvdbId": 11020880,
+  "episodeFileId": 50919,
+  "seasonNumber": 6,
+  "episodeNumber": 6,
+  "title": "Guessing Games",
+  "airDate": "2025-03-12",
+  "airDateUtc": "2025-03-12T07:00:00Z",
+  "lastSearchTime": "2025-03-12T20:17:47Z",
+  "runtime": 51,
+  "overview": "The mood shifts in the women's villa and a familiar face helps lift spirits. Bonfire night turns out to be a humbling experience for several men.",
+  "hasFile": true,
+  "monitored": false,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/v4/episode/11020880/screencap/691e922185c3a.jpg"
+   }
+  ],
+  "id": 40709
+ },
+ {
+  "seriesId": 283,
+  "tvdbId": 11020899,
+  "episodeFileId": 50927,
+  "seasonNumber": 6,
+  "episodeNumber": 7,
+  "title": "Mixed Messages",
+  "airDate": "2025-03-12",
+  "airDateUtc": "2025-03-12T07:00:00Z",
+  "lastSearchTime": "2025-03-12T20:18:11Z",
+  "runtime": 53,
+  "overview": "A video sends shock waves across the island. The men and women must decide if they'll take Mark's offer. Some of the tempters are sent home.",
+  "hasFile": true,
+  "monitored": false,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/v4/episode/11020899/screencap/691e929e9c141.jpg"
+   }
+  ],
+  "id": 40710
+ },
+ {
+  "seriesId": 283,
+  "tvdbId": 11020900,
+  "episodeFileId": 50932,
+  "seasonNumber": 6,
+  "episodeNumber": 8,
+  "title": "Trust the Process",
+  "airDate": "2025-03-12",
+  "airDateUtc": "2025-03-12T07:00:00Z",
+  "lastSearchTime": "2025-03-12T20:18:36Z",
+  "runtime": 55,
+  "overview": "Mark meets with the participants to look at candid footage and review lessons learned before their final overnight dates.",
+  "hasFile": true,
+  "monitored": false,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/v4/episode/11020900/screencap/691e931aafa67.jpg"
+   }
+  ],
+  "id": 40711
+ },
+ {
+  "seriesId": 283,
+  "tvdbId": 11020901,
+  "episodeFileId": 50940,
+  "seasonNumber": 6,
+  "episodeNumber": 9,
+  "title": "Beginning of the End",
+  "airDate": "2025-03-12",
+  "airDateUtc": "2025-03-12T07:00:00Z",
+  "lastSearchTime": "2025-03-12T20:19:01Z",
+  "runtime": 54,
+  "overview": "Tears, hugs and goodbyes fill the villas as the remaining tempters are sent home. The new and old couples prepare for the final bonfire.",
+  "hasFile": true,
+  "monitored": false,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/v4/episode/11020901/screencap/691e9353d4b9e.jpg"
+   }
+  ],
+  "id": 40712
+ },
+ {
+  "seriesId": 283,
+  "tvdbId": 11020885,
+  "episodeFileId": 50944,
+  "seasonNumber": 6,
+  "episodeNumber": 10,
+  "title": "The Final Bonfire",
+  "airDate": "2025-03-12",
+  "airDateUtc": "2025-03-12T07:00:00Z",
+  "lastSearchTime": "2025-03-12T20:19:29Z",
+  "runtime": 67,
+  "finaleType": "season",
+  "overview": "Mark moderates a tense and emotional reunion between the men and women. Will they decide to go home together, separate or leave with their new love?",
+  "hasFile": true,
+  "monitored": false,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/v4/episode/11020885/screencap/691e93a5770e0.jpg"
+   }
+  ],
+  "id": 40713
+ },
+ {
+  "seriesId": 283,
+  "tvdbId": 11320421,
+  "episodeFileId": 50881,
+  "seasonNumber": 7,
+  "episodeNumber": 1,
+  "title": "Temptation's Knocking",
+  "airDate": "2026-04-10",
+  "airDateUtc": "2026-04-10T07:00:00Z",
+  "lastSearchTime": "2026-04-10T18:00:18Z",
+  "runtime": 61,
+  "overview": "Eager to prove their faithfulness, the couples arrive in paradise \u2014 and meet the sexy singles they'll be living with for the next three weeks.",
+  "hasFile": true,
+  "monitored": false,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/v4/episode/11320421/screencap/69fb045b120fb.jpg"
+   }
+  ],
+  "id": 46985
+ },
+ {
+  "seriesId": 283,
+  "tvdbId": 11320422,
+  "episodeFileId": 50891,
+  "seasonNumber": 7,
+  "episodeNumber": 2,
+  "title": "Rip the Band-Aid Off",
+  "airDate": "2026-04-10",
+  "airDateUtc": "2026-04-10T07:00:00Z",
+  "lastSearchTime": "2026-04-10T17:59:52Z",
+  "runtime": 56,
+  "overview": "Tension and temptation sizzle during first dates. A breakdown at a party sparks a major breakthrough. The women bravely weather their first bonfire.",
+  "hasFile": true,
+  "monitored": false,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/v4/episode/11320422/screencap/69fb047031411.jpg"
+   }
+  ],
+  "id": 46986
+ },
+ {
+  "seriesId": 283,
+  "tvdbId": 11320423,
+  "episodeFileId": 50897,
+  "seasonNumber": 7,
+  "episodeNumber": 3,
+  "title": "Catching Feelings",
+  "airDate": "2026-04-10",
+  "airDateUtc": "2026-04-10T07:00:00Z",
+  "runtime": 57,
+  "overview": "Mark pushes the men to sit with their feelings. Revelations from the bonfire leave some rattled and others renewed before their double dates.",
+  "hasFile": true,
+  "monitored": false,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/v4/episode/11320423/screencap/69fb0484b7aa9.jpg"
+   }
+  ],
+  "id": 46987
+ },
+ {
+  "seriesId": 283,
+  "tvdbId": 11320424,
+  "episodeFileId": 50904,
+  "seasonNumber": 7,
+  "episodeNumber": 4,
+  "title": "Is This Real Life?",
+  "airDate": "2026-04-10",
+  "airDateUtc": "2026-04-10T07:00:00Z",
+  "runtime": 59,
+  "overview": "The girls and guys hit the island for a night of partying. One participant questions everything after the bonfire reveals what went down in the villa.",
+  "hasFile": true,
+  "monitored": false,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/v4/episode/11320424/screencap/69fb0499f41cd.jpg"
+   }
+  ],
+  "id": 46988
+ },
+ {
+  "seriesId": 283,
+  "tvdbId": 11320426,
+  "episodeFileId": 50912,
+  "seasonNumber": 7,
+  "episodeNumber": 5,
+  "title": "Heated Rivalry",
+  "airDate": "2026-04-10",
+  "airDateUtc": "2026-04-10T07:00:00Z",
+  "runtime": 58,
+  "overview": "After a major betrayal, bonding and debauchery ensue at the villas. The Temptation Haven opens, a perfect place to quench thirst \u2014 and get vengeance.",
+  "hasFile": true,
+  "monitored": false,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/v4/episode/11320426/screencap/69fb04bf11390.jpg"
+   }
+  ],
+  "id": 46989
+ },
+ {
+  "seriesId": 283,
+  "tvdbId": 11320427,
+  "episodeFileId": 50918,
+  "seasonNumber": 7,
+  "episodeNumber": 6,
+  "title": "Message Received",
+  "airDate": "2026-04-10",
+  "airDateUtc": "2026-04-10T07:00:00Z",
+  "runtime": 57,
+  "overview": "At the third bonfire, everyone gets a choice: watch a second clip or decide they've seen enough? Later, video messages provide clarity and closure.",
+  "hasFile": true,
+  "monitored": false,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/v4/episode/11320427/screencap/69fb04d1ebab6.jpg"
+   }
+  ],
+  "id": 46990
+ },
+ {
+  "seriesId": 283,
+  "tvdbId": 11320428,
+  "episodeFileId": 50926,
+  "seasonNumber": 7,
+  "episodeNumber": 7,
+  "title": "Villa Swap",
+  "airDate": "2026-04-10",
+  "airDateUtc": "2026-04-10T07:00:00Z",
+  "runtime": 57,
+  "overview": "A half-hearted olive branch is met with silence. In a surprising twist, the men and women visit the opposite villas before their final dates.",
+  "hasFile": true,
+  "monitored": false,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/v4/episode/11320428/screencap/69fb04ebc8db5.jpg"
+   }
+  ],
+  "id": 46991
+ },
+ {
+  "seriesId": 283,
+  "tvdbId": 11320429,
+  "episodeFileId": 50933,
+  "seasonNumber": 7,
+  "episodeNumber": 8,
+  "title": "No Turning Back",
+  "airDate": "2026-04-10",
+  "airDateUtc": "2026-04-10T07:00:00Z",
+  "runtime": 48,
+  "overview": "Hearts sink and self-love soars as the final clips roll. The girls and guys celebrate the singles' last night on the island with flirty festivities.",
+  "hasFile": true,
+  "monitored": false,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/v4/episode/11320429/screencap/69fb050f1bf82.jpg"
+   }
+  ],
+  "id": 46992
+ },
+ {
+  "seriesId": 283,
+  "tvdbId": 11320430,
+  "episodeFileId": 50937,
+  "seasonNumber": 7,
+  "episodeNumber": 9,
+  "title": "The Final Bonfire",
+  "airDate": "2026-04-10",
+  "airDateUtc": "2026-04-10T07:00:00Z",
+  "runtime": 65,
+  "finaleType": "season",
+  "overview": "The final bonfire looms. The original couples decide what their future looks like: Will they leave the island together, alone \u2014 or with someone new?",
+  "hasFile": true,
+  "monitored": false,
+  "unverifiedSceneNumbering": false,
+  "images": [
+   {
+    "coverType": "screenshot",
+    "remoteUrl": "https://artworks.thetvdb.com/banners/v4/episode/11320430/screencap/69fb052add3e6.jpg"
+   }
+  ],
+  "id": 46993
+ }
+]

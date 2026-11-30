@@ -1,0 +1,303 @@
+"""Filling placeholder titles, empty summaries and missing thumbnails from TMDB, by air date.
+
+Two passes (design decision 5):
+
+Pass 1, candidates. For every Sonarr episode (not only the gaps, so the checks
+have evidence), look for the one TMDB episode of the same kind (regular or
+special) that aired the same day. Both dates must be unique within the show
+for that kind. With no same-day episode, one day either side is allowed when
+exactly one TMDB episode is in that window and it isn't another episode's
+same-day match. A TMDB episode claimed by two Sonarr episodes is dropped.
+
+Pass 2, season checks. A season is trusted when, among candidates where both
+sides have real titles, at least 3 can be compared and 90% agree (title check);
+or, when fewer than 3 can be compared, at least 3 candidates exist and 90% share
+one numbering offset (pattern check). Untrusted seasons get no fills.
+
+Pass 3, neighbours. Each fill must also agree with its nearest neighbours: the
+episodes around it must have date matches with the same numbering offset, and
+the nearest two with real titles on each side must agree. A season-wide 90% can
+hide a short shifted stretch (Dateline: Secrets Uncovered season 9 on real data).
+
+Specials (season 0) are never filled: on real data their dates disagree between
+the two databases too often.
+
+The air date never decides numbering or which file is which episode; it only
+decides where missing text and pictures may come from.
+"""
+from __future__ import annotations
+
+from collections import Counter, defaultdict
+from dataclasses import dataclass, field
+from datetime import date, timedelta
+
+from .titles import is_placeholder, same_title
+
+MIN_COMPARED = 3
+MIN_AGREEMENT = 0.9
+TMDB_IMAGE = "https://image.tmdb.org/t/p/original"
+
+
+@dataclass
+class Candidate:
+    sonarr_id: int
+    season: int
+    episode: int
+    tmdb_season: int
+    tmdb_episode: int
+    tmdb_id: int
+    date: str  # the Sonarr air date
+    tmdb_date: str
+    how: str  # "same day" or "one day off"
+    tmdb_title: str
+    tmdb_summary: str
+    tmdb_still: str | None
+
+
+@dataclass
+class SeasonVerdict:
+    season: int
+    trusted: bool
+    check: str  # "title", "pattern" or "none"
+    compared: int = 0
+    agreed: int = 0
+    candidates: int = 0
+    share: float | None = None  # agreement or pattern share
+    reason: str = ""
+
+
+@dataclass
+class Fill:
+    sonarr_id: int
+    season: int
+    episode: int
+    title: str | None = None
+    summary: str | None = None
+    thumb: str | None = None
+    evidence: Candidate | None = None
+
+
+@dataclass
+class MatchResult:
+    fills: dict[int, Fill] = field(default_factory=dict)  # by Sonarr episode id
+    seasons: dict[int, SeasonVerdict] = field(default_factory=dict)
+    candidates: dict[int, Candidate] = field(default_factory=dict)
+    unmatched: dict[int, str] = field(default_factory=dict)  # Sonarr id -> why (gaps only)
+
+
+def _kind(season_number: int) -> str:
+    return "special" if season_number == 0 else "regular"
+
+
+def _tmdb_episodes(tmdb_seasons: dict) -> list[dict]:
+    out = []
+    for season in (tmdb_seasons or {}).values():
+        for ep in (season or {}).get("episodes") or []:
+            if isinstance(ep, dict) and ep.get("air_date") and ep.get("id") is not None:
+                out.append(ep)
+    return out
+
+
+def _day(text: str, delta: int) -> str:
+    return (date.fromisoformat(text) + timedelta(days=delta)).isoformat()
+
+
+def _needs(ep: dict) -> bool:
+    return is_placeholder(ep.get("title")) or not (ep.get("overview") or "").strip() or not _has_thumb(ep)
+
+
+def _has_thumb(ep: dict) -> bool:
+    return any(i.get("coverType") == "screenshot" and i.get("remoteUrl") for i in ep.get("images") or [])
+
+
+def find_candidates(sonarr_episodes: list[dict], tmdb_seasons: dict) -> tuple[dict[int, Candidate], dict[int, str]]:
+    """Pass 1. Returns (candidates by Sonarr id, reasons for Sonarr episodes with no candidate)."""
+    tmdb_by_day: dict[tuple[str, str], list[dict]] = defaultdict(list)
+    for ep in _tmdb_episodes(tmdb_seasons):
+        tmdb_by_day[(_kind(ep.get("season_number") or 0), ep["air_date"])].append(ep)
+
+    sonarr_days = Counter(
+        (_kind(e["seasonNumber"]), e["airDate"]) for e in sonarr_episodes if e.get("airDate")
+    )
+
+    found: dict[int, tuple[dict, dict, str]] = {}
+    why: dict[int, str] = {}
+    for ep in sonarr_episodes:
+        day = ep.get("airDate")
+        if not day:
+            why[ep["id"]] = "no air date in Sonarr"
+            continue
+        kind = _kind(ep["seasonNumber"])
+        if sonarr_days[(kind, day)] > 1:
+            why[ep["id"]] = f"{sonarr_days[(kind, day)]} Sonarr {kind} episodes on {day}"
+            continue
+        same = tmdb_by_day.get((kind, day), [])
+        if len(same) == 1:
+            found[ep["id"]] = (ep, same[0], "same day")
+            continue
+        if len(same) > 1:
+            why[ep["id"]] = f"{len(same)} TMDB {kind} episodes on {day}"
+            continue
+        near = tmdb_by_day.get((kind, _day(day, -1)), []) + tmdb_by_day.get((kind, _day(day, 1)), [])
+        if len(near) == 1 and not sonarr_days[(kind, near[0]["air_date"])]:
+            found[ep["id"]] = (ep, near[0], "one day off")
+        elif near:
+            why[ep["id"]] = f"{len(near)} TMDB {kind} episodes within a day of {day}, or taken"
+        else:
+            why[ep["id"]] = f"no TMDB {kind} episode within a day of {day}"
+
+    # One-to-one: a TMDB episode claimed twice is given to neither.
+    claims = Counter(t["id"] for _, t, _ in found.values())
+    candidates: dict[int, Candidate] = {}
+    for sid, (ep, tm, how) in found.items():
+        if claims[tm["id"]] > 1:
+            why[sid] = "the same TMDB episode fits more than one Sonarr episode"
+            continue
+        still = tm.get("still_path")
+        candidates[sid] = Candidate(
+            sonarr_id=sid,
+            season=ep["seasonNumber"],
+            episode=ep["episodeNumber"],
+            tmdb_season=tm.get("season_number") or 0,
+            tmdb_episode=tm.get("episode_number") or 0,
+            tmdb_id=tm["id"],
+            date=ep["airDate"],
+            tmdb_date=tm["air_date"],
+            how=how,
+            tmdb_title=(tm.get("name") or "").strip(),
+            tmdb_summary=(tm.get("overview") or "").strip(),
+            tmdb_still=(TMDB_IMAGE + still) if still else None,
+        )
+    return candidates, why
+
+
+def check_seasons(sonarr_episodes: list[dict], candidates: dict[int, Candidate]) -> dict[int, SeasonVerdict]:
+    """Pass 2."""
+    by_id = {e["id"]: e for e in sonarr_episodes}
+    per_season: dict[int, list[Candidate]] = defaultdict(list)
+    for c in candidates.values():
+        per_season[c.season].append(c)
+    seasons = sorted({e["seasonNumber"] for e in sonarr_episodes})
+
+    verdicts = {}
+    for season in seasons:
+        cands = per_season.get(season, [])
+        if season == 0:
+            # Tested on real data: specials' dates disagree between the two databases
+            # too often (Top Gear "Best of (2)" dated like TMDB's "Best of (1)").
+            verdicts[0] = SeasonVerdict(
+                0, False, "none", candidates=len(cands),
+                reason="specials are never filled from TMDB (their dates are too unreliable)",
+            )
+            continue
+        comparable = [
+            c for c in cands
+            if not is_placeholder(by_id[c.sonarr_id].get("title")) and not is_placeholder(c.tmdb_title)
+        ]
+        if len(comparable) >= MIN_COMPARED:
+            agreed = sum(same_title(by_id[c.sonarr_id]["title"], c.tmdb_title) for c in comparable)
+            share = agreed / len(comparable)
+            ok = share >= MIN_AGREEMENT
+            verdicts[season] = SeasonVerdict(
+                season, ok, "title", compared=len(comparable), agreed=agreed, candidates=len(cands), share=share,
+                reason=f"{agreed} of {len(comparable)} known titles agree ({share:.0%})"
+                + ("" if ok else f", below {MIN_AGREEMENT:.0%}"),
+            )
+        elif len(cands) >= MIN_COMPARED:
+            offsets = Counter((c.tmdb_season - c.season, c.tmdb_episode - c.episode) for c in cands)
+            (best, n), = offsets.most_common(1)
+            share = n / len(cands)
+            ok = share >= MIN_AGREEMENT
+            verdicts[season] = SeasonVerdict(
+                season, ok, "pattern", compared=len(comparable), candidates=len(cands), share=share,
+                reason=f"{n} of {len(cands)} date matches follow one numbering pattern ({share:.0%})"
+                + ("" if ok else f", below {MIN_AGREEMENT:.0%}"),
+            )
+        else:
+            verdicts[season] = SeasonVerdict(
+                season, False, "none", compared=len(comparable), candidates=len(cands),
+                reason=f"only {len(cands)} date matches, too few to check",
+            )
+    return verdicts
+
+
+NEIGHBOURS = 2  # known neighbours checked on each side of a fill
+
+
+def _offset(c: Candidate) -> tuple[int, int]:
+    return (c.tmdb_season - c.season, c.tmdb_episode - c.episode)
+
+
+def neighbour_check(
+    season_eps: list[dict], index: int, candidates: dict[int, Candidate], by_title_check: bool
+) -> str | None:
+    """Pass 3, for one episode about to be filled. Returns None if it passes, else the reason.
+
+    Walking outward on each side within the Sonarr season, every episode passed
+    must have a date match with the same numbering offset, and the first
+    NEIGHBOURS episodes with real titles on both sides must agree. This catches
+    a local shift (Dateline season 9) that a season-wide 90% can hide. In a
+    season trusted by its titles, at least one agreeing neighbour must be found.
+    """
+    me = candidates[season_eps[index]["id"]]
+    seen = 0
+    for step in (-1, 1):
+        j, found = index + step, 0
+        while 0 <= j < len(season_eps) and found < NEIGHBOURS:
+            nb = season_eps[j]
+            c = candidates.get(nb["id"])
+            label = f"S{nb['seasonNumber']:02d}E{nb['episodeNumber']:02d}"
+            if c is None:
+                return f"neighbour {label} has no date match"
+            if _offset(c) != _offset(me):
+                return f"neighbour {label} follows a different numbering pattern"
+            if not is_placeholder(nb.get("title")) and not is_placeholder(c.tmdb_title):
+                if not same_title(nb["title"], c.tmdb_title):
+                    return f"neighbour {label}'s title disagrees ({nb['title']!r} vs {c.tmdb_title!r})"
+                found += 1
+            j += step
+        seen += found
+    if by_title_check and not seen:
+        return "no neighbour with a known title to confirm it"
+    return None
+
+
+def match(sonarr_episodes: list[dict], tmdb_seasons: dict) -> MatchResult:
+    """Run all three passes and decide the fills for one show."""
+    candidates, why = find_candidates(sonarr_episodes, tmdb_seasons)
+    verdicts = check_seasons(sonarr_episodes, candidates)
+    result = MatchResult(seasons=verdicts, candidates=candidates)
+    ordered = sorted(sonarr_episodes, key=lambda e: (e["seasonNumber"], e["episodeNumber"]))
+    by_season: dict[int, list[dict]] = defaultdict(list)
+    for ep in ordered:
+        by_season[ep["seasonNumber"]].append(ep)
+    position = {ep["id"]: i for eps in by_season.values() for i, ep in enumerate(eps)}
+    for ep in ordered:
+        if not _needs(ep):
+            continue
+        cand = candidates.get(ep["id"])
+        if cand is None:
+            result.unmatched[ep["id"]] = why.get(ep["id"], "no match")
+            continue
+        verdict = verdicts[ep["seasonNumber"]]
+        if not verdict.trusted:
+            result.unmatched[ep["id"]] = f"season {ep['seasonNumber']} not trusted: {verdict.reason}"
+            continue
+        problem = neighbour_check(
+            by_season[ep["seasonNumber"]], position[ep["id"]], candidates, verdict.check == "title"
+        )
+        if problem:
+            result.unmatched[ep["id"]] = problem
+            continue
+        fill = Fill(ep["id"], ep["seasonNumber"], ep["episodeNumber"], evidence=cand)
+        if is_placeholder(ep.get("title")) and not is_placeholder(cand.tmdb_title):
+            fill.title = cand.tmdb_title
+        if not (ep.get("overview") or "").strip() and cand.tmdb_summary:
+            fill.summary = cand.tmdb_summary
+        if not _has_thumb(ep) and cand.tmdb_still:
+            fill.thumb = cand.tmdb_still
+        if fill.title or fill.summary or fill.thumb:
+            result.fills[ep["id"]] = fill
+        else:
+            result.unmatched[ep["id"]] = "TMDB has nothing better for this episode"
+    return result

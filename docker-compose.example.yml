@@ -1,0 +1,20 @@
+# Copy this to docker-compose.yml and fill in your own values (or put them in a .env file next to it).
+services:
+  episodarr:
+    image: episodarr:local    # built from this folder: docker compose build
+    build: .
+    container_name: episodarr
+    restart: unless-stopped
+    ports:
+      - "8790:8790"
+    environment:
+      SONARR_URL: ${SONARR_URL:?set SONARR_URL, for example http://192.168.1.50:8989}
+      SONARR_API_KEY: ${SONARR_API_KEY:?set SONARR_API_KEY (Sonarr > Settings > General > API Key)}
+      TMDB_API_KEY: ${TMDB_API_KEY:-}    # optional: fills missing titles, summaries and pictures
+      LOG_LEVEL: info
+    volumes:
+      - ./data:/data                     # the TMDB cache file
+    # If Sonarr runs on the same machine outside this compose file, this lets
+    # SONARR_URL=http://host.docker.internal:8989 reach it.
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
