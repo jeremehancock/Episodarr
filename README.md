@@ -210,6 +210,35 @@ Options:
 - `--from /data/posters/<library>/<date-time>`: use an older save instead of the newest.
 - `--dry-run`: works with every action and changes nothing.
 
+### Your saved posters: how long to keep them
+
+Each `save` makes a new folder inside Episodarr's data volume (`episodarr-data`), named by date and time. It
+holds a copy of every show and season poster in the library, typically 100 to 500 KB each: a library of 400
+shows and 1,400 seasons came to about 800 MB.
+
+- **Keep the save for a while after switching.** It is your way back: if you switch the library back to its old
+  agent, some posters are lost again, and `restore` with the same save puts them back. A couple of weeks is
+  usually enough to be sure you're staying.
+- **A save is a snapshot of the moment you made it.** Posters you change after the switch aren't in it, and
+  `restore` puts back the saved picture wherever the current one differs, so an old save would undo your newer
+  choices. Run `restore --dry-run` first and read the list. Before any later switch, make a fresh save rather
+  than using an old one.
+- **Delete it once you're sure.** List your saves (use your library's folder name, as in step 2):
+  ```
+  docker exec episodarr ls /data/posters/tv-shows
+  ```
+  Delete one save by its folder name:
+  ```
+  docker exec episodarr rm -r /data/posters/tv-shows/<date-time>
+  ```
+  Or delete every save at once:
+  ```
+  docker exec episodarr sh -c 'rm -r /data/posters/*'
+  ```
+  Episodarr itself never needs them; they're only for the poster keeper.
+- Removing Episodarr's data volume (for example `docker compose down -v`) deletes the saves too, along with the
+  TMDB cache.
+
 ## How it handles odd cases
 
 - **Episodes TMDB doesn't have** (for example Arrested Development's "Season 4 Remix" specials): shown normally,
