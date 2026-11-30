@@ -105,34 +105,6 @@ Watchtower) work too.
 To build the image yourself instead, clone this repository, copy `docker-compose.example.yml` to
 `docker-compose.yml` and `.env.example` to `.env`, fill in `.env`, and run `docker compose up -d --build`.
 
-**Installed before version 0.2.0?** Early installs kept their data in a Docker volume called `episodarr-data`
-instead of a `data` folder. To move it into the folder (your TMDB cache and poster saves come along), in the
-folder with your `docker-compose.yml`:
-
-1. Stop Episodarr:
-   ```
-   docker compose down
-   ```
-2. Find the volume's full name (it starts with your folder's name, for example `episodarr_episodarr-data`):
-   ```
-   docker volume ls
-   ```
-3. Copy its contents into a `data` folder (replace the volume name with yours):
-   ```
-   docker run --rm --entrypoint cp -v episodarr_episodarr-data:/from -v "$PWD/data":/to bozodev/episodarr:latest -a /from/. /to/
-   ```
-4. Change `docker-compose.yml` to match the one in Setup: the `PUID` and `PGID` lines, `- ./data:/data` under
-   `volumes:`, and no `volumes:` section at the bottom.
-5. Start the new version:
-   ```
-   docker compose pull
-   docker compose up -d
-   ```
-6. Check `/health` says `"status": "ok"` and your saves are in `data/posters`. Then remove the old volume:
-   ```
-   docker volume rm episodarr_episodarr-data
-   ```
-
 ## Settings
 
 | Setting | Needed | What it is |
