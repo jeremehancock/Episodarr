@@ -190,15 +190,34 @@ def test_start_up_refuses_missing_key(capsys):
     assert "SONARR_API_KEY is not set" in capsys.readouterr().err
 
 
-def test_check_command(monkeypatch, capsys):
+def test_check_command(monkeypatch, capsys, tmp_path):
     from episodarr.__main__ import main
     monkeypatch.delenv("SONARR_URL", raising=False)
     monkeypatch.delenv("SONARR_API_KEY", raising=False)
+    monkeypatch.setenv("CACHE_DIR", str(tmp_path / "data"))
     assert main(["episodarr", "check"]) == 1
     assert "SONARR_URL is not set" in capsys.readouterr().err
     monkeypatch.setenv("SONARR_URL", "http://x:8989")
     monkeypatch.setenv("SONARR_API_KEY", "k")
     assert main(["episodarr", "check"]) == 0
+    assert list((tmp_path / "data").iterdir()) == []  # its write test leaves nothing behind
+
+
+def test_check_refuses_a_data_folder_it_cannot_write(monkeypatch, capsys, tmp_path):
+    """A fresh install whose data folder Docker created owned by root."""
+    from episodarr.__main__ import main
+    locked = tmp_path / "data"
+    locked.mkdir()
+    locked.chmod(0o555)
+    monkeypatch.setenv("SONARR_URL", "http://x:8989")
+    monkeypatch.setenv("SONARR_API_KEY", "k")
+    monkeypatch.setenv("CACHE_DIR", str(locked))
+    try:
+        assert main(["episodarr", "check"]) == 1
+    finally:
+        locked.chmod(0o755)
+    err = capsys.readouterr().err
+    assert "can't write to its data folder" in err and "episodarr-data:/data" in err
 
 
 def test_season_images_offer_tmdb_posters_after_thetvdb(env):

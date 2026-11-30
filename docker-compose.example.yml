@@ -13,8 +13,11 @@ services:
       TMDB_API_KEY: ${TMDB_API_KEY:-}    # optional: fills missing titles, summaries and pictures
       LOG_LEVEL: info
     volumes:
-      - ./data:/data                     # the TMDB cache file
+      - episodarr-data:/data             # TMDB cache and saved posters (Docker creates it with the right owner)
     # If Sonarr runs on the same machine outside this compose file, this lets
     # SONARR_URL=http://host.docker.internal:8989 reach it.
     extra_hosts:
       - "host.docker.internal:host-gateway"
+
+volumes:
+  episodarr-data:

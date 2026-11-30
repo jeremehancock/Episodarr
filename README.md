@@ -131,8 +131,9 @@ for that run only; they aren't stored anywhere.
    ```
    Use your library's name. If Plex runs on another machine, use its address, for example
    `PLEX_URL=http://192.168.1.50:32400`. `-e PLEX_TOKEN` with no value passes the token you typed in step 1.
-   The pictures and a list (`posters.json`) go to `data/posters/<library>/<date-time>/` next to your
-   `docker-compose.yml`.
+   The pictures and a list (`posters.json`) are kept in Episodarr's data volume, in
+   `/data/posters/<library>/<date-time>/` inside the container. To see your saves:
+   `docker exec episodarr ls /data/posters/tv-shows` (the library name in lower case, with `-` for spaces).
 3. Switch the library's agent in Plex and let the refresh finish.
 4. See what would be put back, then do it:
    ```
@@ -153,8 +154,7 @@ that the same way.
 Options:
 
 - `--all`: also put back posters you never chose by hand, so the library looks exactly as it did before.
-- `--from data/posters/...`: use an older save instead of the newest (give the path inside the container,
-  `/data/posters/<library>/<date-time>`).
+- `--from /data/posters/<library>/<date-time>`: use an older save instead of the newest.
 - `--dry-run`: works with every action and changes nothing.
 
 ## How it handles odd cases
