@@ -1,5 +1,5 @@
 ---
-name: "Ship"
+name: "Shipit"
 description: Carry an Episodarr change from built to released - commit, push dev, :dev check, VERSION, archive, PR, resync - without skipping a step
 allowed-tools: Bash(git:*), Bash(gh:*), Bash(openspec:*), Bash(.venv/bin/python:*), Bash(docker:*), Bash(curl:*), Read, Edit, Grep, Glob
 category: Workflow
@@ -10,7 +10,7 @@ Carry a change the rest of the way: commit, push `dev`, have the owner check the
 `VERSION`, archive the OpenSpec change, open the pull request to `main`, and resync `dev` after it is
 merged.
 
-Run `/ship` at any point: it works out where things stand and does the next right thing. Run it again
+Run `/shipit` at any point: it works out where things stand and does the next right thing. Run it again
 later and it picks up where it left off. **Do not follow the steps as a fixed sequence.** Detect the
 state first, then act.
 
@@ -52,7 +52,7 @@ gh run list --limit 4                         # latest CI / publish runs
 | State | Do this |
 | --- | --- |
 | Not on `dev` | Stop. Say so; the work belongs on `dev`. Never commit to `main`. |
-| Active change, tasks incomplete | Stop. Tell the owner to finish the change first (`/openspec-apply-change`). `/ship` does not write code. |
+| Active change, tasks incomplete | Stop. Tell the owner to finish the change first (`/openspec-apply-change`). `/shipit` does not write code. |
 | Uncommitted changes | Run the homelab gate, the test gate and the docs gate (below), then commit. |
 | Commits on `dev` not pushed | Push `dev` (or hand the owner the command). Then wait for CI and the `:dev` publish (`gh run watch`), and report the result. |
 | `:dev` published, change not yet checked | **Run the `:dev` check (below), then ask the owner to confirm.** Nothing is archived or bumped before they say it's good. |
