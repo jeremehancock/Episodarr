@@ -234,3 +234,18 @@ def test_last_week_tonight_still_fully_filled():
     with_files = {e["id"] for e in eps if e.get("hasFile")}
     filled = sum(1 for f in result.fills.values() if f.title and f.sonarr_id in with_files)
     assert filled == 209
+
+
+def test_explainable_reasons_change_no_decision():
+    """Every saved show matches exactly as before reasons got kinds (match-baseline.json)."""
+    from conftest import load
+    from episodarr.airdate import Why
+
+    baseline = load("match-baseline.json")
+    for sonarr_id, tmdb_id in PAIRS.items():
+        r = match(load("sonarr", f"episodes-{sonarr_id}.json"), load("tmdb", f"show-{tmdb_id}.json")["seasons"])
+        want = baseline[str(sonarr_id)]
+        assert {str(k): [f.title, f.summary, f.thumb] for k, f in r.fills.items()} == want["fills"]
+        assert {str(k): str(v) for k, v in r.unmatched.items()} == want["unmatched"]
+        assert {str(k): [v.trusted, v.check, v.reason] for k, v in r.seasons.items()} == want["seasons"]
+        assert all(isinstance(v, Why) and v.kind for v in r.unmatched.values())

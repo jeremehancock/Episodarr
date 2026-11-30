@@ -9,7 +9,6 @@ The series id is part of every key, so any key can be answered after a restart.
 """
 from __future__ import annotations
 
-import html
 import logging
 import re
 
@@ -18,7 +17,8 @@ from flask import Flask, Response, jsonify, request
 from . import __version__
 from .config import Settings
 from .health import health
-from .report import ReportStore
+from .report import ReportStore, overview
+from .report_page import render as render_report
 from .shows import Show, ShowBuilder, Unavailable
 from .showmatch import find_series
 from .sonarr import SonarrClient, SonarrError, SonarrUnreachable
@@ -487,35 +487,21 @@ def create_app(
         page_ = health(settings, sonarr, tmdb.check if tmdb else None)
         return jsonify(page_), 200 if page_["status"] == "ok" else 503
 
+    def current_reports() -> list[dict]:
+        # Shows removed from Sonarr drop off; if Sonarr can't be read now, keep everything.
+        try:
+            reports.keep_only({int(s["tvdbId"]) for s in sonarr.series() if s.get("tvdbId")})
+        except Exception:  # noqa: BLE001 - the report must still show
+            pass
+        return reports.all()
+
     @app.get("/report.json")
     def report_json():
-        return jsonify({"shows": reports.all()})
+        shows = current_reports()
+        return jsonify({"summary": overview(shows, tmdb is not None), "shows": shows})
 
     @app.get("/report")
     def report_page():
-        rows = []
-        for r in reports.all():
-            rows.append(f"<h2>{html.escape(r['show'])}</h2><p>{r['counts']['filled']} filled, "
-                        f"{r['counts']['not_filled']} not filled, {r['counts']['refused_seasons']} seasons refused.</p>")
-            if r["fills"]:
-                rows.append("<table><tr><th>Episode</th><th>Filled</th><th>New title</th><th>TMDB episode</th>"
-                            "<th>Date</th><th>Season check</th></tr>")
-                for f in r["fills"]:
-                    rows.append("<tr>" + "".join(f"<td>{html.escape(str(v or ''))}</td>" for v in (
-                        f["episode"], ", ".join(f["filled"]), f["new_title"],
-                        f"{f['tmdb_episode']} {f['tmdb_title']}", f"{f['date']} ({f['how']})", f["season_check"],
-                    )) + "</tr>")
-                rows.append("</table>")
-            if r["refused_seasons"]:
-                rows.append("<p>Seasons refused:</p><ul>" + "".join(
-                    f"<li>Season {s['season']}: {html.escape(s['reason'])}</li>" for s in r["refused_seasons"]) + "</ul>")
-        body = "".join(rows) or "<p>No show has been filled from TMDB yet. Shows appear here after Plex refreshes them.</p>"
-        page_ = (
-            "<!doctype html><html><head><meta charset='utf-8'><title>Episodarr fill report</title>"
-            "<style>body{font-family:system-ui,sans-serif;margin:2rem;max-width:80rem}"
-            "table{border-collapse:collapse}td,th{border:1px solid #ccc;padding:.25rem .5rem;text-align:left}</style>"
-            f"</head><body><h1>Episodarr fill report</h1>{body}</body></html>"
-        )
-        return Response(page_, mimetype="text/html")
+        return Response(render_report(current_reports(), tmdb is not None), mimetype="text/html")
 
     return app
