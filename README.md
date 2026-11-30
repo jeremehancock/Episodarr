@@ -154,11 +154,13 @@ library before the switch and puts the hand-picked ones back afterwards. It need
 for that run only; they aren't stored anywhere.
 
 1. Give it your Plex token without it landing in your shell history (Plex's support article "Finding an
-   authentication token / X-Plex-Token" shows how to find it). Type this, press Enter, then paste the token
-   (nothing shows while you paste) and press Enter:
+   authentication token / X-Plex-Token" shows how to find it). Type this and press Enter:
    ```
    read -rs PLEX_TOKEN; export PLEX_TOKEN
    ```
+   It shows nothing, not even a prompt: it is waiting for the token. Paste it (it stays hidden) and press Enter.
+   To check it worked without showing it, `echo ${#PLEX_TOKEN}` should print a number (the token's length),
+   not `0`.
 2. Save the posters (this only reads from Plex):
    ```
    docker exec -e PLEX_URL=http://host.docker.internal:32400 -e PLEX_TOKEN episodarr python -m episodarr posters save --library "TV Shows"
@@ -168,14 +170,21 @@ for that run only; they aren't stored anywhere.
    The pictures and a list (`posters.json`) are kept in Episodarr's data volume, in
    `/data/posters/<library>/<date-time>/` inside the container. To see your saves:
    `docker exec episodarr ls /data/posters/tv-shows` (the library name in lower case, with `-` for spaces).
-3. Switch the library's agent in Plex and let the refresh finish.
-4. See what would be put back, then do it:
+3. Switch the library's agent in Plex Web. The agent belongs to the whole library, not to each show:
+   - Hover over the library in the sidebar, click its **...** menu, choose **Edit Library**, open **Advanced**,
+     set **Agent** to your Episodarr agent (for example "Episodarr + Plex") and click **Save Changes**.
+   - Then refresh it: the library's **...** menu > **Refresh All Metadata**. Wait until Plex has finished
+     (the library stops showing as refreshing).
+4. Put the posters back, in two runs. First a **dry run**, which only lists what it would put back and changes
+   nothing:
    ```
    docker exec -e PLEX_URL=http://host.docker.internal:32400 -e PLEX_TOKEN episodarr python -m episodarr posters restore --library "TV Shows" --dry-run
    ```
+   If the list looks right, the **real run** (the same command without `--dry-run`) puts them back:
    ```
    docker exec -e PLEX_URL=http://host.docker.internal:32400 -e PLEX_TOKEN episodarr python -m episodarr posters restore --library "TV Shows"
    ```
+   If you opened a new terminal since step 1, do step 1 again first.
    It finds each show again by its TheTVDB id (or title and year), uploads the saved poster where the current
    one differs or is broken, and locks it. It ends with counts: changed, already the same, not found, left alone, failed.
    Running it again is safe; the second run changes nothing.
