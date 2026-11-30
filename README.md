@@ -199,6 +199,15 @@ Options:
 - **Two episodes in one file**: Plex shows the file under the first episode, as it always does.
 - **Episodarr is down**: Plex keeps what it already has. New episodes get their details once it's back.
 - **Sonarr is down**: Episodarr tells Plex to try again later, so nothing already stored is replaced.
+- **Shows Sonarr doesn't manage**: Episodarr gets everything from Sonarr, so it can't match a show Sonarr doesn't
+  have (it looks a show up by its folder, then by its title and year). In a switched library such a show can end
+  up without a poster, summary or episode titles. Before switching, check that every show folder in the library
+  is in Sonarr, and add any that aren't. If a folder is a second copy of a show Sonarr does manage (for example a
+  colour and a black-and-white version in separate folders), use Plex's **Fix Match** on it and pick the show
+  Episodarr offers; lock its title (Edit > Title) if you want to tell the two copies apart.
+- **Episodes Sonarr doesn't list** (an extra special or bonus file Sonarr has no episode for): Episodarr has no
+  details to give them, so they may show as "Episode N" with no summary. Add the episode in Sonarr if it should
+  have them.
 
 ## Known limits
 
