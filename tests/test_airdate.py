@@ -249,3 +249,71 @@ def test_explainable_reasons_change_no_decision():
         assert {str(k): str(v) for k, v in r.unmatched.items()} == want["unmatched"]
         assert {str(k): [v.trusted, v.check, v.reason] for k, v in r.seasons.items()} == want["seasons"]
         assert all(isinstance(v, Why) and v.kind for v in r.unmatched.values())
+
+
+# ------------------------------------------------------------ several episodes on one day
+
+def test_binge_day_paired_by_title_not_order():
+    # 48 Hours 2023-09-16: Sonarr and TMDB list the day's two episodes in opposite orders.
+    eps = [s_ep(37, 1, "2023-09-16", "The Night of the Idaho Student Murders"),
+           s_ep(37, 2, "2023-09-16", "The Gilgo Beach Serial Killings")]
+    cands, _ = find_candidates(eps, tmdb(t_ep(37, 1, "2023-09-16", "The Gilgo Beach Serial Killings"),
+                                         t_ep(37, 2, "2023-09-16", "The Night of the Idaho Student Murders")))
+    assert cands[eps[0]["id"]].tmdb_episode == 2 and cands[eps[1]["id"]].tmdb_episode == 1
+    assert {c.how for c in cands.values()} == {"same day, by title"}
+
+
+def test_last_one_left_is_paired():
+    eps = [s_ep(1, 1, "2020-01-01", "Pilot story"), s_ep(1, 2, "2020-01-01", "Second story"),
+           s_ep(1, 3, "2020-01-01")]  # "Episode 3"
+    cands, _ = find_candidates(eps, tmdb(t_ep(1, 1, "2020-01-01", "Pilot story"),
+                                         t_ep(1, 2, "2020-01-01", "Second story"),
+                                         t_ep(1, 3, "2020-01-01", "Third story")))
+    assert cands[eps[2]["id"]].tmdb_title == "Third story"
+    assert cands[eps[2]["id"]].how == "same day, last one left"
+
+
+def test_last_one_left_needs_the_same_number_both_sides():
+    eps = [s_ep(1, 1, "2020-01-01", "Pilot story"), s_ep(1, 2, "2020-01-01")]
+    cands, why = find_candidates(eps, tmdb(t_ep(1, 1, "2020-01-01", "Pilot story"),
+                                           t_ep(1, 2, "2020-01-01", "Second story"),
+                                           t_ep(1, 3, "2020-01-01", "Third story")))
+    assert eps[0]["id"] in cands and eps[1]["id"] not in cands
+    assert why[eps[1]["id"]].kind == "sonarr_same_day"
+
+
+def test_last_one_left_not_paired_when_real_titles_disagree():
+    eps = [s_ep(1, 1, "2020-01-01", "Pilot story"), s_ep(1, 2, "2020-01-01", "Totally different thing")]
+    cands, _ = find_candidates(eps, tmdb(t_ep(1, 1, "2020-01-01", "Pilot story"),
+                                         t_ep(1, 2, "2020-01-01", "Second story")))
+    assert eps[1]["id"] not in cands
+
+
+def test_two_left_are_never_guessed():
+    # A binge season where every title is "Episode N" (MINDHUNTER, The Winter King).
+    eps = [s_ep(1, n, "2017-10-13") for n in range(1, 4)]
+    cands, why = find_candidates(eps, tmdb(*[t_ep(1, n, "2017-10-13") for n in range(1, 4)]))
+    assert not cands and all(w.kind == "sonarr_same_day" for w in why.values())
+
+
+def test_a_title_that_fits_two_episodes_pairs_neither():
+    eps = [s_ep(1, 1, "2020-01-01", "Reunion"), s_ep(1, 2, "2020-01-01", "Something else here")]
+    cands, _ = find_candidates(eps, tmdb(t_ep(1, 1, "2020-01-01", "Reunion"),
+                                         t_ep(1, 2, "2020-01-01", "The Reunion")))
+    assert eps[0]["id"] not in cands
+
+
+def test_one_sonarr_episode_among_several_tmdb_ones_by_title():
+    eps = [s_ep(5, 12, "2023-08-23", "Reunion")]
+    cands, _ = find_candidates(eps, tmdb(t_ep(5, 11, "2023-08-23", "Final Bonfire (2)"),
+                                         t_ep(5, 12, "2023-08-23", "The Reunion")))
+    assert cands[eps[0]["id"]].tmdb_episode == 12
+
+
+def test_binge_season_with_real_titles_gets_its_pictures():
+    # Ciao House season 2 style: whole season on one day, real titles on both sides, no pictures in Sonarr.
+    titles = ["Ciao Again", "It's Nonna Time!", "Get That Bread!", "A Whiff of Mutiny", "School Lunches", "Meow House"]
+    eps = [s_ep(2, n, "2024-06-23", titles[n - 1], "Sonarr summary") for n in range(1, 7)]
+    result = match(eps, tmdb(*[t_ep(2, n, "2024-06-23", titles[n - 1]) for n in range(1, 7)]))
+    assert result.seasons[2].trusted
+    assert all(result.fills[e["id"]].thumb and not result.fills[e["id"]].title for e in eps)

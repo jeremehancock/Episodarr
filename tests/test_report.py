@@ -124,6 +124,88 @@ def test_fill_explained_in_words():
     assert fill["season_explanation"].startswith("Season trusted:")
 
 
+
+def test_same_day_fills_explained_in_words():
+    # Temptation Island season 5: three on 2023-08-23 in TMDB, two in Sonarr; titles decide.
+    eps = _with_files([s_ep(5, n, "2023-08-23", t) for n, t in ((11, "Final Bonfire - Part 2"), (12, "Reunion"))])
+    their = tmdb(t_ep(5, 11, "2023-08-23", "Final Bonfire (2)"), t_ep(5, 12, "2023-08-23", "The Reunion"))
+    weekly = ["Into the Woods", "Harbour Lights", "A Long Goodbye"]
+    eps += _with_files([s_ep(5, n, f"2023-08-0{n}", weekly[n - 1]) for n in range(1, 4)])
+    their = tmdb(*their["5"]["episodes"], *[t_ep(5, n, f"2023-08-0{n}", weekly[n - 1]) for n in range(1, 4)])
+    report = show_report("Temptation Island (US)", 2, eps, match(eps, their))
+    by_ep = {f["episode"]: f for f in report["fills"]}
+    assert "the only one that day whose title matches" in by_ep["S05E12"]["explanation"]
+    weekly = ["Into the Woods", "Harbour Lights", "A Long Goodbye"]
+    eps = _with_files([s_ep(1, 1, "2020-01-01", "Pilot story"), s_ep(1, 2, "2020-01-01")])
+    eps += _with_files([s_ep(1, n, f"2020-01-0{n}", weekly[n - 3]) for n in range(3, 6)])
+    their = tmdb(t_ep(1, 1, "2020-01-01", "Pilot story"), t_ep(1, 2, "2020-01-01", "Second story"),
+                 *[t_ep(1, n, f"2020-01-0{n}", weekly[n - 3]) for n in range(3, 6)])
+    report = show_report("Made Up", 3, eps, match(eps, their))
+    by_ep = {f["episode"]: f for f in report["fills"]}
+    assert "the only one left once the others were matched by title" in by_ep["S01E02"]["explanation"]
+
+
+def _untitled_show(tvmaze_title=None):
+    """Four weekly episodes, "Episode N" in Sonarr and on TMDB; TVmaze the same unless given a real title."""
+    from episodarr.report import Backup
+    eps = _with_files([s_ep(1, n, f"2010-09-{n * 7:02d}") for n in range(1, 5)])
+    their = tmdb(*[t_ep(1, n, f"2010-09-{n * 7:02d}", f"Episode {n}") for n in range(1, 5)])
+    names = {n: (tvmaze_title if n == 2 and tvmaze_title else f"Episode {n}") for n in range(1, 5)}
+    # A real TVmaze title comes with a date three days off, so it can't be matched or confirmed.
+    days = {n: f"2010-09-{n * 7 + (3 if n == 2 and tvmaze_title else 0):02d}" for n in range(1, 5)}
+    tv = tmdb(*[t_ep(1, n, days[n], names[n], overview="", still=None) for n in range(1, 5)])
+    tmdb_result = match(eps, tmdb(*[dict(e, overview="", still_path=None) for e in their["1"]["episodes"]]))
+    tv_result = match(eps, tv)
+    return eps, tmdb_result, Backup("checked", tv_result, {k: f for k, f in tv_result.fills.items()})
+
+
+def test_episode_n_everywhere_is_normal():
+    # Downton Abbey: no site names its episodes.
+    eps, result, backup = _untitled_show()
+    report = show_report("Downton Abbey", 1, eps, result, backup=backup)
+    rows = report["not_filled"]
+    assert rows and all(r["group"] == "normal" and r.get("untitled_everywhere") and "fix" not in r for r in rows)
+    assert "doesn't name its episodes" in rows[0]["explanation"]
+    assert report["counts"]["worth_a_look"] == 0
+
+
+def test_a_site_that_cant_confirm_keeps_it_worth_a_look():
+    # TVmaze has S01E02 with a real title on a date that doesn't line up, so it can't confirm "no title".
+    eps, result, backup = _untitled_show("The Garden Party")
+    report = show_report("Made Up", 1, eps, result, backup=backup)
+    row = next(r for r in report["not_filled"] if r["episode"] == "S01E02")
+    assert row["group"] == "worth a look" and "fix" in row
+
+
+def test_tvmaze_unreachable_keeps_it_worth_a_look():
+    from episodarr.report import Backup
+    eps, result, _ = _untitled_show()
+    report = show_report("Downton Abbey", 1, eps, result, backup=Backup("unreachable"))
+    assert all(r["group"] == "worth a look" for r in report["not_filled"])
+
+
+def test_tmdb_alone_can_confirm_when_tvmaze_is_off():
+    eps, result, _ = _untitled_show()
+    report = show_report("Downton Abbey", 1, eps, result)
+    assert all(r["group"] == "normal" for r in report["not_filled"])
+
+
+def test_no_check_at_all_stays_worth_a_look():
+    eps = _with_files([s_ep(1, 1, "2010-09-07")])
+    report = show_report("Made Up", 1, eps, None, "not_on_tmdb")
+    assert report["not_filled"][0]["group"] == "worth a look"
+
+
+def test_binge_day_with_no_titles_anywhere_is_normal():
+    # MINDHUNTER: the whole season on one day, "Episode N" everywhere.
+    eps = _with_files([s_ep(1, n, "2017-10-13") for n in range(1, 4)])
+    report = show_report("MINDHUNTER", 1, eps, match(eps, tmdb(*[t_ep(1, n, "2017-10-13", f"Episode {n}")
+                                                                  for n in range(1, 4)])))
+    assert all(r["group"] == "normal" for r in report["not_filled"])
+    titled = match(eps, tmdb(*[t_ep(1, n, "2017-10-13", f"Real story {n}") for n in range(1, 4)]))
+    report = show_report("Made Up", 1, eps, titled)
+    assert all(r["group"] == "worth a look" for r in report["not_filled"])
+
 def test_every_saved_show_is_fully_explained():
     from test_airdate import PAIRS, real
     for sonarr_id in PAIRS:

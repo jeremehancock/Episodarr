@@ -450,3 +450,12 @@ def test_complete_shows_are_tagged_complete_not_normal():
     page = env.get("/report").get_data(as_text=True)
     assert "<h2><span class='tag normal'>Complete</span> Complete from TheTVDB</h2>" in page
     assert "<strong>Complete</strong>: TheTVDB had everything" in page
+
+
+def test_favicon_is_served_and_linked(env):
+    icon = env.get("/favicon.svg")
+    assert icon.status_code == 200 and icon.mimetype == "image/svg+xml"
+    assert icon.get_data(as_text=True).lstrip().startswith("<svg")
+    link = "<link rel='icon' type='image/svg+xml' href='favicon.svg'>"  # relative, like the pages' other links
+    for path, headers in (("/report", {}), ("/health", BROWSER)):
+        assert link in env.get(path, headers=headers).get_data(as_text=True)

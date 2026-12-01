@@ -1,5 +1,9 @@
 """The look shared by the /report and /health pages: light and dark, no scripts."""
 
+# The browser-tab icon (episodarr/favicon.svg, served at /favicon.svg). Relative, like the pages' other
+# links, so it still works when Episodarr sits behind a reverse proxy under a sub-path.
+ICON_LINK = "<link rel='icon' type='image/svg+xml' href='favicon.svg'>"
+
 STYLE = """
 :root{color-scheme:light dark;--ok:#1a7f37;--look:#9a6700;--bad:#cf222e;--line:#8884;--soft:#8881}
 body{font-family:system-ui,sans-serif;margin:2rem auto;max-width:72rem;padding:0 1rem;line-height:1.45}

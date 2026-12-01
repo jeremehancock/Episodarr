@@ -8,14 +8,15 @@ from episodarr.titles import is_placeholder, same_title, words
 FIXTURES = Path(__file__).parent / "fixtures"
 
 
-@pytest.mark.parametrize("title", ["Episode 7", "Episode #12", "episode 3", "TBA", "TBD", "", None, "  "])
+@pytest.mark.parametrize("title", ["Episode 7", "Episode #12", "episode 3", "Episode One", "Episode Twelve",
+                                   "TBA", "TBD", "", None, "  "])
 def test_placeholders(title):
     assert is_placeholder(title)
 
 
 @pytest.mark.parametrize(
     "title",
-    ["Episode IV", "Episode One", "The Episode", "Episode 7: The Return", "Pilot", "Episodes", "The 100th Episode"],
+    ["Episode IV", "Episode One Hundred", "The Episode", "Episode 7: The Return", "Pilot", "Episodes", "The 100th Episode"],
 )
 def test_real_titles_are_not_placeholders(title):
     assert not is_placeholder(title)
@@ -45,6 +46,12 @@ def test_every_placeholder_in_saved_data_is_episode_n_style():
         ("Top Gear: The Races (2)", "Top Gear: The Craziest Races - Episode 2 (Italian-Style Heist)"),
         ("Last Damn Arctic Storm", "Last D* Arctic Storm"),
         ("Gordon & the Gremlin", "Gordon and the Gremlin"),
+        ("Top Gear: Apocalypse", "Apocalypse"),
+        ("Christmas with The Chosen: The Messengers", "The Messengers"),
+        ("Jim Gaffigan: Canadian American", "Canadian American"),
+        ("Shikamaru's Story, A Cloud Drifting in the Silent Dark, Part 5: Dawn", "Dawn"),
+        ("Honeymoon Express - April 27, 1960", "Honeymoon Express"),  # Quantum Leap on TVmaze
+        ("Jiraiya Ninja Scrolls: The Tale of Naruto the Hero - The Loser Ninja", "The Loser Ninja"),
     ],
 )
 def test_wording_differences_agree(a, b):
@@ -62,6 +69,12 @@ def test_wording_differences_agree(a, b):
         ("Best Of (1)", "Best Of (2)"),
         ("Polar Challenge", "Polar Special"),
         ("Episode 3", "Episode 3"),  # placeholders are never evidence
+        ("Top Gear: Apocalypse", "Top Gear"),  # the name in front is not the title
+        ("Christmas Special: Part 1", "Part 1"),  # a bare part number is not a title
+        ("Final Bonfire - Part 1", "Part 1"),
+        ("6:00am - 7:00am", "7:00am"),  # The Chosen: a time is not a title
+        ("Honeymoon Express - April 27, 1960", "Disco Inferno - April 1, 1976"),
+        ("Shikamaru's Story, Part 2: Dark Clouds", "Shikamaru's Story, Part 3: Recklessness"),
     ],
 )
 def test_different_episodes_disagree(a, b):
