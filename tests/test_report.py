@@ -207,8 +207,8 @@ def test_no_match_result_lists_gaps_with_the_reason():
     for kind, words in (("tmdb_off", "TMDB isn't set up"), ("not_on_tmdb", "isn't on TMDB"),
                         ("tmdb_no_episodes", "no episode lists")):
         report = show_report("Top Gear", 74608, eps, None, kind)
-        assert report["counts"] == {"episodes": 3, "complete": 1, "gaps": 2, "filled": 0, "not_filled": 2,
-                                    "refused_seasons": 0, "worth_a_look": 1, "normal": 1}
+        assert report["counts"] == {"episodes": 3, "complete": 1, "gaps": 2, "filled": 0, "filled_tmdb": 0,
+                                    "filled_tvmaze": 0, "not_filled": 2, "refused_seasons": 0, "worth_a_look": 1, "normal": 1}
         assert all(words in r["explanation"] for r in report["not_filled"])
         assert report["not_filled"][0]["group"] == "worth a look"
 

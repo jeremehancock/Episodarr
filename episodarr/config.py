@@ -24,6 +24,7 @@ class Settings:
     sonarr_url: str
     sonarr_api_key: str
     tmdb_api_key: str | None = None
+    tvmaze_enabled: bool = True
     port: int = DEFAULT_PORT
     log_level: str = "info"
     cache_dir: str = DEFAULT_CACHE_DIR
@@ -40,7 +41,7 @@ class Settings:
     def __repr__(self) -> str:  # never show keys, even in a debug print
         return (
             f"Settings(sonarr_url={self.sonarr_url!r}, sonarr_api_key=<set>, "
-            f"tmdb_api_key={'<set>' if self.tmdb_api_key else None}, "
+            f"tmdb_api_key={'<set>' if self.tmdb_api_key else None}, tvmaze_enabled={self.tvmaze_enabled}, "
             f"port={self.port}, log_level={self.log_level!r}, cache_dir={self.cache_dir!r})"
         )
 
@@ -75,6 +76,11 @@ def load_settings(env: Mapping[str, str]) -> Settings:
 
     tmdb = _clean(env.get("TMDB_API_KEY")) or None
 
+    tvmaze_text = _clean(env.get("TVMAZE_ENABLED"))
+    if tvmaze_text.lower() not in ("", "true", "false"):
+        raise ConfigError(f"TVMAZE_ENABLED must be true or false (it is {tvmaze_text!r}).")
+    tvmaze = tvmaze_text.lower() != "false"
+
     port_text = _clean(env.get("PORT")) or str(DEFAULT_PORT)
     try:
         port = int(port_text)
@@ -97,7 +103,7 @@ def load_settings(env: Mapping[str, str]) -> Settings:
     test_file = _clean(env.get("EPISODARR_TEST_SERIES")) or None
 
     return Settings(
-        sonarr_url=url, sonarr_api_key=key, tmdb_api_key=tmdb, port=port, log_level=level, cache_dir=cache_dir,
+        sonarr_url=url, sonarr_api_key=key, tmdb_api_key=tmdb, tvmaze_enabled=tvmaze, port=port, log_level=level, cache_dir=cache_dir,
         test_series_file=test_file,
     )
 

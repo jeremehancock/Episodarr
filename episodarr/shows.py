@@ -1,4 +1,5 @@
-"""Putting one show together: Sonarr's episodes, plus TMDB fills where they are safe.
+"""Putting one show together: Sonarr's episodes, plus TMDB fills where they are safe,
+then TVmaze fills for what TMDB left (same rules, never required).
 
 The result is kept for 10 minutes, because Plex asks about the same show many
 times while refreshing it.
@@ -10,10 +11,12 @@ import time
 from dataclasses import dataclass, field
 from typing import Callable
 
-from .airdate import MatchResult, match
-from .report import ReportStore, show_report
+from .airdate import Fill, MatchResult, _has_thumb, match
+from .report import TVMAZE_PROBLEM, Backup, ReportStore, show_report
 from .sonarr import SonarrClient
+from .titles import is_placeholder
 from .tmdb import TmdbClient, TmdbError, TmdbUnreachable, need_for
+from .tvmaze import TvmazeClient, TvmazeUnreachable
 
 SHOW_TTL = 600
 
@@ -29,6 +32,7 @@ class Show:
     result: MatchResult = field(default_factory=MatchResult)
     tmdb_show: dict | None = None
     tmdb_seasons: dict = field(default_factory=dict)
+    backup: Backup = field(default_factory=Backup)  # what TVmaze filled after TMDB
 
     @property
     def tvdb_id(self) -> int:
@@ -54,9 +58,11 @@ class ShowBuilder:
         reports: ReportStore,
         clock: Callable[[], float] = time.monotonic,
         ttl: float = SHOW_TTL,
+        tvmaze: TvmazeClient | None = None,
     ) -> None:
         self._sonarr = sonarr
         self._tmdb = tmdb
+        self._tvmaze = tvmaze
         self._reports = reports
         self._clock = clock
         self._ttl = ttl
@@ -80,9 +86,22 @@ class ShowBuilder:
         episodes = self._sonarr.episodes(series["id"])  # SonarrUnreachable propagates
         show = Show(series=series, episodes=episodes)
         title = series.get("title") or ""
+        why, failed = self._tmdb_pass(show)  # may raise Unavailable
+        self._tvmaze_pass(show)
+        if show.tmdb_seasons:
+            self._reports.save(show_report(title, show.tvdb_id, episodes, show.result, backup=show.backup))
+        elif why:
+            self._reports.save(show_report(title, show.tvdb_id, episodes, None, why, backup=show.backup))
+        if show.backup.state == "unreachable" and not failed:  # a TMDB problem already explains this refresh
+            self._reports.problem(title, show.tvdb_id, TVMAZE_PROBLEM)
+        return show
+
+    def _tmdb_pass(self, show: Show) -> tuple[str | None, bool]:
+        """TMDB's fills. Returns (the reason for gaps when there's no match result, or None
+        when the report shouldn't be saved now; whether a TMDB problem was recorded)."""
+        series, episodes = show.series, show.episodes
         if self._tmdb is None:
-            self._reports.save(show_report(title, show.tvdb_id, episodes, None, "tmdb_off"))
-            return show
+            return "tmdb_off", False
         need = need_for(episodes, series)
         tmdb_id, failed = None, False
         try:
@@ -106,16 +125,53 @@ class ShowBuilder:
             show.tmdb_show, show.tmdb_seasons = None, {}
         if show.tmdb_seasons:
             show.result = match(episodes, show.tmdb_seasons)
-            self._reports.save(show_report(title, show.tvdb_id, episodes, show.result))
-        elif not (failed and need != "no"):  # a TMDB problem stays on the report until a good check
-            if need == "no":
-                why = "no_match"  # nothing is missing, so no reason is shown
-            elif not (tmdb_id and show.tmdb_show):
-                why = "not_on_tmdb"
-            else:
-                why = "tmdb_no_episodes"
-            self._reports.save(show_report(title, show.tvdb_id, episodes, None, why))
-        return show
+            return None, failed
+        if failed and need != "no":  # a TMDB problem stays on the report until a good check
+            return None, True
+        if need == "no":
+            return "no_match", failed  # nothing is missing, so no reason is shown
+        if not (tmdb_id and show.tmdb_show):
+            return "not_on_tmdb", failed
+        return "tmdb_no_episodes", failed
+
+    def _tvmaze_pass(self, show: Show) -> None:
+        """TVmaze fills only the parts TMDB left. Never raises: TVmaze is never required."""
+        if self._tvmaze is None:
+            return
+        still = {}
+        for ep in show.episodes:
+            if not ep.get("hasFile"):
+                continue
+            parts = still_missing(ep, show.result.fills.get(ep["id"]))
+            if parts:
+                still[ep["id"]] = parts
+        if not still:
+            return  # nothing left to fill, so TVmaze isn't asked
+        tvmaze_id = show.series.get("tvMazeId")
+        if not tvmaze_id:
+            show.backup = Backup("not_on_tvmaze")
+            return
+        try:
+            seasons = self._tvmaze.seasons(tvmaze_id)
+        except TvmazeUnreachable:
+            show.backup = Backup("unreachable")
+            return
+        if not seasons:
+            show.backup = Backup("not_on_tvmaze")
+            return
+        result = match(show.episodes, seasons)
+        fills = {}
+        for sid, parts in still.items():
+            fill = result.fills.get(sid)
+            if not fill:
+                continue
+            keep = Fill(sid, fill.season, fill.episode, evidence=fill.evidence,
+                        title=fill.title if "title" in parts else None,
+                        summary=fill.summary if "summary" in parts else None,
+                        thumb=fill.thumb if "picture" in parts else None)
+            if keep.title or keep.summary or keep.thumb:
+                fills[sid] = keep
+        show.backup = Backup("checked", result, fills)
 
     def _tmdb_problem(self, series: dict, need: str, what: str) -> None:
         """Put the failure in the episode data report, so it isn't only in the log."""
@@ -127,3 +183,15 @@ class ShowBuilder:
         else:
             then = "The show was served from Sonarr's data alone, so nothing was filled for it this time."
         self._reports.problem(series.get("title") or "", int(series["tvdbId"]), f"{what}. {then}")
+
+
+def still_missing(ep: dict, tmdb_fill: Fill | None) -> set[str]:
+    """What an episode still lacks after TMDB: 'title', 'summary' and/or 'picture'."""
+    parts = set()
+    if is_placeholder(ep.get("title")) and not (tmdb_fill and tmdb_fill.title):
+        parts.add("title")
+    if not (ep.get("overview") or "").strip() and not (tmdb_fill and tmdb_fill.summary):
+        parts.add("summary")
+    if not _has_thumb(ep) and not (tmdb_fill and tmdb_fill.thumb):
+        parts.add("picture")
+    return parts

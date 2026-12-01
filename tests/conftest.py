@@ -95,3 +95,24 @@ class FakeTmdb:
         if parts[0] == "find":
             return 200, {"tv_results": [{"id": 45}]} if parts[1] == "74608" else {"tv_results": []}
         return 404, None
+
+
+class FakeTvmaze:
+    """Answers like TVmaze's public API from the saved fixtures. Records every request."""
+
+    def __init__(self):
+        self.calls = []
+        self.down = False
+
+    def get(self, url, headers, timeout):
+        path = urlparse(url).path
+        self.calls.append(path)
+        if self.down:
+            raise OSError("ConnectionError")
+        parts = path.strip("/").split("/")
+        if parts == ["shows", "1"]:
+            return 200, {"id": 1}
+        if len(parts) == 3 and parts[0] == "shows" and parts[2] == "episodes":
+            saved = FIXTURES / "tvmaze" / f"show-{parts[1]}.json"
+            return (200, json.loads(saved.read_text())) if saved.exists() else (404, None)
+        return 404, None

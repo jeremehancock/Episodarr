@@ -99,3 +99,30 @@ def test_page_problems_are_red_with_what_to_do():
     fake.down = True
     html = render(run(fake))
     assert "box problem" in html and "can&#x27;t reach Sonarr" in html
+
+
+def run_tvmaze(env=ENV, tvmaze_check=None):
+    settings = load_settings(env)
+    sonarr = SonarrClient(settings.sonarr_url, settings.sonarr_api_key, http=FakeSonarr())
+    return health(settings, sonarr, None, tvmaze_check)
+
+
+def test_tvmaze_working():
+    page = run_tvmaze(tvmaze_check=lambda: {"state": "ok"})
+    assert page["tvmaze"]["state"] == "ok" and page["tvmaze"]["say"].startswith("Working.")
+
+
+def test_tvmaze_down_never_makes_a_problem():
+    page = run_tvmaze(tvmaze_check=lambda: {"state": "unreachable", "detail": "TVmaze could not be reached."})
+    assert page["status"] == "ok"
+    assert "can't reach TVmaze" in page["tvmaze"]["say"]
+    from episodarr.health_page import render
+    html = render(page)
+    assert "Everything is working." in html and "<span class='tag look'>Can't be reached</span>" in html
+
+
+def test_tvmaze_off():
+    page = run_tvmaze(env={**ENV, "TVMAZE_ENABLED": "false"}, tvmaze_check=lambda: {"state": "ok"})
+    assert page["tvmaze"]["state"] == "off" and "TVMAZE_ENABLED is false" in page["tvmaze"]["say"]
+    from episodarr.health_page import render
+    assert "<th>TVmaze</th><td><span class='tag off'>Off</span>" in render(page)

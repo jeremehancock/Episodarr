@@ -26,6 +26,15 @@ def _part_tag(state: str) -> str:
     return _tag("problem", "Problem")
 
 
+def _tvmaze_tag(state: str) -> str:
+    # TVmaze is optional: shown, but never a red "Problem".
+    if state == "ok":
+        return _tag("normal", "Working")
+    if state == "unreachable":
+        return _tag("look", "Can't be reached")
+    return _tag("off", "Off" if state == "off" else "Not checked")
+
+
 def render(page: dict, report_headline: str | None = None) -> str:
     """page is what health() returns; report_headline is the report's own answer, if any."""
     sonarr, tmdb = page["sonarr"], page["tmdb"]
@@ -39,6 +48,7 @@ def render(page: dict, report_headline: str | None = None) -> str:
              + _row("Episodarr", _tag("normal", "Working"), f"Version {page['version']}.")
              + _row("Sonarr", _part_tag(sonarr["state"]), sonarr["say"])
              + _row("TMDB", _part_tag(tmdb["state"]), tmdb["say"])
+             + (_row("TVmaze", _tvmaze_tag(page["tvmaze"]["state"]), page["tvmaze"]["say"]) if "tvmaze" in page else "")
              + "</table>")
     report = (f"<h2>Episode data report</h2><p>{escape(report_headline)} <a href='report'>Open the report</a>.</p>"
               if report_headline else "<h2>Episode data report</h2><p><a href='report'>Open the report</a>.</p>")

@@ -67,6 +67,7 @@ class Candidate:
     tmdb_title: str
     tmdb_summary: str
     tmdb_still: str | None
+    url: str | None = None  # the source's web page for this episode (TVmaze), for the report's credit
 
 
 @dataclass
@@ -183,7 +184,9 @@ def find_candidates(sonarr_episodes: list[dict], tmdb_seasons: dict) -> tuple[di
             how=how,
             tmdb_title=(tm.get("name") or "").strip(),
             tmdb_summary=(tm.get("overview") or "").strip(),
-            tmdb_still=(TMDB_IMAGE + still) if still else None,
+            # TMDB gives a path on its image host; TVmaze gives a full link.
+            tmdb_still=tm.get("still_url") or ((TMDB_IMAGE + still) if still else None),
+            url=tm.get("url"),
         )
     return candidates, why
 

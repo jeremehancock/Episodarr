@@ -9,7 +9,7 @@ from pathlib import Path
 from episodarr import provider
 from episodarr.config import DEFAULT_PORT
 
-SETTINGS = ["SONARR_URL", "SONARR_API_KEY", "TMDB_API_KEY", "LOG_LEVEL", "PORT", "CACHE_DIR"]
+SETTINGS = ["SONARR_URL", "SONARR_API_KEY", "TMDB_API_KEY", "TVMAZE_ENABLED", "LOG_LEVEL", "PORT", "CACHE_DIR"]
 ROOT = Path(__file__).resolve().parent.parent
 
 

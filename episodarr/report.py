@@ -18,9 +18,10 @@ import logging
 import os
 import threading
 import time
+from dataclasses import dataclass, field
 from datetime import date
 
-from .airdate import MIN_AGREEMENT, MatchResult, SeasonVerdict, Why, _has_thumb
+from .airdate import MIN_AGREEMENT, Fill, MatchResult, SeasonVerdict, Why, _has_thumb
 from .titles import is_placeholder
 
 log = logging.getLogger("episodarr")
@@ -46,6 +47,22 @@ def _count(n: int) -> str:
 
 def _plural(n: int, one: str, many: str | None = None) -> str:
     return f"{n} {one if n == 1 else (many or one + 's')}"
+
+
+@dataclass
+class Backup:
+    """What the second backup (TVmaze) did for one show.
+
+    state: "off" (not set up or nothing was left to fill), "checked", "not_on_tvmaze" or "unreachable".
+    fills: only the parts still missing after TMDB, by Sonarr episode id."""
+
+    state: str = "off"
+    result: MatchResult | None = None
+    fills: dict[int, Fill] = field(default_factory=dict)
+
+
+TVMAZE_PROBLEM = ("TVmaze couldn't be reached, so nothing was filled from it this time. The show was served "
+                  "without it, and the next refresh tries again.")
 
 
 # ------------------------------------------------------------------ wording
@@ -147,51 +164,90 @@ def _and(words: list[str]) -> str:
     return words[0] if len(words) == 1 else ", ".join(words[:-1]) + " and " + words[-1]
 
 
-def _fill_text(fill) -> str:
+def _fill_text(fill, source: str = "TMDB") -> str:
     c = fill.evidence
     got = [w for w, k in (("a title", "title"), ("a summary", "summary"), ("a picture", "thumb")) if getattr(fill, k)]
     when = (f"aired the same day ({nice_date(c.date)})" if c.how == "same day"
-            else f"aired a day apart ({nice_date(c.date)} in Sonarr, {nice_date(c.tmdb_date)} on TMDB)")
-    return (f"Got {_and(got)} from TMDB's S{c.tmdb_season:02d}E{c.tmdb_episode:02d} "
+            else f"aired a day apart ({nice_date(c.date)} in Sonarr, {nice_date(c.tmdb_date)} on {source})")
+    return (f"Got {_and(got)} from {source}'s S{c.tmdb_season:02d}E{c.tmdb_episode:02d} "
             f"\"{c.tmdb_title}\", which {when}.")
+
+
+def _as_tvmaze(text: str) -> str:
+    """The TMDB sentences hold for TVmaze too: the same rules, run against TVmaze's list."""
+    return text.replace("TMDB", "TVmaze")
+
+
+SAME_FOR_BOTH = ("no_air_date", "sonarr_same_day")  # about Sonarr's side, so TVmaze can't do better
+
+
+def _tvmaze_text(sid: int, tmdb_kind: str, backup: Backup | None) -> str:
+    """Why TVmaze didn't fill a gap either, or "" when TVmaze is off."""
+    if backup is None or backup.state == "off":
+        return ""
+    if backup.state == "not_on_tvmaze":
+        return "This show isn't on TVmaze either."
+    if backup.state == "unreachable":
+        return "TVmaze couldn't be reached this time."
+    why = backup.result.unmatched.get(sid) if backup.result else None
+    if why is None:
+        return "TVmaze has this episode, but it's missing the same things."
+    if why.kind in SAME_FOR_BOTH and why.kind == tmdb_kind:
+        return "The same goes for TVmaze."
+    return "As for TVmaze: " + _as_tvmaze(explain(why, backup.result.seasons))
+
+
+def _fill_row(fill, by_id: dict, seasons: dict, source: str) -> dict:
+    c = fill.evidence
+    row = {
+        "episode": f"S{fill.season:02d}E{fill.episode:02d}",
+        "sonarr_title": by_id[fill.sonarr_id].get("title") or "",
+        "source": source,
+        "filled": [k for k in ("title", "summary", "thumb") if getattr(fill, k)],
+        "new_title": fill.title,
+        "tmdb_episode": f"S{c.tmdb_season:02d}E{c.tmdb_episode:02d}",
+        "tmdb_title": c.tmdb_title,
+        "date": c.date,
+        "tmdb_date": c.tmdb_date,
+        "how": c.how,
+        "season_check": seasons[fill.season].reason,
+        "explanation": _fill_text(fill, "TVmaze" if source == "tvmaze" else "TMDB"),
+        "season_explanation": "Season trusted: " + _trusted_text(seasons[fill.season]) + ".",
+    }
+    if source == "tvmaze":
+        row["tvmaze_url"] = c.url
+    return row
 
 
 # ------------------------------------------------------------------ one show
 
-def _held_back_text(season: int, held: list[dict], v: SeasonVerdict) -> str:
+def _held_back_text(season: int, held: list[dict], v: SeasonVerdict, backup: Backup | None = None) -> str:
     shown = [f"{h['episode']} (missing {_and(['a ' + m for m in h['missing']])})" for h in held[:HELD_SHOWN]]
     rest = len(held) - len(shown)
     listed = _and(shown + ([f"{rest} more"] if rest else []))
     verb = "wasn't" if len(held) == 1 else "weren't"
-    return (f"{_season_name(season)} kept Sonarr's data. {listed} {verb} filled from TMDB. " + season_text(v))
+    text = f"{_season_name(season)} kept Sonarr's data. {listed} {verb} filled from TMDB. " + season_text(v)
+    tv = backup.result.seasons.get(season) if backup and backup.state == "checked" and backup.result else None
+    if tv is not None and not tv.trusted:
+        text += " TVmaze wasn't used for it either: " + _as_tvmaze(season_text(tv))
+    return text
 
 
 HELD_SHOWN = 5  # episodes named in a season note before "and N more"
 
 
 def show_report(title: str, tvdb_id: int, episodes: list[dict], result: MatchResult | None = None,
-                no_tmdb: str = "no_match") -> dict:
+                no_tmdb: str = "no_match", backup: Backup | None = None) -> dict:
     """One show's entry. With no match result (TMDB off, the show not on TMDB, no episode
-    lists, or nothing needed), every gap gets the no_tmdb reason."""
+    lists, or nothing needed), every gap gets the no_tmdb reason. backup is what TVmaze
+    filled after TMDB, if it was asked."""
     by_id = {e["id"]: e for e in episodes}
     seasons = result.seasons if result else {}
-    fills = []
-    for fill in sorted((result.fills.values() if result else []), key=lambda f: (f.season, f.episode)):
-        c = fill.evidence
-        fills.append({
-            "episode": f"S{fill.season:02d}E{fill.episode:02d}",
-            "sonarr_title": by_id[fill.sonarr_id].get("title") or "",
-            "filled": [k for k in ("title", "summary", "thumb") if getattr(fill, k)],
-            "new_title": fill.title,
-            "tmdb_episode": f"S{c.tmdb_season:02d}E{c.tmdb_episode:02d}",
-            "tmdb_title": c.tmdb_title,
-            "date": c.date,
-            "tmdb_date": c.tmdb_date,
-            "how": c.how,
-            "season_check": seasons[fill.season].reason,
-            "explanation": _fill_text(fill),
-            "season_explanation": "Season trusted: " + _trusted_text(seasons[fill.season]) + ".",
-        })
+    tv_fills = backup.fills if backup else {}
+    tv_seasons = backup.result.seasons if backup and backup.result else {}
+    fills = [_fill_row(f, by_id, seasons, "tmdb") for f in (result.fills.values() if result else [])]
+    fills += [_fill_row(f, by_id, tv_seasons, "tvmaze") for f in tv_fills.values()]
+    fills.sort(key=lambda r: (r["episode"], r["source"] != "tmdb"))
     if result:
         unmatched = result.unmatched
     else:
@@ -199,24 +255,27 @@ def show_report(title: str, tvdb_id: int, episodes: list[dict], result: MatchRes
     not_filled, held = [], {}
     for sid, why in unmatched.items():
         ep = by_id.get(sid)
-        if ep and ep.get("hasFile"):
-            missing = _missing(ep)
-            placeholder = "title" in missing
-            row = {
-                "episode": f"S{ep['seasonNumber']:02d}E{ep['episodeNumber']:02d}",
-                "sonarr_title": ep.get("title") or "",
-                "why": str(why),
-                "kind": getattr(why, "kind", "no_match"),
-                "missing": missing,
-                "group": WORTH_A_LOOK if placeholder else NORMAL,
-                "explanation": explain(why, seasons),
-            }
-            if placeholder:
-                row["plex_shows"] = (ep.get("title") or "").strip() or f"Episode {ep['episodeNumber']}"
-                row["fix"] = PLACEHOLDER_FIX
-            not_filled.append(row)
-            if row["kind"] == "season_untrusted":
-                held.setdefault(ep["seasonNumber"], []).append({"episode": row["episode"], "missing": missing})
+        if not (ep and ep.get("hasFile")) or sid in tv_fills:
+            continue  # no file, or TVmaze filled it
+        missing = _missing(ep)
+        placeholder = "title" in missing
+        kind = getattr(why, "kind", "no_match")
+        explanation = " ".join(t for t in (explain(why, seasons), _tvmaze_text(sid, kind, backup)) if t)
+        row = {
+            "episode": f"S{ep['seasonNumber']:02d}E{ep['episodeNumber']:02d}",
+            "sonarr_title": ep.get("title") or "",
+            "why": str(why),
+            "kind": kind,
+            "missing": missing,
+            "group": WORTH_A_LOOK if placeholder else NORMAL,
+            "explanation": explanation,
+        }
+        if placeholder:
+            row["plex_shows"] = (ep.get("title") or "").strip() or f"Episode {ep['episodeNumber']}"
+            row["fix"] = PLACEHOLDER_FIX
+        not_filled.append(row)
+        if kind == "season_untrusted":
+            held.setdefault(ep["seasonNumber"], []).append({"episode": row["episode"], "missing": missing})
     not_filled.sort(key=lambda r: r["episode"])
     refused = []
     for v in sorted(seasons.values(), key=lambda v: v.season):
@@ -224,10 +283,13 @@ def show_report(title: str, tvdb_id: int, episodes: list[dict], result: MatchRes
             continue  # nothing held back: Sonarr's data was all this season needed
         back = sorted(held[v.season], key=lambda h: h["episode"])
         refused.append({"season": v.season, "check": v.check, "reason": v.reason, "group": NORMAL,
-                        "held_back": back, "explanation": _held_back_text(v.season, back, v)})
+                        "held_back": back, "explanation": _held_back_text(v.season, back, v, backup)})
     worth = sum(r["group"] == WORTH_A_LOOK for r in not_filled)
     with_files = sum(1 for e in episodes if e.get("hasFile"))
-    gaps = len(fills) + len(not_filled)
+    from_tmdb = set(result.fills) if result else set()
+    from_tvmaze = set(tv_fills) - from_tmdb
+    filled = len(from_tmdb) + len(from_tvmaze)
+    gaps = filled + len(not_filled)
     return {
         "show": title,
         "tvdb_id": tvdb_id,
@@ -236,7 +298,8 @@ def show_report(title: str, tvdb_id: int, episodes: list[dict], result: MatchRes
         "not_filled": not_filled,
         "problem": None,
         "counts": {"episodes": with_files, "complete": max(with_files - gaps, 0), "gaps": gaps,
-                   "filled": len(fills), "not_filled": len(not_filled), "refused_seasons": len(refused),
+                   "filled": filled, "filled_tmdb": len(from_tmdb), "filled_tvmaze": len(from_tvmaze),
+                   "not_filled": len(not_filled), "refused_seasons": len(refused),
                    "worth_a_look": worth, "normal": len(not_filled) - worth},
     }
 
@@ -264,14 +327,20 @@ def tvdb_line(reports: list[dict]) -> str | None:
     episodes = sum(r["counts"]["episodes"] for r in counted)
     complete = sum(r["counts"]["complete"] for r in counted)
     filled = sum(r["counts"]["filled"] for r in counted)
+    by_tvmaze = sum(r["counts"].get("filled_tvmaze", 0) for r in counted)
     left = sum(r["counts"]["not_filled"] for r in counted)
     text = f"Plex got {_plural_n(episodes, 'episode')} across {_plural_n(len(counted), 'show')}. "
     if filled + left == 0:
         text += "All of them came complete from TheTVDB (through Sonarr)."
     else:
+        if by_tvmaze:
+            by_tmdb = filled - by_tvmaze
+            where = (f"{_n(by_tmdb)} {'was' if by_tmdb == 1 else 'were'} filled from TMDB, {_n(by_tvmaze)} from "
+                     f"TVmaze")
+        else:
+            where = f"{_n(filled)} {'was' if filled == 1 else 'were'} filled from TMDB"
         text += (f"{_n(complete)} came complete from TheTVDB (through Sonarr). {_n(filled + left)} "
-                 f"{'was' if filled + left == 1 else 'were'} missing something there: {_n(filled)} "
-                 f"{'was' if filled == 1 else 'were'} filled from TMDB and {_n(left)} "
+                 f"{'was' if filled + left == 1 else 'were'} missing something there: {where} and {_n(left)} "
                  f"{'was' if left == 1 else 'were'} left as {'it was' if left == 1 else 'they were'}.")
     old = len(reports) - len(counted)
     if old:
@@ -284,7 +353,7 @@ def _plural_n(n: int, one: str) -> str:
     return f"{_n(n)} {one if n == 1 else one + 's'}"
 
 
-def overview(reports: list[dict], tmdb_on: bool = True) -> dict:
+def overview(reports: list[dict], tmdb_on: bool = True, tvmaze_on: bool = False) -> dict:
     """TheTVDB first, then the answer to "does anything need my attention?"."""
     problems = [r for r in reports if r.get("problem")]
     worth = sum((r.get("counts") or {}).get("worth_a_look", 0) for r in reports)
@@ -303,19 +372,22 @@ def overview(reports: list[dict], tmdb_on: bool = True) -> dict:
         status = NORMAL
     tvdb = tvdb_line(reports)
     lines = []
-    if not tmdb_on:
+    if not tmdb_on and tvmaze_on:
+        lines.append("TMDB isn't set up (no TMDB_API_KEY), so only TVmaze fills gaps. Adding a TMDB key would fill "
+                     "more.")
+    elif not tmdb_on:
         lines.append("TMDB isn't set up (no TMDB_API_KEY), so Episodarr isn't filling anything. That's fine if you "
                      "only want Sonarr's data.")
     if not reports:
-        if tmdb_on:
+        if tmdb_on or tvmaze_on:
             lines.append("No show has been checked yet. Shows appear here after Plex refreshes them.")
     else:
         if tvdb is None:
             lines.append(f"{_plural(filled, 'episode')} filled from TMDB.")
         if normal:
             lines.append(f"{_plural(normal, 'episode')} left as {'it was' if normal == 1 else 'they were'}, because "
-                         f"the match wasn't certain or TMDB had nothing to add. That's normal: a wrong title is worse "
-                         f"than a missing one.")
+                         f"the match wasn't certain or {'TMDB and TVmaze' if tvmaze_on else 'TMDB'} had nothing to "
+                         f"add. That's normal: a wrong title is worse than a missing one.")
         if seasons:
             lines.append(f"{_plural(seasons, 'season')} where TMDB wasn't used, so {'its' if seasons == 1 else 'their'} "
                          f"gaps stayed as TheTVDB has them. Also normal; the reasons are below.")

@@ -27,7 +27,7 @@ TheTVDB account or key needed).
 - Sonarr v4 and its API key (Sonarr > Settings > General > API Key).
 - Docker with Docker Compose.
 - Optional: a free TMDB API key, to fill missing titles, summaries and pictures (themoviedb.org > Settings >
-  API; use the "API Key", not the "Read Access Token").
+  API; use the "API Key", not the "Read Access Token"). TVmaze, the second backup, needs no key.
 
 ### 2. Install it
 
@@ -49,6 +49,7 @@ TheTVDB account or key needed).
          SONARR_URL: ${SONARR_URL:?set SONARR_URL, for example http://192.168.1.50:8989}
          SONARR_API_KEY: ${SONARR_API_KEY:?set SONARR_API_KEY (Sonarr > Settings > General > API Key)}
          TMDB_API_KEY: ${TMDB_API_KEY:-}    # optional: fills missing titles, summaries and pictures
+         TVMAZE_ENABLED: ${TVMAZE_ENABLED:-true}   # the second backup; false turns it off
          LOG_LEVEL: info
          PUID: "1000"                       # your user id (run: id -u)
          PGID: "1000"                       # your group id (run: id -g)
@@ -73,7 +74,7 @@ TheTVDB account or key needed).
    docker compose up -d
    ```
 5. Check it: open `http://<this machine>:8790/health` in a browser. A green box should say "Everything is working.",
-   with a row each for Episodarr, Sonarr and TMDB saying what their state means (TMDB shows "Off" if you left its key
+   with a row each for Episodarr, Sonarr, TMDB and TVmaze saying what their state means (TMDB shows "Off" if you left its key
    empty, which is fine). If something is wrong the box is red and says what to check. Programs and monitoring tools
    get the same facts as JSON from `/health` (or always from `/health.json`): `"status": "ok"`, and an answer code of
    200, or 503 when something is wrong. If a setting is missing, the container stops and `docker logs episodarr`
@@ -173,9 +174,12 @@ run step 8 again with the same save. Switching back can lose show posters too; t
   episode aired on the same day (or one day off when nothing else is close), the rest of that season's dates
   agree, and the episodes around it agree too. If any check fails, the gap stays as it is, because a wrong
   title is worse than "Episode 7". Specials are never filled.
+- **What TMDB couldn't fill, from TVmaze** (on by default, no key needed), with exactly the same checks against
+  TVmaze's own episode list. TMDB's fill always comes first; TVmaze only fills what's still missing. If TVmaze can't
+  be reached, shows are served without it and Plex is never asked to wait for it.
 - **Posters and backgrounds** from TheTVDB (through Sonarr), with TMDB's offered as choices.
 - **Cast, genres, theme music and the rest** come from Plex Series, second in the agent.
-- **An episode data report** at `/report` that says how much came complete from TheTVDB, what TMDB filled, and
+- **An episode data report** at `/report` that says how much came complete from TheTVDB, what TMDB and TVmaze filled, and
   whether anything needs your attention, with a reason for every gap it left alone (see
   [The episode data report](#the-episode-data-report)).
 
@@ -185,11 +189,12 @@ run step 8 again with the same save. Switching back can lose show posters too; t
 |---|---|---|
 | `SONARR_URL` | yes | Sonarr's address, for example `http://192.168.1.50:8989` |
 | `SONARR_API_KEY` | yes | Sonarr > Settings > General > API Key |
-| `TMDB_API_KEY` | no | Turns on gap-filling and TMDB pictures. Without it, Episodarr uses Sonarr's data only |
+| `TMDB_API_KEY` | no | Turns on gap-filling and TMDB pictures. Without it, only TVmaze fills gaps (or nothing, if TVmaze is off too) |
+| `TVMAZE_ENABLED` | no | `true` (default) or `false`. `false` means TVmaze is never asked for anything |
 | `PUID`, `PGID` | no | The user and group Episodarr runs as and that owns its `data` folder, default `1000` (use `id -u` and `id -g`) |
 | `PORT` | no | Port inside the container, default `8790` |
 | `LOG_LEVEL` | no | `debug`, `info` (default), `warning` or `error` |
-| `CACHE_DIR` | no | Episodarr's data folder: TMDB answers (kept for 7 days) and the episode data report, default `/data` in the container |
+| `CACHE_DIR` | no | Episodarr's data folder: TMDB and TVmaze answers (kept for 7 days) and the episode data report, default `/data` in the container |
 
 Keys never appear in the log, on the health page or on the report.
 
@@ -204,7 +209,7 @@ In the folder with your `docker-compose.yml`:
 docker compose pull
 docker compose up -d
 ```
-Your settings, TMDB cache, episode data report and saved posters are kept. Tools that update containers automatically (such as
+Your settings, TMDB and TVmaze caches, episode data report and saved posters are kept. Tools that update containers automatically (such as
 Watchtower) work too.
 
 To build the image yourself instead, clone this repository, copy `docker-compose.example.yml` to
@@ -212,29 +217,32 @@ To build the image yourself instead, clone this repository, copy `docker-compose
 
 ### The episode data report
 
-Open `http://<server>:8790/report` in a browser. Episodarr gives Plex what TheTVDB has (through Sonarr), and TMDB is
-only a backup for episodes TheTVDB is missing a title, summary or picture for. The report reads the same way. The box
-at the top starts with TheTVDB, for example: "Plex got 4,210 episodes across 86 shows. 4,150 came complete from
-TheTVDB (through Sonarr). 60 were missing something there: 48 were filled from TMDB and 12 were left as they were."
+Open `http://<server>:8790/report` in a browser. Episodarr gives Plex what TheTVDB has (through Sonarr). TMDB is
+only a backup for episodes TheTVDB is missing a title, summary or picture for, and TVmaze a second backup for what
+TMDB couldn't fill. The report reads the same way. The box at the top starts with TheTVDB, for example: "Plex got
+4,210 episodes across 86 shows. 4,150 came complete from TheTVDB (through Sonarr). 60 were missing something there:
+48 were filled from TMDB, 5 from TVmaze and 7 were left as they were."
 Then it answers the question that matters: "Nothing needs your attention.", "Nothing is broken. 3 episodes are worth
 a look", or "1 problem needs your attention." Below it, everything is in one of three groups:
 
 | Group | What it means | What to do |
 |---|---|---|
-| **Problem** | Episodarr couldn't do its job for a show: TMDB couldn't be reached or refused the key. Plex got Sonarr's data (or was asked to try again later). | Check `/health` and `TMDB_API_KEY`. It clears by itself the next time the show is checked successfully. |
+| **Problem** | Episodarr couldn't do its job for a show: TMDB couldn't be reached or refused the key, or TVmaze couldn't be reached. Plex got Sonarr's data (or was asked to try again later, never because of TVmaze). | Check `/health` and `TMDB_API_KEY`. It clears by itself the next time the show is checked successfully. |
 | **Worth a look** | An episode with a file that Plex will still show with a placeholder title, like "Episode 7" or "TBA". Nothing is broken. | Usually the title is missing on TheTVDB, where Sonarr gets it. Once it's added there, the next Plex refresh shows it. |
 | **Normal** | Episodarr played safe: a summary or picture it couldn't be sure of, a season TMDB wasn't used for, or specials (never filled). | Nothing. A wrong title is worse than a missing one. |
 
 Each show with something missing on TheTVDB has its own line, for example "Sister Wives (212 episodes, 150 complete
-from TheTVDB, 48 gaps filled from TMDB, 14 left)". Every episode left alone says what's missing on TheTVDB and why
-TMDB didn't fill it, for example: "Two episodes aired on 7 January 2018 (a double-episode night, for example), so the
+from TheTVDB, 48 gaps filled from TMDB, 3 gaps filled from TVmaze, 11 left)". Every episode left alone says what's
+missing on TheTVDB and why TMDB (and TVmaze) didn't fill it, for example: "Two episodes aired on 7 January 2018 (a double-episode night, for example), so the
 date can't tell them apart, and Episodarr doesn't guess which is which." When there was no TMDB check at all, it says
-so: TMDB isn't set up, the show isn't on TMDB, or TMDB has no episode lists for it.
+so: TMDB isn't set up, the show isn't on TMDB, or TMDB has no episode lists for it. TVmaze's part says why it
+couldn't help either (for example "This show isn't on TVmaze either.").
 
 A season is only mentioned when TMDB wasn't trusted for it and that left an episode's gap unfilled, for example:
 "Season 9 kept Sonarr's data. S09E05 (missing a picture) wasn't filled from TMDB. TMDB and Sonarr disagree on 1 of
 the 8 titles they both have, so Episodarr doesn't trust TMDB's dates for this season (it needs 90% to agree)." The
-episodes it filled are folded away under each show, with the TMDB episode and date each one came from. Shows with
+episodes it filled are folded away under each show, with the source (TMDB or TVmaze), and the episode and date
+each one came from. Every TVmaze fill links to the TVmaze page it came from. Shows with
 nothing missing on TheTVDB are folded together at the end, under "Complete from TheTVDB".
 
 The report covers the shows Plex has refreshed, with or without a TMDB key. It's saved in the data folder
@@ -295,6 +303,8 @@ Measured on a library of 420 shows, 1,430 seasons and 19,000 episodes (Plex on t
 - **Two episodes in one file:** Plex shows the file under the first episode, as it always does.
 - **Episodarr is down:** Plex keeps what it already has. New episodes get their details once it's back.
 - **Sonarr is down:** Episodarr tells Plex to try again later, so nothing already stored is replaced.
+- **TVmaze is down:** shows are served with Sonarr's and TMDB's data, the report lists the show as a problem until
+  its next good check, and the health page stays green (TVmaze's row says it can't be reached).
 - **Shows Sonarr doesn't manage:** Episodarr finds shows by their folder, then by title and year, so it can't
   match a show Sonarr doesn't have. An existing one keeps the details it has; a new one gets none. Add it to
   Sonarr.
@@ -306,7 +316,7 @@ Measured on a library of 420 shows, 1,430 seasons and 19,000 episodes (Plex on t
 - TV libraries only. English only.
 - One Sonarr only. If you run a second Sonarr (for 4K or anime, for example), Episodarr only knows the shows in
   the one `SONARR_URL` points to. Shows that are only in the other one get no details from it.
-- Where TheTVDB and TMDB both only have "Episode N" for an episode, that's what Plex shows, even if Plex Series
+- Where TheTVDB, TMDB and TVmaze all only have "Episode N" for an episode, that's what Plex shows, even if Plex Series
   had a real title from Plex's own data.
 - Where Episodarr has no picture for an episode, Plex may use one from Plex Series, which picks it by TMDB's
   numbering. On a show numbered differently, that picture could belong to another episode. Titles, summaries and
@@ -316,6 +326,13 @@ Measured on a library of 420 shows, 1,430 seasons and 19,000 episodes (Plex on t
 ## License
 
 GPL-3.0. See [LICENSE](LICENSE).
+
+## Credits
+
+Episode titles, summaries and pictures that TheTVDB and TMDB don't have can come from
+[TVmaze](https://www.tvmaze.com/), used under its [CC BY-SA](https://creativecommons.org/licenses/by-sa/4.0/)
+licence. Every gap filled from TVmaze links to its TVmaze page in the episode data report. Gaps can also be filled
+from [TMDB](https://www.themoviedb.org/). Episodarr uses the TMDB API but is not endorsed or certified by TMDB.
 
 ## AI Disclosure
 

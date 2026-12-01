@@ -1,0 +1,31 @@
+name: I'd like Episodarr to…
+description: Suggest something new, or a change to how something works.
+labels: ['enhancement']
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for the idea. A few things are out of scope by design: Episodarr never changes anything in Sonarr,
+        never renumbers episodes or matches them by episode number (Sonarr's numbering always wins), and only
+        serves TV libraries. Ideas that need any of those are unlikely to be added.
+  - type: textarea
+    id: what
+    attributes:
+      label: What you'd like
+      description: Describe what Episodarr would do, for example what Plex would show or what the report would say.
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why it would help
+      description: What you're trying to do today, and what gets in the way. A show and episode where it matters is a big help.
+    validations:
+      required: true
+  - type: dropdown
+    id: tmdb
+    attributes:
+      label: Is TMDB_API_KEY set?
+      options:
+        - "Yes"
+        - "No"

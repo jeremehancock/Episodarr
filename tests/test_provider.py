@@ -2,25 +2,28 @@ import json
 
 import pytest
 
-from conftest import TEST_KEY, TEST_URL, FakeSonarr, FakeTmdb
+from conftest import TEST_KEY, TEST_URL, FakeSonarr, FakeTmdb, FakeTvmaze
 from episodarr.config import load_settings
 from episodarr.provider import IDENTIFIER, create_app
 from episodarr.report import ReportStore
 from episodarr.sonarr import SonarrClient
 from episodarr.tmdb import Cache, TmdbClient
+from episodarr.tvmaze import TvmazeClient
 
 TMDB_KEY = "tmdbtestkey000111222333444555666"
 ENV = {"SONARR_URL": TEST_URL, "SONARR_API_KEY": TEST_KEY, "TMDB_API_KEY": TMDB_KEY}
 
 
 class Env:
-    def __init__(self, tmdb_on=True):
-        self.sonarr_http, self.tmdb_http = FakeSonarr(), FakeTmdb()
+    def __init__(self, tmdb_on=True, tvmaze_on=False, reports=None):
+        self.sonarr_http, self.tmdb_http, self.tvmaze_http = FakeSonarr(), FakeTmdb(), FakeTvmaze()
         settings = load_settings(ENV if tmdb_on else {k: v for k, v in ENV.items() if k != "TMDB_API_KEY"})
         sonarr = SonarrClient(TEST_URL, TEST_KEY, http=self.sonarr_http)
         tmdb = TmdbClient(TMDB_KEY, Cache(":memory:"), http=self.tmdb_http, sleep=lambda s: None) if tmdb_on else None
-        self.reports = ReportStore()
-        self.client = create_app(settings, sonarr, tmdb, self.reports).test_client()
+        tvmaze = (TvmazeClient(Cache(":memory:"), http=self.tvmaze_http, sleep=lambda s: None, spacing=0)
+                  if tvmaze_on else None)
+        self.reports = reports or ReportStore()
+        self.client = create_app(settings, sonarr, tmdb, self.reports, tvmaze=tvmaze).test_client()
 
     def get(self, path, **kw):
         return self.client.get(path, **kw)

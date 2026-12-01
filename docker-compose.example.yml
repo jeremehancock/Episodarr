@@ -13,6 +13,7 @@ services:
       SONARR_URL: ${SONARR_URL:?set SONARR_URL, for example http://192.168.1.50:8989}
       SONARR_API_KEY: ${SONARR_API_KEY:?set SONARR_API_KEY (Sonarr > Settings > General > API Key)}
       TMDB_API_KEY: ${TMDB_API_KEY:-}    # optional: fills missing titles, summaries and pictures
+      TVMAZE_ENABLED: ${TVMAZE_ENABLED:-true}   # the second backup; false turns it off
       LOG_LEVEL: info
       PUID: "1000"                       # your user id (id -u); the data folder will belong to it
       PGID: "1000"                       # your group id (id -g)

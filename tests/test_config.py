@@ -61,3 +61,18 @@ def test_logging_filter_scrubs_every_line(caplog):
     with caplog.at_level(logging.INFO, logger="episodarr.test"):
         log.info("calling %s with %s", "https://x/?api_key=tmdbsecret123", "abc123sonarrkeyvalue")
     assert "tmdbsecret123" not in caplog.text and "abc123sonarrkeyvalue" not in caplog.text
+
+
+def test_tvmaze_on_by_default():
+    assert load_settings(GOOD).tvmaze_enabled
+
+
+@pytest.mark.parametrize("value, on", [("true", True), ("TRUE", True), ("false", False), (" False ", False), ("", True)])
+def test_tvmaze_setting(value, on):
+    assert load_settings({**GOOD, "TVMAZE_ENABLED": value}).tvmaze_enabled is on
+
+
+def test_tvmaze_mistyped():
+    with pytest.raises(ConfigError) as err:
+        load_settings({**GOOD, "TVMAZE_ENABLED": "no"})
+    assert str(err.value) == "TVMAZE_ENABLED must be true or false (it is 'no')."
