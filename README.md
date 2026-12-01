@@ -1,7 +1,7 @@
 # Episodarr
 
 > [!NOTE]
-> I built Episodarr for my own Plex server, to keep my TV episodes in TheTVDB's order after Plex stops using
+> I built Episodarr for my own Plex server, to keep my TV episodes in TheTVDB's order once Plex no longer uses
 > TheTVDB. It works well on my library, but it hasn't been tried on many others, so there may be edge cases I
 > haven't run into. If something looks wrong, please [open an issue](https://github.com/jeremehancock/Episodarr/issues).
 
@@ -10,10 +10,10 @@ S10E11 is the episode Plex shows as S10E11, with that episode's title and summar
 container that Plex asks for show and episode details (a "custom metadata provider", Plex Media Server 1.43 or
 newer).
 
-**It's for you if** you use Sonarr and Plex together and want Plex's episode numbers to match your files. Plex
-stops using TheTVDB on 3 December 2026 and its own TV agent then follows TMDB's episode order. For most shows
+**It's for you if** you use Sonarr and Plex together and want Plex's episode numbers to match your files. From 3
+December 2026 Plex no longer uses TheTVDB, and its own TV agent follows TMDB's episode order. For most shows
 that's fine, but for some the two databases number episodes differently or TMDB is missing episodes, so Plex
-would label files as the wrong episodes. Episodarr gives Plex TheTVDB's numbering straight from your Sonarr (no
+labels files as the wrong episodes. Episodarr gives Plex TheTVDB's numbering straight from your Sonarr (no
 TheTVDB account or key needed).
 
 **On this page:** [Quick start](#quick-start) ·
