@@ -315,3 +315,13 @@ def test_old_entries_add_nothing_to_thetvdb_totals():
     eps = _with_files([s_ep(1, 1, "2020-01-01", "T", "Text", True)])
     top = overview([old, show_report("New", 10, eps)])
     assert top["tvdb"].startswith("Plex got 1 episode across 1 show.") and "1 show checked by an older version" in top["tvdb"]
+
+
+def test_worth_a_look_lists_start_folded():
+    # A long page is easier to scan with one line per show; each opens on a click.
+    from episodarr.report_page import render
+    eps = _with_files([s_ep(3, 7, "2021-05-02", "TBA")])
+    report = show_report("Temptation Island (US)", 2, eps, match(eps, tmdb(t_ep(3, 1, "2021-03-01"))))
+    page = render([report], True, False)
+    assert "Temptation Island (US): 1 episode</summary>" in page
+    assert "<details open" not in page
