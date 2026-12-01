@@ -178,10 +178,14 @@ def _as_tvmaze(text: str) -> str:
     return text.replace("TMDB", "TVmaze")
 
 
-SAME_FOR_BOTH = ("no_air_date", "sonarr_same_day")  # about Sonarr's side, so TVmaze can't do better
+def _same_reason(a, b) -> bool:
+    """Both sources failed for the identical reason (same kind, same episode or date). A season
+    reason is never "the same": its explanation depends on that source's own season check."""
+    return (getattr(a, "kind", None) == getattr(b, "kind", None) and getattr(a, "kind", None) != "season_untrusted"
+            and getattr(a, "facts", None) == getattr(b, "facts", None))
 
 
-def _tvmaze_text(sid: int, tmdb_kind: str, backup: Backup | None) -> str:
+def _tvmaze_text(sid: int, tmdb_why, backup: Backup | None) -> str:
     """Why TVmaze didn't fill a gap either, or "" when TVmaze is off."""
     if backup is None or backup.state == "off":
         return ""
@@ -192,7 +196,7 @@ def _tvmaze_text(sid: int, tmdb_kind: str, backup: Backup | None) -> str:
     why = backup.result.unmatched.get(sid) if backup.result else None
     if why is None:
         return "TVmaze has this episode, but it's missing the same things."
-    if why.kind in SAME_FOR_BOTH and why.kind == tmdb_kind:
+    if _same_reason(why, tmdb_why):
         return "The same goes for TVmaze."
     return "As for TVmaze: " + _as_tvmaze(explain(why, backup.result.seasons))
 
@@ -260,7 +264,7 @@ def show_report(title: str, tvdb_id: int, episodes: list[dict], result: MatchRes
         missing = _missing(ep)
         placeholder = "title" in missing
         kind = getattr(why, "kind", "no_match")
-        explanation = " ".join(t for t in (explain(why, seasons), _tvmaze_text(sid, kind, backup)) if t)
+        explanation = " ".join(t for t in (explain(why, seasons), _tvmaze_text(sid, why, backup)) if t)
         row = {
             "episode": f"S{ep['seasonNumber']:02d}E{ep['episodeNumber']:02d}",
             "sonarr_title": ep.get("title") or "",

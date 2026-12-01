@@ -117,11 +117,46 @@ def test_saved_040_entry_still_renders():
 
 
 def test_every_tvmaze_state_has_a_sentence():
+    from episodarr.airdate import Why
     from episodarr.report import Backup, _tvmaze_text
-    assert _tvmaze_text(1, "tmdb_none_near", Backup("not_on_tvmaze")) == "This show isn't on TVmaze either."
-    assert _tvmaze_text(1, "tmdb_none_near", Backup("unreachable")) == "TVmaze couldn't be reached this time."
-    assert _tvmaze_text(1, "tmdb_none_near", Backup("off")) == ""
-    assert _tvmaze_text(1, "tmdb_none_near", None) == ""
+    tmdb = Why("tmdb_none_near", "x", date="2015-06-28")
+    assert _tvmaze_text(1, tmdb, Backup("not_on_tvmaze")) == "This show isn't on TVmaze either."
+    assert _tvmaze_text(1, tmdb, Backup("unreachable")) == "TVmaze couldn't be reached this time."
+    assert _tvmaze_text(1, tmdb, Backup("off")) == ""
+    assert _tvmaze_text(1, tmdb, None) == ""
+
+
+def _checked(why):
+    from episodarr.airdate import MatchResult
+    from episodarr.report import Backup
+    return Backup("checked", MatchResult(unmatched={1: why}))
+
+
+def test_identical_reason_is_said_once():
+    from episodarr.airdate import Why
+    from episodarr.report import _tvmaze_text
+    tmdb = Why("neighbour_no_match", "x", neighbour="S01E03")
+    assert _tvmaze_text(1, tmdb, _checked(Why("neighbour_no_match", "y", neighbour="S01E03"))) \
+        == "The same goes for TVmaze."
+
+
+def test_different_reasons_are_both_said():
+    from episodarr.airdate import Why
+    from episodarr.report import _tvmaze_text
+    tmdb = Why("neighbour_no_match", "x", neighbour="S01E03")
+    other_neighbour = _tvmaze_text(1, tmdb, _checked(Why("neighbour_no_match", "y", neighbour="S01E05")))
+    assert other_neighbour.startswith("As for TVmaze: The episode next to it (S01E05) has no TVmaze match")
+    other_kind = _tvmaze_text(1, tmdb, _checked(Why("tmdb_none_near", "y", date="2016-07-16")))
+    assert other_kind.startswith("As for TVmaze: TVmaze has no episode within a day of 16 July 2016")
+
+
+def test_season_reasons_are_never_merged():
+    from episodarr.airdate import MatchResult, SeasonVerdict, Why
+    from episodarr.report import Backup, _tvmaze_text
+    why = Why("season_untrusted", "x", season=10)
+    verdict = SeasonVerdict(season=10, trusted=False, check="title", reason="r", compared=7, agreed=3, candidates=7)
+    text = _tvmaze_text(1, why, Backup("checked", MatchResult(seasons={10: verdict}, unmatched={1: why})))
+    assert text.startswith("As for TVmaze: TVmaze wasn't used for season 10. TVmaze and Sonarr disagree on 4 of the 7")
 
 
 def test_health_json_has_tvmaze_and_stays_200_when_it_is_down():
