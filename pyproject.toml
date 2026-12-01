@@ -21,6 +21,9 @@ test = ["pytest>=8"]
 [tool.setuptools]
 packages = ["episodarr"]
 
+[tool.setuptools.package-data]
+episodarr = ["favicon.svg"]
+
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 pythonpath = ["tests"]

@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import logging
 import re
+from importlib.resources import files
 
 from flask import Flask, Response, jsonify, request
 
@@ -25,6 +26,8 @@ from .showmatch import find_series
 from .sonarr import SonarrClient, SonarrError, SonarrUnreachable
 from .tmdb import TmdbClient
 from .tvmaze import TvmazeClient
+
+FAVICON = (files(__package__) / "favicon.svg").read_bytes()  # shipped inside the package (pyproject package-data)
 
 log = logging.getLogger(__name__)
 
@@ -522,6 +525,10 @@ def create_app(
     def report_json():
         shows = current_reports()
         return jsonify({"summary": overview(shows, tmdb is not None, tvmaze is not None), "shows": shows})
+
+    @app.get("/favicon.svg")
+    def favicon():
+        return Response(FAVICON, mimetype="image/svg+xml", headers={"Cache-Control": "public, max-age=86400"})
 
     @app.get("/report")
     def report_page():

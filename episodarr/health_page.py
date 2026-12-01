@@ -7,7 +7,7 @@ from __future__ import annotations
 from html import escape
 
 from .health import TMDB_OFF
-from .page_style import STYLE
+from .page_style import ICON_LINK, STYLE
 
 
 def _tag(cls: str, text: str) -> str:
@@ -54,6 +54,7 @@ def render(page: dict, report_headline: str | None = None) -> str:
               if report_headline else "<h2>Episode data report</h2><p><a href='report'>Open the report</a>.</p>")
     return ("<!doctype html><html lang='en'><head><meta charset='utf-8'>"
             "<meta name='viewport' content='width=device-width,initial-scale=1'>"
+            f"{ICON_LINK}"
             f"<title>Episodarr health</title><style>{STYLE}</style></head><body>"
             f"<h1>Episodarr health</h1>{box}{table}{report}"
             "<p class='muted'>The same facts as data, for programs: <a href='health.json'>health.json</a>.</p>"

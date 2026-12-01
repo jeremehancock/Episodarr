@@ -10,7 +10,7 @@ from __future__ import annotations
 import time
 from html import escape
 
-from .page_style import STYLE
+from .page_style import ICON_LINK, STYLE
 from .report import NORMAL, PROBLEM, WORTH_A_LOOK, has_tvdb_counts, listed_seasons, nice_date, overview
 
 OPEN_UP_TO = 10  # a show's "worth a look" list starts open when it is this short
@@ -200,6 +200,7 @@ def render(reports: list[dict], tmdb_on: bool = True, tvmaze_on: bool = False) -
                   f"came from TheTVDB, so {not_needed} needed.</p><ul>{items}</ul></details>")
     return ("<!doctype html><html lang='en'><head><meta charset='utf-8'>"
             "<meta name='viewport' content='width=device-width,initial-scale=1'>"
+            f"{ICON_LINK}"
             f"<title>Episodarr episode data report</title><style>{STYLE}</style></head><body>"
             f"<h1>Episodarr episode data report</h1>{summary}{_problems(reports)}{_worth(reports, tvmaze_on)}{shows}"
             f"{HOW_TO_READ.replace('{tvmaze}', TVMAZE_NOTE if tvmaze_on else '').replace('{or_tvmaze}', ' or TVmaze' if tvmaze_on else '')}"
