@@ -442,3 +442,11 @@ def test_report_page_skips_seasons_saved_by_an_older_version(env):
                                            "explanation": "No episode in this season matched a TMDB episode by date"}]})
     page = env.get("/report").get_data(as_text=True)
     assert "Top Gear" in page and "No episode in this season matched" not in page
+
+
+def test_complete_shows_are_tagged_complete_not_normal():
+    env = Env()
+    env.get("/library/metadata/tvdb-72173")  # Arrested Development: nothing missing
+    page = env.get("/report").get_data(as_text=True)
+    assert "<h2><span class='tag normal'>Complete</span> Complete from TheTVDB</h2>" in page
+    assert "<strong>Complete</strong>: TheTVDB had everything" in page

@@ -157,12 +157,14 @@ HOW_TO_READ = (
     "that aired on the same day, and only uses it when that day has exactly one episode on both sites and the rest "
     "of the season agrees. If anything doesn't line up, it leaves the gap alone, because a wrong title is worse than "
     "\"Episode 7\".</p>"
-    "<ul><li><strong>Problem</strong>: Episodarr couldn't reach TMDB (or TMDB refused its key), so it couldn't do "
-    "its job for that show.</li>"
+    "<ul><li><strong>Problem</strong>: Episodarr couldn't reach TMDB{or_tvmaze} (or TMDB refused its key), so it "
+    "couldn't do its whole job for that show.</li>"
     "<li><strong>Worth a look</strong>: an episode Plex will show with a placeholder title. Not an error, but "
     "something you can see.</li>"
     "<li><strong>Normal</strong>: Episodarr played safe. A missing summary or picture, a season TMDB wasn't used for, "
-    "or specials (never filled).</li></ul>"
+    "or specials (never filled).</li>"
+    "<li><strong>Complete</strong>: TheTVDB had everything these shows' episodes need, so there was nothing to fill."
+    "</li></ul>"
     "{tvmaze}"
     "<p class='muted'>The report covers shows Plex has refreshed and is kept across restarts. Shows removed from "
     "Sonarr drop off. The same report as data: <a href='report.json'>report.json</a>.</p>"
@@ -191,12 +193,12 @@ def render(reports: list[dict], tmdb_on: bool = True, tvmaze_on: bool = False) -
     if complete:
         not_needed = "neither TMDB nor TVmaze was" if tvmaze_on else "TMDB wasn't"
         items = "".join(f"<li>{escape(r['show'])}: {_plural(r['counts']['episodes'], 'episode')}</li>" for r in complete)
-        shows += (f"<h2>{_tag(NORMAL)} Complete from TheTVDB</h2><details><summary>Complete from TheTVDB "
+        shows += (f"<h2><span class='tag normal'>Complete</span> Complete from TheTVDB</h2><details><summary>Complete from TheTVDB "
                   f"({_plural(len(complete), 'show')})</summary><p class='muted'>Everything these shows' episodes need "
                   f"came from TheTVDB, so {not_needed} needed.</p><ul>{items}</ul></details>")
     return ("<!doctype html><html lang='en'><head><meta charset='utf-8'>"
             "<meta name='viewport' content='width=device-width,initial-scale=1'>"
             f"<title>Episodarr episode data report</title><style>{STYLE}</style></head><body>"
             f"<h1>Episodarr episode data report</h1>{summary}{_problems(reports)}{_worth(reports, tvmaze_on)}{shows}"
-            f"{HOW_TO_READ.replace('{tvmaze}', TVMAZE_NOTE if tvmaze_on else '')}"
+            f"{HOW_TO_READ.replace('{tvmaze}', TVMAZE_NOTE if tvmaze_on else '').replace('{or_tvmaze}', ' or TVmaze' if tvmaze_on else '')}"
             "</body></html>")
