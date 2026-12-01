@@ -27,8 +27,15 @@ Talk to the owner in plain English, no em dashes, answer first (their global CLA
   checks. If a push or PR command is refused, give the owner the exact command to run themselves as
   `! <command>` (one per code box, expected result on the line after the box) and carry on from
   their result. Never try to get around a refusal.
-- The owner merges pull requests on GitHub. Merging `main` publishes `bozodev/episodarr:latest`
-  (Watchtower then updates the owner's server), so it is always their call.
+- The owner merges pull requests on GitHub. Merging `main` publishes `bozodev/episodarr:latest`, so it
+  is always their call.
+- **The owner's own server runs `:dev` all the time** (owner's choice, 2026-12-01). They are the only
+  developer and nothing else changes `dev` (no bots, no scheduled builds), so `:dev` only moves when a push
+  is about to be tested, and it equals `:latest` again after each release. So: never tell them to switch
+  tags, to `:dev` for a check or back to `:latest` after a release.
+- **Because a push to `dev` reaches the owner's real library**, warn them before pushing anything that
+  touches episode IDs (ratingKeys, guids), numbering or which file is which episode: watch history hangs
+  on those. They may want to switch to `:latest` for that one test. Push only after they answer.
 
 ## Step 1: establish state
 
@@ -134,8 +141,9 @@ After the `:dev` publish succeeds, on the laptop: pull `bozodev/episodarr:dev`, 
 `.env` text straight out of the README's "Install it" (with `:dev` in place of `:latest`, made-up keys, the
 owner's `id -u`/`id -g`), start it in a scratch folder and check it is healthy, reports the new
 version, runs as that user, owns `data`, answers Plex's description request and has no restarts. Clean
-everything up. Then tell the owner what was checked and ask them to try what the change is for (on
-their own server only with their OK, the way they want it done).
+everything up. Then tell the owner what was checked and ask them to try what the change is for. Their
+server already runs `:dev`, so they only pull it if their updater hasn't yet; reading their server (even
+over the web, read-only) still needs their OK each time, the way they want it done.
 
 ## Bumping VERSION
 
@@ -167,7 +175,7 @@ Write the body to a scratchpad file. Cover: why (the problem, not the patch), wh
 was verified, and the release impact:
 
 - `VERSION` newer than the latest tag: merging publishes `:latest`, `:<version>`, a `v<version>` tag
-  and a GitHub release, and Watchtower updates the owner's install.
+  and a GitHub release, and installs that follow `:latest` (with Watchtower or similar) update.
 - `VERSION` equals the latest tag: merging refreshes `:latest` only.
 
 End the body with the attribution lines the session gives for pull requests.
