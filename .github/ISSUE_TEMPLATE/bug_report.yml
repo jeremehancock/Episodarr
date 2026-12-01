@@ -1,0 +1,58 @@
+name: Something looks wrong
+description: An episode with the wrong number, title, summary or picture, or Episodarr not working.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting it. Episodarr was built on one library, so edge cases like yours are how it gets better.
+
+        **Never paste an API key or a Plex token.** Episodarr's log, `/health` and `/report` never show them, but
+        double-check anything you copy from elsewhere, such as your compose file or `.env`.
+  - type: input
+    id: version
+    attributes:
+      label: Episodarr version
+      description: Shown on the `/health` page, for example 0.4.0.
+    validations:
+      required: true
+  - type: input
+    id: versions
+    attributes:
+      label: Sonarr and Plex Media Server versions
+      placeholder: Sonarr 4.0.20, Plex Media Server 1.43.0
+    validations:
+      required: true
+  - type: input
+    id: show
+    attributes:
+      label: Show and episode
+      description: The show's name and year, and the season and episode if it's about one episode.
+      placeholder: Top Gear (2002), S10E01
+  - type: textarea
+    id: what
+    attributes:
+      label: What Plex shows, and what it should show
+      description: For example the title, summary, picture or episode number Plex shows, and what Sonarr has for that file.
+    validations:
+      required: true
+  - type: textarea
+    id: report
+    attributes:
+      label: The show's line from /report
+      description: Open `http://<machine running Episodarr>:8790/report` and copy what it says about the show, if anything.
+  - type: dropdown
+    id: tmdb
+    attributes:
+      label: Is TMDB_API_KEY set?
+      options:
+        - "Yes"
+        - "No"
+    validations:
+      required: true
+  - type: textarea
+    id: log
+    attributes:
+      label: Log
+      description: The lines from `docker logs episodarr` around when you refreshed the show in Plex. Set `LOG_LEVEL` to `debug` for more detail.
+      render: text
