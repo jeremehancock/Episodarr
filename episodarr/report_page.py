@@ -13,7 +13,6 @@ from html import escape
 from .page_style import ICON_LINK, STYLE
 from .report import NORMAL, PROBLEM, WORTH_A_LOOK, has_tvdb_counts, listed_seasons, nice_date, overview
 
-OPEN_UP_TO = 10  # a show's "worth a look" list starts open when it is this short
 
 _CLASS = {NORMAL: "normal", WORTH_A_LOOK: "look", PROBLEM: "problem"}
 _TAG = {NORMAL: "Normal", WORTH_A_LOOK: "Worth a look", PROBLEM: "Problem"}
@@ -96,8 +95,7 @@ def _worth(reports: list[dict], tvmaze_on: bool = False) -> str:
            "there, Sonarr picks it up and the next Plex refresh shows it.</p>"]
     for r in shows:
         rows = [x for x in r["not_filled"] if x["group"] == WORTH_A_LOOK]
-        opened = " open" if len(rows) <= OPEN_UP_TO else ""
-        out.append(f"<details{opened}><summary>{escape(r['show'])}: {_plural(len(rows), 'episode')}</summary>"
+        out.append(f"<details><summary>{escape(r['show'])}: {_plural(len(rows), 'episode')}</summary>"
                    "<table><tr><th>Episode</th><th>Plex shows</th><th>Also missing on TheTVDB</th>"
                    f"<th>{_why_head(tvmaze_on)}</th></tr>")
         for x in rows:
