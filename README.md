@@ -249,11 +249,13 @@ Each `save` makes a new folder in `data/posters/<library>/`, named by date and t
 picture, in `shows/`, `seasons/` and `episodes/`. The files belong to your user (`PUID`). Make sure there's
 room first:
 
-- Posters are typically 100 to 500 KB each: about 800 MB for a library of 400 shows and 1,400 seasons.
-- Backgrounds are bigger, about 1 MB each, so roughly 2 GB for the same library.
-- Episode thumbnails are small, about 70 KB each, so roughly 1.5 GB for 20,000 episodes.
-- So a full save of a library that size is about 4 to 5 GB. `save --locked-only` keeps only the pictures you
-  chose by hand, usually a small fraction of that.
+Measured on a library of 420 shows, 1,430 seasons and 19,000 episodes (Plex on the same machine):
+
+- Posters: about 0.8 GB (100 to 500 KB each).
+- Backgrounds: about 0.9 GB (around 0.5 MB each).
+- Episode thumbnails: about 1.3 GB (around 70 KB each).
+- So about 3 GB in all. `save` took a little over 2 minutes, and `restore --dry-run` about the same.
+  `save --locked-only` keeps only the pictures you chose by hand, usually a small fraction of that.
 
 - **Keep a save for a while after switching.** It is your way back: switching back loses some posters again,
   and `restore` with the same save puts them back. A couple of weeks is usually enough.
