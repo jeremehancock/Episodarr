@@ -79,9 +79,12 @@ class ShowBuilder:
     def _build(self, series: dict) -> Show:
         episodes = self._sonarr.episodes(series["id"])  # SonarrUnreachable propagates
         show = Show(series=series, episodes=episodes)
+        title = series.get("title") or ""
         if self._tmdb is None:
+            self._reports.save(show_report(title, show.tvdb_id, episodes, None, "tmdb_off"))
             return show
         need = need_for(episodes, series)
+        tmdb_id, failed = None, False
         try:
             tmdb_id = series.get("tmdbId") or self._tmdb.find_by_tvdb(series["tvdbId"])
             if tmdb_id:
@@ -89,23 +92,33 @@ class ShowBuilder:
                 if need != "no" and show.tmdb_show:
                     show.tmdb_seasons = self._tmdb.seasons(tmdb_id)
         except TmdbUnreachable as exc:
+            failed = True
             self._tmdb_problem(series, need, "TMDB couldn't be reached")
             if need == "required":
                 raise Unavailable(f"TMDB is needed for {series.get('title')} and {exc}") from None
             show.tmdb_show, show.tmdb_seasons = None, {}
         except TmdbError:
             # A rejected key is a setup problem shown on /health; serve Sonarr's data.
+            failed = True
             self._tmdb_problem(series, need, "TMDB rejected the API key (check TMDB_API_KEY)")
             if need == "required":
                 raise Unavailable("TMDB rejected the API key (check TMDB_API_KEY)") from None
             show.tmdb_show, show.tmdb_seasons = None, {}
         if show.tmdb_seasons:
             show.result = match(episodes, show.tmdb_seasons)
-            self._reports.save(show_report(series.get("title") or "", show.tvdb_id, episodes, show.result))
+            self._reports.save(show_report(title, show.tvdb_id, episodes, show.result))
+        elif not (failed and need != "no"):  # a TMDB problem stays on the report until a good check
+            if need == "no":
+                why = "no_match"  # nothing is missing, so no reason is shown
+            elif not (tmdb_id and show.tmdb_show):
+                why = "not_on_tmdb"
+            else:
+                why = "tmdb_no_episodes"
+            self._reports.save(show_report(title, show.tvdb_id, episodes, None, why))
         return show
 
     def _tmdb_problem(self, series: dict, need: str, what: str) -> None:
-        """Put the failure in the fill report, so it isn't only in the log."""
+        """Put the failure in the episode data report, so it isn't only in the log."""
         if need == "no":
             return  # nothing needed filling, so nothing was missed
         if need == "required":

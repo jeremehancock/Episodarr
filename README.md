@@ -50,7 +50,7 @@ TheTVDB account or key needed).
          PUID: "1000"                       # your user id (run: id -u)
          PGID: "1000"                       # your group id (run: id -g)
        volumes:
-         - ./data:/data                     # TMDB cache, fill report and saved posters, in a data folder here
+         - ./data:/data                     # TMDB cache, episode report and saved posters, in a data folder here
        # Lets SONARR_URL=http://host.docker.internal:8989 reach a Sonarr on this same machine.
        extra_hosts:
          - "host.docker.internal:host-gateway"
@@ -69,8 +69,12 @@ TheTVDB account or key needed).
    ```
    docker compose up -d
    ```
-5. Check it: open `http://<this machine>:8790/health`. It should say `"status": "ok"`, with Sonarr's version and
-   TMDB's state. If a setting is missing or wrong, the container stops and `docker logs episodarr` says which one.
+5. Check it: open `http://<this machine>:8790/health` in a browser. A green box should say "Everything is working.",
+   with a row each for Episodarr, Sonarr and TMDB saying what their state means (TMDB shows "Off" if you left its key
+   empty, which is fine). If something is wrong the box is red and says what to check. Programs and monitoring tools
+   get the same facts as JSON from `/health` (or always from `/health.json`): `"status": "ok"`, and an answer code of
+   200, or 503 when something is wrong. If a setting is missing, the container stops and `docker logs episodarr`
+   says which one.
 
 ### 3. Add it to Plex
 
@@ -168,8 +172,9 @@ run step 8 again with the same save. Switching back can lose show posters too; t
   title is worse than "Episode 7". Specials are never filled.
 - **Posters and backgrounds** from TheTVDB (through Sonarr), with TMDB's offered as choices.
 - **Cast, genres, theme music and the rest** come from Plex Series, second in the agent.
-- **A fill report** at `/report` that says plainly whether anything needs your attention, and explains every
-  title, summary and picture it filled and everything it left alone (see [The fill report](#the-fill-report)).
+- **An episode data report** at `/report` that says how much came complete from TheTVDB, what TMDB filled, and
+  whether anything needs your attention, with a reason for every gap it left alone (see
+  [The episode data report](#the-episode-data-report)).
 
 ### Settings
 
@@ -181,7 +186,7 @@ run step 8 again with the same save. Switching back can lose show posters too; t
 | `PUID`, `PGID` | no | The user and group Episodarr runs as and that owns its `data` folder, default `1000` (use `id -u` and `id -g`) |
 | `PORT` | no | Port inside the container, default `8790` |
 | `LOG_LEVEL` | no | `debug`, `info` (default), `warning` or `error` |
-| `CACHE_DIR` | no | Episodarr's data folder: TMDB answers (kept for 7 days) and the fill report, default `/data` in the container |
+| `CACHE_DIR` | no | Episodarr's data folder: TMDB answers (kept for 7 days) and the episode data report, default `/data` in the container |
 
 Keys never appear in the log, on the health page or on the report.
 
@@ -196,32 +201,42 @@ In the folder with your `docker-compose.yml`:
 docker compose pull
 docker compose up -d
 ```
-Your settings, TMDB cache, fill report and saved posters are kept. Tools that update containers automatically (such as
+Your settings, TMDB cache, episode data report and saved posters are kept. Tools that update containers automatically (such as
 Watchtower) work too.
 
 To build the image yourself instead, clone this repository, copy `docker-compose.example.yml` to
 `docker-compose.yml` and `.env.example` to `.env`, fill in `.env`, and run `docker compose up -d --build`.
 
-### The fill report
+### The episode data report
 
-Open `http://<server>:8790/report` in a browser. The box at the top answers the question first: "Nothing needs
-your attention.", "Nothing is broken. 3 episodes are worth a look", or "1 problem needs your attention." Below it,
-everything is in one of three groups:
+Open `http://<server>:8790/report` in a browser. Episodarr gives Plex what TheTVDB has (through Sonarr), and TMDB is
+only a backup for episodes TheTVDB is missing a title, summary or picture for. The report reads the same way. The box
+at the top starts with TheTVDB, for example: "Plex got 4,210 episodes across 86 shows. 4,150 came complete from
+TheTVDB (through Sonarr). 60 were missing something there: 48 were filled from TMDB and 12 were left as they were."
+Then it answers the question that matters: "Nothing needs your attention.", "Nothing is broken. 3 episodes are worth
+a look", or "1 problem needs your attention." Below it, everything is in one of three groups:
 
 | Group | What it means | What to do |
 |---|---|---|
 | **Problem** | Episodarr couldn't do its job for a show: TMDB couldn't be reached or refused the key. Plex got Sonarr's data (or was asked to try again later). | Check `/health` and `TMDB_API_KEY`. It clears by itself the next time the show is checked successfully. |
 | **Worth a look** | An episode with a file that Plex will still show with a placeholder title, like "Episode 7" or "TBA". Nothing is broken. | Usually the title is missing on TheTVDB, where Sonarr gets it. Once it's added there, the next Plex refresh shows it. |
-| **Normal** | Episodarr played safe: a summary or picture it couldn't be sure of, a season it didn't trust, or specials (never filled). | Nothing. A wrong title is worse than a missing one. |
+| **Normal** | Episodarr played safe: a summary or picture it couldn't be sure of, a season TMDB wasn't used for, or specials (never filled). | Nothing. A wrong title is worse than a missing one. |
 
-Every episode it didn't fill says what's missing and why, for example: "Two episodes aired on 7 January 2018 (a
-double-episode night, for example), so the date can't tell them apart, and Episodarr doesn't guess which is
-which." Every season it didn't trust says why too, for example: "TMDB and Sonarr disagree on 1 of the 8 titles
-they both have, so Episodarr doesn't trust TMDB's dates for this season (it needs 90% to agree)." The episodes
-it filled are folded away under each show, with the TMDB episode and date each one came from.
+Each show with something missing on TheTVDB has its own line, for example "Sister Wives (212 episodes, 150 complete
+from TheTVDB, 48 gaps filled from TMDB, 14 left)". Every episode left alone says what's missing on TheTVDB and why
+TMDB didn't fill it, for example: "Two episodes aired on 7 January 2018 (a double-episode night, for example), so the
+date can't tell them apart, and Episodarr doesn't guess which is which." When there was no TMDB check at all, it says
+so: TMDB isn't set up, the show isn't on TMDB, or TMDB has no episode lists for it.
 
-The report covers the shows Plex has refreshed. It's saved in the data folder (`report.json`), so restarts and
-updates keep it, and shows you remove from Sonarr drop off. `/report.json` is the same report as data.
+A season is only mentioned when TMDB wasn't trusted for it and that left an episode's gap unfilled, for example:
+"Season 9 kept Sonarr's data. S09E05 (missing a picture) wasn't filled from TMDB. TMDB and Sonarr disagree on 1 of
+the 8 titles they both have, so Episodarr doesn't trust TMDB's dates for this season (it needs 90% to agree)." The
+episodes it filled are folded away under each show, with the TMDB episode and date each one came from. Shows with
+nothing missing on TheTVDB are folded together at the end, under "Complete from TheTVDB".
+
+The report covers the shows Plex has refreshed, with or without a TMDB key. It's saved in the data folder
+(`report.json`), so restarts and updates keep it, and shows you remove from Sonarr drop off. Shows last checked by
+0.3.0 aren't in the TheTVDB totals until Plex refreshes them again. `/report.json` is the same report as data.
 
 ### The poster keeper
 

@@ -31,8 +31,11 @@ def test_each_fill_carries_its_evidence():
     assert "title" in fill["filled"]
 
 
-def test_specials_listed_as_refused():
-    assert any(r["season"] == 0 for r in top_gear_report()["refused_seasons"])
+def test_specials_listed_only_when_one_was_held_back():
+    assert not any(r["season"] == 0 for r in top_gear_report()["refused_seasons"])  # none held back
+    report = _specials_report()
+    (s0,) = report["refused_seasons"]
+    assert s0["season"] == 0 and s0["held_back"] == [{"episode": "S00E01", "missing": ["summary", "picture"]}]
 
 
 def test_report_has_no_keys():
@@ -57,6 +60,11 @@ from pathlib import Path
 from test_airdate import s_ep, t_ep, tmdb
 
 from episodarr.report import WORDING, nice_date, overview
+
+
+def _specials_report():
+    eps = _with_files([s_ep(0, 1, "2019-12-01", "Christmas Special"), s_ep(1, 1, "2019-01-06", "Pilot", "Text", True)])
+    return show_report("Specials Show", 3, eps, match(eps, tmdb(t_ep(0, 1, "2019-12-01"), t_ep(1, 1, "2019-01-06"))))
 
 
 def _with_files(eps):
@@ -100,10 +108,13 @@ def test_untrusted_season_explained_in_words():
     report = top_gear_report()
     s3 = next(r for r in report["refused_seasons"] if r["season"] == 3)
     assert s3["group"] == "normal" and "follow one numbering pattern" in s3["explanation"] and "90%" in s3["explanation"]
-    s0 = next(r for r in report["refused_seasons"] if r["season"] == 0)
-    assert s0["explanation"].startswith("Specials are never filled")
+    assert s3["explanation"].startswith("Season 3 kept Sonarr's data. S03E")
+    assert s3["held_back"] and all(h["episode"].startswith("S03") for h in s3["held_back"])
+    s0 = _specials_report()["refused_seasons"][0]
+    assert s0["explanation"].startswith("Specials kept Sonarr's data. S00E01 (missing a summary and a picture) wasn't filled")
+    assert "Specials are never filled from TMDB" in s0["explanation"]
     row = next(r for r in report["not_filled"] if r["kind"] == "season_untrusted" and r["episode"].startswith("S03"))
-    assert row["explanation"].startswith("Season 3 wasn't trusted.")
+    assert row["explanation"].startswith("TMDB wasn't used for season 3.")
 
 
 def test_fill_explained_in_words():
@@ -157,3 +168,68 @@ def test_shows_gone_from_sonarr_are_dropped(tmp_path):
     store.save({"show": "Friends", "tvdb_id": 79168, "fills": []})
     store.keep_only({79168})
     assert [r["show"] for r in ReportStore(path).all()] == ["Friends"]
+
+
+# ------------------------------------------------------------ TheTVDB first, season notes
+
+def test_complete_season_with_no_date_matches_is_not_listed():
+    # Deadliest Catch season 14 style: everything there in Sonarr, nothing on TMDB lines up.
+    eps = _with_files([s_ep(14, n, f"2018-04-{10 + n:02d}", f"Title {n}", "Text", True) for n in range(1, 6)])
+    eps.append(_with_files([s_ep(15, 1, "2019-04-09", "Episode 1")])[0])
+    report = show_report("Deadliest Catch", 4, eps, match(eps, tmdb(t_ep(14, 1, "2017-01-01"), t_ep(15, 1, "2019-04-09"))))
+    assert not any(r["season"] == 14 for r in report["refused_seasons"])
+    assert report["counts"]["episodes"] == 6 and report["counts"]["complete"] == 5
+
+
+def test_more_than_five_held_back_shortens():
+    report = top_gear_report()
+    s3 = next(r for r in report["refused_seasons"] if r["season"] == 3)
+    if len(s3["held_back"]) > 5:
+        assert f"and {len(s3['held_back']) - 5} more" in s3["explanation"]
+    from episodarr.airdate import SeasonVerdict
+    from episodarr.report import _held_back_text
+    held = [{"episode": f"S09E{n:02d}", "missing": ["picture"]} for n in range(1, 9)]
+    text = _held_back_text(9, held, SeasonVerdict(9, False, "title", compared=8, agreed=7, candidates=8))
+    assert "S09E05 (missing a picture) and 3 more weren't filled" in text and "S09E06" not in text
+
+
+def test_counts_add_up_for_every_saved_show():
+    from test_airdate import PAIRS, real
+    for sonarr_id in PAIRS:
+        eps, t = real(sonarr_id)
+        c = show_report("x", sonarr_id, eps, match(eps, t))["counts"]
+        assert c["filled"] + c["not_filled"] == c["gaps"] and c["complete"] + c["gaps"] == c["episodes"]
+
+
+def test_no_match_result_lists_gaps_with_the_reason():
+    eps = _with_files([s_ep(1, 1, "2020-01-01", "Episode 1"), s_ep(1, 2, "2020-01-08", "Real", "", True),
+                       s_ep(1, 3, "2020-01-15", "Full", "Text", True)])
+    for kind, words in (("tmdb_off", "TMDB isn't set up"), ("not_on_tmdb", "isn't on TMDB"),
+                        ("tmdb_no_episodes", "no episode lists")):
+        report = show_report("Top Gear", 74608, eps, None, kind)
+        assert report["counts"] == {"episodes": 3, "complete": 1, "gaps": 2, "filled": 0, "not_filled": 2,
+                                    "refused_seasons": 0, "worth_a_look": 1, "normal": 1}
+        assert all(words in r["explanation"] for r in report["not_filled"])
+        assert report["not_filled"][0]["group"] == "worth a look"
+
+
+def test_overview_leads_with_thetvdb():
+    eps = _with_files([s_ep(1, n, f"2020-01-{n:02d}", f"T{n}", "Text", True) for n in range(1, 4)])
+    complete = show_report("Arrested Development", 5, eps)
+    top = overview([complete])
+    assert top["tvdb"] == "Plex got 3 episodes across 1 show. All of them came complete from TheTVDB (through Sonarr)."
+    report = top_gear_report()
+    c = report["counts"]
+    top = overview([report, complete])
+    assert top["tvdb"].startswith(f"Plex got {c['episodes'] + 3:,} episodes across 2 shows. {c['complete'] + 3:,} came "
+                                  f"complete from TheTVDB (through Sonarr). {c['gaps']:,} were missing something there")
+
+
+def test_old_entries_add_nothing_to_thetvdb_totals():
+    old = {"show": "Old Show", "tvdb_id": 9, "counts": {"filled": 4, "not_filled": 1, "refused_seasons": 2},
+           "refused_seasons": [{"season": 2, "explanation": "x"}], "not_filled": [], "fills": []}
+    top = overview([old])
+    assert top["tvdb"] is None and top["refused_seasons"] == 0
+    eps = _with_files([s_ep(1, 1, "2020-01-01", "T", "Text", True)])
+    top = overview([old, show_report("New", 10, eps)])
+    assert top["tvdb"].startswith("Plex got 1 episode across 1 show.") and "1 show checked by an older version" in top["tvdb"]

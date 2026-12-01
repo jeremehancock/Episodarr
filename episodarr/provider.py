@@ -17,6 +17,7 @@ from flask import Flask, Response, jsonify, request
 from . import __version__
 from .config import Settings
 from .health import health
+from .health_page import render as render_health
 from .report import ReportStore, overview
 from .report_page import render as render_report
 from .shows import Show, ShowBuilder, Unavailable
@@ -482,10 +483,28 @@ def create_app(
 
     # ---------------------------------------------------------- health and report
 
+    def wants_html() -> bool:
+        # Browsers rank text/html above everything; curl and monitoring tools send */* or ask for JSON.
+        accept = request.accept_mimetypes
+        return accept["text/html"] > accept["application/json"]
+
+    def health_answer(as_html: bool):
+        page_ = health(settings, sonarr, tmdb.check if tmdb else None)
+        code = 200 if page_["status"] == "ok" else 503
+        if not as_html:
+            return jsonify(page_), code
+        shows = reports.all()  # from memory: no second trip to Sonarr
+        headline = (overview(shows, tmdb is not None)["headline"] if shows
+                    else "No show has been checked yet. Shows appear after Plex refreshes them.")
+        return Response(render_health(page_, headline), status=code, mimetype="text/html")
+
     @app.get("/health")
     def health_page():
-        page_ = health(settings, sonarr, tmdb.check if tmdb else None)
-        return jsonify(page_), 200 if page_["status"] == "ok" else 503
+        return health_answer(wants_html())
+
+    @app.get("/health.json")
+    def health_json():
+        return health_answer(False)
 
     def current_reports() -> list[dict]:
         # Shows removed from Sonarr drop off; if Sonarr can't be read now, keep everything.

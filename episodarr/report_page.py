@@ -1,7 +1,8 @@
-"""The /report page: the fill report as a plain page anyone can read.
+"""The /report page: the episode data report as a plain page anyone can read.
 
-The answer to "does anything need my attention?" comes first, then problems, then
-episodes worth a look, then every show with its normal items and fills folded away.
+TheTVDB first (how much Plex got complete from it), then the answer to "does anything
+need my attention?", then problems, episodes worth a look, every show with gaps (normal
+items and fills folded away), and the shows complete from TheTVDB folded together.
 No scripts (folding uses <details>), light and dark, and never a key.
 """
 from __future__ import annotations
@@ -9,26 +10,10 @@ from __future__ import annotations
 import time
 from html import escape
 
-from .report import NORMAL, PROBLEM, WORTH_A_LOOK, nice_date, overview
+from .page_style import STYLE
+from .report import NORMAL, PROBLEM, WORTH_A_LOOK, has_tvdb_counts, listed_seasons, nice_date, overview
 
 OPEN_UP_TO = 10  # a show's "worth a look" list starts open when it is this short
-
-STYLE = """
-:root{color-scheme:light dark;--ok:#1a7f37;--look:#9a6700;--bad:#cf222e;--line:#8884;--soft:#8881}
-body{font-family:system-ui,sans-serif;margin:2rem auto;max-width:72rem;padding:0 1rem;line-height:1.45}
-h1{margin-bottom:.25rem}h2{margin-top:2rem}
-.box{border:2px solid var(--line);border-radius:.5rem;padding:1rem 1.25rem;margin:1rem 0}
-.box.normal{border-color:var(--ok)}.box.look{border-color:var(--look)}.box.problem{border-color:var(--bad)}
-.headline{font-size:1.3rem;font-weight:600;margin:0 0 .5rem}
-.tag{display:inline-block;font-size:.8rem;font-weight:600;padding:0 .4rem;border-radius:.25rem;color:#fff}
-.tag.normal{background:var(--ok)}.tag.look{background:var(--look)}.tag.problem{background:var(--bad)}
-details{border:1px solid var(--line);border-radius:.4rem;padding:.5rem .75rem;margin:.5rem 0}
-summary{cursor:pointer;font-weight:600}
-table{border-collapse:collapse;width:100%;margin:.5rem 0}
-td,th{border-bottom:1px solid var(--line);padding:.3rem .5rem;text-align:left;vertical-align:top}
-th{background:var(--soft)}td.ep{white-space:nowrap;font-variant-numeric:tabular-nums}
-.muted{opacity:.75}
-"""
 
 _CLASS = {NORMAL: "normal", WORTH_A_LOOK: "look", PROBLEM: "problem"}
 _TAG = {NORMAL: "Normal", WORTH_A_LOOK: "Worth a look", PROBLEM: "Problem"}
@@ -56,14 +41,25 @@ def _plural(n: int, one: str, many: str | None = None) -> str:
 
 def _show_line(r: dict) -> str:
     c = r.get("counts") or {}
-    parts = [f"{c.get('filled', 0)} filled"]
+    if has_tvdb_counts(r):
+        parts = [f"{_plural(c['episodes'], 'episode')}", f"{c['complete']:,} complete from TheTVDB"]
+        if c.get("filled"):
+            parts.append(f"{c['filled']:,} {'gap' if c['filled'] == 1 else 'gaps'} filled from TMDB")
+        if c.get("not_filled"):
+            parts.append(f"{c['not_filled']:,} left")
+        if c.get("worth_a_look"):
+            parts.append(f"{c['worth_a_look']} worth a look")
+        return ", ".join(parts)
+    parts = [f"{c.get('filled', 0)} filled"]  # saved by an older version
     if c.get("worth_a_look"):
         parts.append(f"{c['worth_a_look']} worth a look")
     if c.get("normal"):
         parts.append(f"{c['normal']} left as they were (normal)")
-    if c.get("refused_seasons"):
-        parts.append(f"{_plural(c['refused_seasons'], 'season')} not trusted (normal)")
     return ", ".join(parts)
+
+
+def _complete(r: dict) -> bool:
+    return has_tvdb_counts(r) and not r.get("problem") and r["counts"]["gaps"] == 0
 
 
 def _problems(reports: list[dict]) -> str:
@@ -87,14 +83,14 @@ def _worth(reports: list[dict]) -> str:
         return ""
     out = [f"<h2>{_tag(WORTH_A_LOOK)} Worth a look</h2>",
            "<p>Nothing is broken here. These episodes have a file, but Plex will still show a placeholder title "
-           "(like \"Episode 7\" or \"TBA\"), because Sonarr has no real title and Episodarr couldn't safely take one "
-           "from TMDB. The usual fix: the title is missing on TheTVDB, where Sonarr gets it. Once someone adds it "
+           "(like \"Episode 7\" or \"TBA\"), because TheTVDB has no real title for them and TMDB couldn't fill it "
+           "(each row says why). The usual fix: the title is missing on TheTVDB, where Sonarr gets it. Once someone adds it "
            "there, Sonarr picks it up and the next Plex refresh shows it.</p>"]
     for r in shows:
         rows = [x for x in r["not_filled"] if x["group"] == WORTH_A_LOOK]
         opened = " open" if len(rows) <= OPEN_UP_TO else ""
         out.append(f"<details{opened}><summary>{escape(r['show'])}: {_plural(len(rows), 'episode')}</summary>"
-                   "<table><tr><th>Episode</th><th>Plex shows</th><th>Also missing</th><th>Why it wasn't filled</th></tr>")
+                   "<table><tr><th>Episode</th><th>Plex shows</th><th>Also missing on TheTVDB</th><th>Why TMDB didn't fill it</th></tr>")
         for x in rows:
             also = ", ".join(m for m in x.get("missing", []) if m != "title")
             out.append(f"<tr><td class='ep'>{x['episode']}</td><td>{escape(x.get('plex_shows', ''))}</td>"
@@ -107,18 +103,19 @@ def _show(r: dict) -> str:
     flag = f" {_tag(PROBLEM)}" if r.get("problem") else ""
     out = [f"<details><summary>{escape(r['show'])}{flag} <span class='muted'>({escape(_show_line(r))})</span></summary>",
            f"<p class='muted'>Last checked {_when(r.get('updated'))}.</p>"]
-    if r.get("refused_seasons"):
-        out.append(f"<h3>{_tag(NORMAL)} Seasons not trusted</h3><ul>")
-        for s in r["refused_seasons"]:
-            name = "Specials" if s["season"] == 0 else f"Season {s['season']}"
-            out.append(f"<li><strong>{name}</strong>: {escape(s['explanation'])}</li>")
+    seasons = listed_seasons(r)
+    if seasons:
+        out.append(f"<h3>{_tag(NORMAL)} Seasons where TMDB wasn't used</h3><ul>")
+        for s in seasons:
+            out.append(f"<li>{escape(s['explanation'])}</li>")
         out.append("</ul>")
     normal = [x for x in r.get("not_filled", []) if x["group"] == NORMAL]
     if normal:
         out.append(f"<h3>{_tag(NORMAL)} Left as they were</h3>"
-                   "<p class='muted'>These have real titles. Only a summary or picture is missing, and Episodarr "
-                   "couldn't be sure enough to fill it.</p>"
-                   "<table><tr><th>Episode</th><th>Title</th><th>Missing</th><th>Why it wasn't filled</th></tr>")
+                   "<p class='muted'>These have real titles. TheTVDB is missing a summary or picture for them, "
+                   "and TMDB couldn't safely fill it.</p>"
+                   "<table><tr><th>Episode</th><th>Title</th><th>Missing on TheTVDB</th>"
+                   "<th>Why TMDB didn't fill it</th></tr>")
         for x in normal:
             out.append(f"<tr><td class='ep'>{x['episode']}</td><td>{escape(x['sonarr_title'])}</td>"
                        f"<td>{_missing(x)}</td><td>{escape(x['explanation'])}</td></tr>")
@@ -137,7 +134,10 @@ def _show(r: dict) -> str:
 
 HOW_TO_READ = (
     "<h2>How to read this</h2>"
-    "<p>Episodarr gives Plex Sonarr's titles and summaries. When one is missing, it looks on TMDB for the episode "
+    "<p>Episodarr gives Plex what TheTVDB has, through Sonarr: titles, summaries and pictures. TMDB is only a backup, "
+    "checked for episodes TheTVDB is missing a title, summary or picture for. A show with nothing missing never needs "
+    "TMDB, and a season is only mentioned when TMDB wasn't trusted for it and that left an episode's gap unfilled.</p>"
+    "<p>When something is missing, Episodarr looks on TMDB for the episode "
     "that aired on the same day, and only uses it when that day has exactly one episode on both sites and the rest "
     "of the season agrees. If anything doesn't line up, it leaves the gap alone, because a wrong title is worse than "
     "\"Episode 7\".</p>"
@@ -145,7 +145,7 @@ HOW_TO_READ = (
     "its job for that show.</li>"
     "<li><strong>Worth a look</strong>: an episode Plex will show with a placeholder title. Not an error, but "
     "something you can see.</li>"
-    "<li><strong>Normal</strong>: Episodarr played safe. A missing summary or picture, a season it didn't trust, "
+    "<li><strong>Normal</strong>: Episodarr played safe. A missing summary or picture, a season TMDB wasn't used for, "
     "or specials (never filled).</li></ul>"
     "<p class='muted'>The report covers shows Plex has refreshed and is kept across restarts. Shows removed from "
     "Sonarr drop off. The same report as data: <a href='report.json'>report.json</a>.</p>"
@@ -157,11 +157,19 @@ def render(reports: list[dict], tmdb_on: bool = True) -> str:
     lines = "".join(f"<p>{escape(line)}</p>" for line in top["lines"])
     cover = (f"<p class='muted'>Covers {_plural(len(reports), 'show')} Plex has refreshed. Last checked "
              f"{_when(max((r.get('updated') or 0) for r in reports))}.</p>") if reports else ""
-    summary = (f"<div class='box {_CLASS[top['status']]}'><p class='headline'>{escape(top['headline'])}</p>"
+    tvdb = f"<p>{escape(top['tvdb'])}</p>" if top.get("tvdb") else ""
+    summary = (f"<div class='box {_CLASS[top['status']]}'>{tvdb}<p class='headline'>{escape(top['headline'])}</p>"
                f"{lines}{cover}</div>")
-    shows = ("<h2>Every show</h2>" + "".join(_show(r) for r in reports)) if reports else ""
+    with_gaps = [r for r in reports if not _complete(r)]
+    complete = [r for r in reports if _complete(r)]
+    shows = ("<h2>Shows with gaps on TheTVDB</h2>" + "".join(_show(r) for r in with_gaps)) if with_gaps else ""
+    if complete:
+        items = "".join(f"<li>{escape(r['show'])}: {_plural(r['counts']['episodes'], 'episode')}</li>" for r in complete)
+        shows += (f"<h2>{_tag(NORMAL)} Complete from TheTVDB</h2><details><summary>Complete from TheTVDB "
+                  f"({_plural(len(complete), 'show')})</summary><p class='muted'>Everything these shows' episodes need "
+                  f"came from TheTVDB, so TMDB wasn't needed.</p><ul>{items}</ul></details>")
     return ("<!doctype html><html lang='en'><head><meta charset='utf-8'>"
             "<meta name='viewport' content='width=device-width,initial-scale=1'>"
-            f"<title>Episodarr fill report</title><style>{STYLE}</style></head><body>"
-            f"<h1>Episodarr fill report</h1>{summary}{_problems(reports)}{_worth(reports)}{shows}{HOW_TO_READ}"
+            f"<title>Episodarr episode data report</title><style>{STYLE}</style></head><body>"
+            f"<h1>Episodarr episode data report</h1>{summary}{_problems(reports)}{_worth(reports)}{shows}{HOW_TO_READ}"
             "</body></html>")

@@ -14,12 +14,29 @@ def sonarr_state(client: SonarrClient) -> dict:
     try:
         status = client.status()
     except SonarrKeyRejected:
-        return {"state": "key rejected", "detail": "Check SONARR_API_KEY."}
+        return {"state": "key rejected", "detail": "Check SONARR_API_KEY.",
+                "say": "Sonarr refused the key. Check SONARR_API_KEY. Until it's fixed, Plex is told to try again "
+                       "later."}
     except NotSonarrV4 as exc:
-        return {"state": "not Sonarr v4", "detail": str(exc)}
+        return {"state": "not Sonarr v4", "detail": str(exc),
+                "say": f"The address answers, but it isn't Sonarr v4 ({exc}). Check SONARR_URL."}
     except SonarrUnreachable as exc:
-        return {"state": "unreachable", "detail": str(exc)}
-    return {"state": "ok", "version": status["version"]}
+        return {"state": "unreachable", "detail": str(exc),
+                "say": "Episodarr can't reach Sonarr at that address. Check Sonarr is running and SONARR_URL is "
+                       "right. Until then, Plex is told to try again later."}
+    return {"state": "ok", "version": status["version"],
+            "say": f"Working. Sonarr {status['version']} answers at the address in SONARR_URL."}
+
+
+TMDB_SAY = {
+    "ok": "Working. Missing titles, summaries and pictures can be filled from TMDB.",
+    TMDB_OFF: "Off, because TMDB_API_KEY isn't set. Episodarr uses Sonarr's data only, which is fine if that's "
+              "what you want.",
+    "key rejected": "TMDB refused the key, so nothing is being filled from TMDB. Check TMDB_API_KEY.",
+    "unreachable": "Episodarr can't reach TMDB right now. Shows are served from Sonarr's data; one that needs "
+                   "TMDB is retried later.",
+    "not checked": "Not checked.",
+}
 
 
 def health(settings: Settings, sonarr: SonarrClient, tmdb_check: Callable[[], dict] | None = None) -> dict:
@@ -29,7 +46,8 @@ def health(settings: Settings, sonarr: SonarrClient, tmdb_check: Callable[[], di
     elif tmdb_check is None:
         tmdb = {"state": "not checked"}
     else:
-        tmdb = tmdb_check()
+        tmdb = dict(tmdb_check())
+    tmdb.setdefault("say", TMDB_SAY.get(tmdb["state"], f"TMDB: {tmdb['state']}."))
     sonarr_info = sonarr_state(sonarr)
     ok = sonarr_info["state"] == "ok" and tmdb["state"] in ("ok", TMDB_OFF)
     return {
