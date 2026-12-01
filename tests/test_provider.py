@@ -179,8 +179,34 @@ def test_report_page_after_a_refresh(env):
 
 
 def test_health_page_has_no_keys(env):
-    text = env.get("/health").get_data(as_text=True)
-    assert TEST_KEY not in text and TMDB_KEY not in text
+    for path, headers in (("/health", {}), ("/health", BROWSER), ("/health.json", BROWSER)):
+        text = env.get(path, headers=headers).get_data(as_text=True)
+        assert TEST_KEY not in text and TMDB_KEY not in text
+
+
+BROWSER = {"Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8"}
+
+
+def test_health_browser_gets_the_page_programs_get_json(env):
+    page = env.get("/health", headers=BROWSER)
+    assert page.status_code == 200 and page.mimetype == "text/html" and "Everything is working." in page.get_data(as_text=True)
+    for headers in ({}, {"Accept": "*/*"}, {"Accept": "application/json"}):
+        resp = env.get("/health", headers=headers)
+        assert resp.mimetype == "application/json" and resp.get_json()["status"] == "ok"
+    resp = env.get("/health.json", headers=BROWSER)
+    assert resp.mimetype == "application/json" and resp.get_json()["status"] == "ok"
+
+
+def test_health_is_503_in_every_form_when_sonarr_is_down(env):
+    env.sonarr_http.down = True
+    for path, headers in (("/health", {}), ("/health", BROWSER), ("/health.json", BROWSER)):
+        assert env.get(path, headers=headers).status_code == 503
+
+
+def test_health_page_shows_the_report_answer(env):
+    assert "No show has been checked yet" in env.get("/health", headers=BROWSER).get_data(as_text=True)
+    env.get("/library/metadata/tvdb-74608?includeChildren=1")
+    assert "worth a look" in env.get("/health", headers=BROWSER).get_data(as_text=True)
 
 
 def test_start_up_refuses_missing_key(capsys):
@@ -297,8 +323,11 @@ def test_problem_keeps_the_last_good_fills():
 def test_report_page_answers_first_and_groups_items(env):
     env.get("/library/metadata/tvdb-74608?includeChildren=1")  # Top Gear: placeholder titles TMDB can't fill
     page = env.get("/report").get_data(as_text=True)
-    assert page.index("Nothing is broken.") < page.index("Worth a look</h2>") < page.index("Every show</h2>")
-    assert "Specials are never filled from TMDB" in page and "How to read this" in page
+    assert page.index("came complete from TheTVDB") < page.index("Nothing is broken.") < page.index("Worth a look</h2>")
+    assert page.index("Worth a look</h2>") < page.index("Shows with gaps on TheTVDB</h2>")
+    assert "Seasons where TMDB wasn't used" in page and "Season 3 kept Sonarr&#x27;s data." in page
+    assert "Also missing on TheTVDB" in page and "Why TMDB didn't fill it" in page
+    assert "episode data report" in page and "TMDB is only a backup" in page and "How to read this" in page
     assert "<script" not in page
 
 
@@ -344,3 +373,69 @@ def test_report_kept_when_sonarr_is_down(env):
     env.reports.save({"show": "Kept Show", "tvdb_id": 1, "fills": [], "counts": {}})
     env.sonarr_http.down = True
     assert "Kept Show" in env.get("/report").get_data(as_text=True)
+
+
+# ------------------------------------------------------------ every refreshed show is on the report
+
+def _entry(e, tvdb_id):
+    (entry,) = [r for r in e.get("/report.json").get_json()["shows"] if r["tvdb_id"] == tvdb_id]
+    return entry
+
+
+def test_complete_show_is_on_the_report_without_fetching_episode_lists(env):
+    before = env.get("/library/metadata/tvdb-72173?includeChildren=1").get_json()  # Arrested Development
+    entry = _entry(env, 72173)
+    c = entry["counts"]
+    assert c["episodes"] > 0 and c["complete"] == c["episodes"] and c["gaps"] == 0
+    assert not any("/season/" in p and not p.endswith("/images") for p in env.tmdb_http.calls)
+    assert "Arrested Development" in env.get("/report").get_data(as_text=True)
+    assert before["MediaContainer"]["Metadata"]  # Plex still gets the show
+
+
+def test_no_tmdb_key_still_lists_the_gaps():
+    e = Env(tmdb_on=False)
+    e.get("/library/metadata/tvdb-74608?includeChildren=1")
+    entry = _entry(e, 74608)
+    assert entry["counts"]["gaps"] > 0 and entry["counts"]["worth_a_look"] > 0
+    assert all(r["kind"] == "tmdb_off" and "TMDB isn't set up" in r["explanation"] for r in entry["not_filled"])
+
+
+def test_show_not_on_tmdb_lists_the_gaps():
+    e = Env()
+    real_get = e.tmdb_http.get
+
+    def no_deadliest_catch(url, headers, timeout):
+        return (404, {"status_message": "not found"}) if "/tv/2612" in url else real_get(url, headers, timeout)
+
+    e.tmdb_http.get = no_deadliest_catch
+    plain = Env(tmdb_on=False).get("/library/metadata/tvdb-78957?includeChildren=1").get_json()
+    assert e.get("/library/metadata/tvdb-78957?includeChildren=1").get_json() == plain  # Plex gets Sonarr's data
+    entry = _entry(e, 78957)
+    assert entry["not_filled"] and all(r["kind"] == "not_on_tmdb" for r in entry["not_filled"])
+
+
+def test_tmdb_failure_for_a_pictures_only_show_stays_a_problem(monkeypatch):
+    import episodarr.shows
+    monkeypatch.setattr(episodarr.shows, "need_for", lambda eps, series=None: "optional")  # only pictures missing
+    e = Env()
+    e.tmdb_http.down = True
+    assert e.get("/library/metadata/tvdb-72173").status_code == 200  # served from Sonarr's data
+    entry = _entry(e, 72173)
+    assert entry["problem"].startswith("TMDB couldn't be reached")  # not replaced by a plain entry
+
+
+def test_report_page_folds_complete_shows_at_the_end(env):
+    env.get("/library/metadata/tvdb-72173?includeChildren=1")  # Arrested Development, nothing missing
+    env.get("/library/metadata/tvdb-74608?includeChildren=1")  # Top Gear, gaps
+    page = env.get("/report").get_data(as_text=True)
+    assert page.index("Shows with gaps on TheTVDB") < page.index("Complete from TheTVDB (1 show)")
+    assert page.index("Complete from TheTVDB (1 show)") < page.index("Arrested Development")
+    assert "<script" not in page and TEST_KEY not in page and TMDB_KEY not in page
+
+
+def test_report_page_skips_seasons_saved_by_an_older_version(env):
+    env.reports.save({"show": "Top Gear", "tvdb_id": 74608, "fills": [], "not_filled": [], "counts": {"filled": 0},
+                      "refused_seasons": [{"season": 14, "group": "normal",
+                                           "explanation": "No episode in this season matched a TMDB episode by date"}]})
+    page = env.get("/report").get_data(as_text=True)
+    assert "Top Gear" in page and "No episode in this season matched" not in page

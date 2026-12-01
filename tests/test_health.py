@@ -56,3 +56,46 @@ def test_tmdb_key_rejected_is_a_problem():
     page = run(FakeSonarr(), {**ENV, "TMDB_API_KEY": TMDB_KEY}, lambda: {"state": "key rejected"})
     assert page["status"] == "problem"
     assert_no_keys(page)
+
+
+# ------------------------------------------------------------ plain sentences and the page
+
+from episodarr.health_page import render  # noqa: E402
+
+BROWSER = {"Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8"}
+
+
+def test_every_state_has_a_plain_sentence():
+    assert run(FakeSonarr())["sonarr"]["say"].startswith("Working. Sonarr 4.")
+    assert "Check SONARR_API_KEY" in run(FakeSonarr(), {**ENV, "SONARR_API_KEY": "wrongkey123"})["sonarr"]["say"]
+    radarr = run(FakeSonarr(status={"appName": "Radarr", "version": "5.14.0"}))["sonarr"]["say"]
+    assert "isn't Sonarr v4" in radarr and "Check SONARR_URL" in radarr
+    fake = FakeSonarr()
+    fake.down = True
+    assert "can't reach Sonarr" in run(fake)["sonarr"]["say"]
+    assert run(FakeSonarr())["tmdb"]["say"].startswith("Off, because TMDB_API_KEY isn't set")
+    for state, words in (("ok", "Working."), ("key rejected", "Check TMDB_API_KEY"), ("unreachable", "can't reach TMDB")):
+        page = run(FakeSonarr(), {**ENV, "TMDB_API_KEY": TMDB_KEY}, lambda s=state: {"state": s})
+        assert words in page["tmdb"]["say"]
+        assert_no_keys(page)
+
+
+def test_page_all_working_is_green():
+    html = render(run(FakeSonarr(), {**ENV, "TMDB_API_KEY": TMDB_KEY}, lambda: {"state": "ok"}), "Nothing needs your attention.")
+    assert "box normal" in html and "Everything is working." in html
+    assert "Nothing needs your attention." in html and "href='report'" in html and "<script" not in html
+
+
+def test_page_tmdb_off_stays_green():
+    html = render(run(FakeSonarr()))
+    assert "box normal" in html and "tag off'>Off<" in html and "Off, because TMDB_API_KEY isn&#x27;t set" in html
+
+
+def test_page_problems_are_red_with_what_to_do():
+    html = render(run(FakeSonarr(), {**ENV, "TMDB_API_KEY": TMDB_KEY}, lambda: {"state": "key rejected"}))
+    assert "box problem" in html and "Something needs fixing." in html and "Check TMDB_API_KEY" in html
+    assert TMDB_KEY not in html and TEST_KEY not in html
+    fake = FakeSonarr()
+    fake.down = True
+    html = render(run(fake))
+    assert "box problem" in html and "can&#x27;t reach Sonarr" in html

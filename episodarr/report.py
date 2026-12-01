@@ -1,11 +1,13 @@
-"""The fill report: every title, summary and thumbnail filled from TMDB, every season
-that was refused, and every episode left as it was, each with the evidence and a
-plain-English reason. Shown at /report. Never holds a key.
+"""The episode data report, TheTVDB first: for every show Plex refreshed, how many episodes
+came complete from TheTVDB (through Sonarr), which gaps were filled from TMDB (with the
+evidence), and which were left as they were, each with a plain-English reason. A season
+is only listed when TMDB wasn't trusted for it and that held an episode back. Shown at
+/report. Never holds a key.
 
 Every item is in one of three groups:
 - problem: Episodarr couldn't do its job (TMDB unreachable or the key rejected);
 - worth a look: an episode Plex will still show with a placeholder title;
-- normal: everything else (a missing summary or picture, a season not trusted, specials).
+- normal: everything else (a missing summary or picture, a season TMDB wasn't used for, specials).
 
 The report is kept in the data folder so a restart or an update doesn't empty it.
 """
@@ -71,9 +73,14 @@ def _trusted_text(v: SeasonVerdict) -> str:
     return f"{v.agreed} of the {v.candidates} date matches follow one numbering pattern"
 
 
+def _season_name(number) -> str:
+    return "Specials" if number == 0 else f"Season {number}"
+
+
 def _why_season(why: Why, seasons: dict) -> str:
-    v = seasons.get(why.facts.get("season"))
-    return f"Season {why.facts.get('season')} wasn't trusted. " + (season_text(v) if v else "")
+    number = why.facts.get("season")
+    v = seasons.get(number)
+    return f"TMDB wasn't used for {_season_name(number).lower()}. " + (season_text(v) if v else "")
 
 
 # One sentence for every kind of reason in airdate.py. A kind missing here fails a test.
@@ -107,7 +114,12 @@ WORDING = {
         "None of the episodes around it have a title both sites agree on, so there's nothing to confirm the match."),
     "tmdb_nothing_better": lambda w, s: "TMDB has this episode, but it's missing the same things.",
     "no_match": lambda w, s: "Episodarr found no TMDB episode for it.",
+    # No TMDB check happened for the show at all (shows.py says which).
+    "tmdb_off": lambda w, s: "TMDB isn't set up, so this stays as TheTVDB has it.",
+    "not_on_tmdb": lambda w, s: "This show isn't on TMDB, so there was nowhere else to look.",
+    "tmdb_no_episodes": lambda w, s: "TMDB has this show but no episode lists for it.",
 }
+NO_TMDB_KINDS = ("tmdb_off", "not_on_tmdb", "tmdb_no_episodes")
 
 PLACEHOLDER_FIX = ("The title is missing on TheTVDB, where Sonarr gets it. Once someone adds it there, Sonarr "
                    "picks it up and the next Plex refresh shows it.")
@@ -146,10 +158,25 @@ def _fill_text(fill) -> str:
 
 # ------------------------------------------------------------------ one show
 
-def show_report(title: str, tvdb_id: int, episodes: list[dict], result: MatchResult) -> dict:
+def _held_back_text(season: int, held: list[dict], v: SeasonVerdict) -> str:
+    shown = [f"{h['episode']} (missing {_and(['a ' + m for m in h['missing']])})" for h in held[:HELD_SHOWN]]
+    rest = len(held) - len(shown)
+    listed = _and(shown + ([f"{rest} more"] if rest else []))
+    verb = "wasn't" if len(held) == 1 else "weren't"
+    return (f"{_season_name(season)} kept Sonarr's data. {listed} {verb} filled from TMDB. " + season_text(v))
+
+
+HELD_SHOWN = 5  # episodes named in a season note before "and N more"
+
+
+def show_report(title: str, tvdb_id: int, episodes: list[dict], result: MatchResult | None = None,
+                no_tmdb: str = "no_match") -> dict:
+    """One show's entry. With no match result (TMDB off, the show not on TMDB, no episode
+    lists, or nothing needed), every gap gets the no_tmdb reason."""
     by_id = {e["id"]: e for e in episodes}
+    seasons = result.seasons if result else {}
     fills = []
-    for fill in sorted(result.fills.values(), key=lambda f: (f.season, f.episode)):
+    for fill in sorted((result.fills.values() if result else []), key=lambda f: (f.season, f.episode)):
         c = fill.evidence
         fills.append({
             "episode": f"S{fill.season:02d}E{fill.episode:02d}",
@@ -161,17 +188,16 @@ def show_report(title: str, tvdb_id: int, episodes: list[dict], result: MatchRes
             "date": c.date,
             "tmdb_date": c.tmdb_date,
             "how": c.how,
-            "season_check": result.seasons[fill.season].reason,
+            "season_check": seasons[fill.season].reason,
             "explanation": _fill_text(fill),
-            "season_explanation": "Season trusted: " + _trusted_text(result.seasons[fill.season]) + ".",
+            "season_explanation": "Season trusted: " + _trusted_text(seasons[fill.season]) + ".",
         })
-    refused = [
-        {"season": v.season, "check": v.check, "reason": v.reason, "group": NORMAL, "explanation": season_text(v)}
-        for v in sorted(result.seasons.values(), key=lambda v: v.season)
-        if not v.trusted
-    ]
-    not_filled = []
-    for sid, why in result.unmatched.items():
+    if result:
+        unmatched = result.unmatched
+    else:
+        unmatched = {e["id"]: Why(no_tmdb, no_tmdb) for e in episodes if e.get("hasFile") and _missing(e)}
+    not_filled, held = [], {}
+    for sid, why in unmatched.items():
         ep = by_id.get(sid)
         if ep and ep.get("hasFile"):
             missing = _missing(ep)
@@ -183,14 +209,25 @@ def show_report(title: str, tvdb_id: int, episodes: list[dict], result: MatchRes
                 "kind": getattr(why, "kind", "no_match"),
                 "missing": missing,
                 "group": WORTH_A_LOOK if placeholder else NORMAL,
-                "explanation": explain(why, result.seasons),
+                "explanation": explain(why, seasons),
             }
             if placeholder:
                 row["plex_shows"] = (ep.get("title") or "").strip() or f"Episode {ep['episodeNumber']}"
                 row["fix"] = PLACEHOLDER_FIX
             not_filled.append(row)
+            if row["kind"] == "season_untrusted":
+                held.setdefault(ep["seasonNumber"], []).append({"episode": row["episode"], "missing": missing})
     not_filled.sort(key=lambda r: r["episode"])
+    refused = []
+    for v in sorted(seasons.values(), key=lambda v: v.season):
+        if v.trusted or v.season not in held:
+            continue  # nothing held back: Sonarr's data was all this season needed
+        back = sorted(held[v.season], key=lambda h: h["episode"])
+        refused.append({"season": v.season, "check": v.check, "reason": v.reason, "group": NORMAL,
+                        "held_back": back, "explanation": _held_back_text(v.season, back, v)})
     worth = sum(r["group"] == WORTH_A_LOOK for r in not_filled)
+    with_files = sum(1 for e in episodes if e.get("hasFile"))
+    gaps = len(fills) + len(not_filled)
     return {
         "show": title,
         "tvdb_id": tvdb_id,
@@ -198,20 +235,62 @@ def show_report(title: str, tvdb_id: int, episodes: list[dict], result: MatchRes
         "refused_seasons": refused,
         "not_filled": not_filled,
         "problem": None,
-        "counts": {"filled": len(fills), "not_filled": len(not_filled), "refused_seasons": len(refused),
+        "counts": {"episodes": with_files, "complete": max(with_files - gaps, 0), "gaps": gaps,
+                   "filled": len(fills), "not_filled": len(not_filled), "refused_seasons": len(refused),
                    "worth_a_look": worth, "normal": len(not_filled) - worth},
     }
 
 
+def listed_seasons(report: dict) -> list[dict]:
+    """Seasons worth showing. Entries saved by 0.3.0 listed every untrusted season; skip those."""
+    return [s for s in report.get("refused_seasons") or [] if s.get("held_back")]
+
+
+def has_tvdb_counts(report: dict) -> bool:
+    return "episodes" in (report.get("counts") or {})
+
+
 # ------------------------------------------------------------------ the whole page
 
+def _n(n: int) -> str:
+    return f"{n:,}"
+
+
+def tvdb_line(reports: list[dict]) -> str | None:
+    """TheTVDB first: what Plex got, and how much of it TheTVDB had."""
+    counted = [r for r in reports if has_tvdb_counts(r)]
+    if not counted:
+        return None
+    episodes = sum(r["counts"]["episodes"] for r in counted)
+    complete = sum(r["counts"]["complete"] for r in counted)
+    filled = sum(r["counts"]["filled"] for r in counted)
+    left = sum(r["counts"]["not_filled"] for r in counted)
+    text = f"Plex got {_plural_n(episodes, 'episode')} across {_plural_n(len(counted), 'show')}. "
+    if filled + left == 0:
+        text += "All of them came complete from TheTVDB (through Sonarr)."
+    else:
+        text += (f"{_n(complete)} came complete from TheTVDB (through Sonarr). {_n(filled + left)} "
+                 f"{'was' if filled + left == 1 else 'were'} missing something there: {_n(filled)} "
+                 f"{'was' if filled == 1 else 'were'} filled from TMDB and {_n(left)} "
+                 f"{'was' if left == 1 else 'were'} left as {'it was' if left == 1 else 'they were'}.")
+    old = len(reports) - len(counted)
+    if old:
+        text += (f" {_plural_n(old, 'show')} checked by an older version {'isn' if old == 1 else 'aren'}'t "
+                 f"counted until Plex refreshes {'it' if old == 1 else 'them'} again.")
+    return text
+
+
+def _plural_n(n: int, one: str) -> str:
+    return f"{_n(n)} {one if n == 1 else one + 's'}"
+
+
 def overview(reports: list[dict], tmdb_on: bool = True) -> dict:
-    """The answer to "does anything need my attention?", for the top of the page."""
+    """TheTVDB first, then the answer to "does anything need my attention?"."""
     problems = [r for r in reports if r.get("problem")]
     worth = sum((r.get("counts") or {}).get("worth_a_look", 0) for r in reports)
     filled = sum((r.get("counts") or {}).get("filled", 0) for r in reports)
     normal = sum((r.get("counts") or {}).get("normal", 0) for r in reports)
-    seasons = sum((r.get("counts") or {}).get("refused_seasons", 0) for r in reports)
+    seasons = sum(len(listed_seasons(r)) for r in reports)
     if problems:
         headline = f"{_plural(len(problems), 'problem')} {'needs' if len(problems) == 1 else 'need'} your attention."
         status = PROBLEM
@@ -222,22 +301,25 @@ def overview(reports: list[dict], tmdb_on: bool = True) -> dict:
     else:
         headline = "Nothing needs your attention."
         status = NORMAL
+    tvdb = tvdb_line(reports)
     lines = []
     if not tmdb_on:
         lines.append("TMDB isn't set up (no TMDB_API_KEY), so Episodarr isn't filling anything. That's fine if you "
                      "only want Sonarr's data.")
-    elif not reports:
-        lines.append("No show has been checked yet. Shows appear here after Plex refreshes them.")
+    if not reports:
+        if tmdb_on:
+            lines.append("No show has been checked yet. Shows appear here after Plex refreshes them.")
     else:
-        lines.append(f"{_plural(filled, 'episode')} filled from TMDB.")
+        if tvdb is None:
+            lines.append(f"{_plural(filled, 'episode')} filled from TMDB.")
         if normal:
             lines.append(f"{_plural(normal, 'episode')} left as {'it was' if normal == 1 else 'they were'}, because "
                          f"the match wasn't certain or TMDB had nothing to add. That's normal: a wrong title is worse "
                          f"than a missing one.")
         if seasons:
-            lines.append(f"{_plural(seasons, 'season')} not trusted, so nothing in {'it was' if seasons == 1 else 'them was'} "
-                         f"filled. Also normal; the reasons are below.")
-    return {"status": status, "headline": headline, "lines": lines, "shows": len(reports),
+            lines.append(f"{_plural(seasons, 'season')} where TMDB wasn't used, so {'its' if seasons == 1 else 'their'} "
+                         f"gaps stayed as TheTVDB has them. Also normal; the reasons are below.")
+    return {"status": status, "headline": headline, "tvdb": tvdb, "lines": lines, "shows": len(reports),
             "problems": len(problems), "worth_a_look": worth, "filled": filled, "normal": normal,
             "refused_seasons": seasons}
 
@@ -269,7 +351,7 @@ class ReportStore:
                 os.replace(self._path, self._path + ".bad")
             except OSError:
                 pass
-            log.warning("The saved fill report couldn't be read, so it starts empty (the old file is kept as %s).",
+            log.warning("The saved episode data report couldn't be read, so it starts empty (the old file is kept as %s).",
                         os.path.basename(self._path) + ".bad")
 
     def _write(self) -> None:
@@ -281,7 +363,7 @@ class ReportStore:
                 json.dump({"shows": list(self._reports.values())}, handle)
             os.replace(tmp, self._path)
         except OSError as exc:
-            log.warning("Couldn't save the fill report: %s", exc)
+            log.warning("Couldn't save the episode data report: %s", exc)
 
     def save(self, report: dict) -> None:
         with self._lock:
