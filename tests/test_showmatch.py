@@ -12,7 +12,7 @@ def title_of(show):
     [
         ("Top Gear/Season 10/Top Gear - S10E01.mkv", ("Top Gear", 2002)),
         # Plex and Sonarr may see different paths; only folder names count.
-        ("/data/media/tv-3/Deadliest Catch/Season 10/x.mkv", ("Deadliest Catch", 2005)),
+        ("/data/media/tv/Deadliest Catch/Season 10/x.mkv", ("Deadliest Catch", 2005)),
         ("Friends/Season 01/Friends - S01E01.mkv", ("Friends", 1994)),
         # Folder names that differ from the title.
         ("Avatar- The Last Airbender/Season 1/x.mkv", ("Avatar: The Last Airbender", 2005)),

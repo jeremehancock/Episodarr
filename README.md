@@ -1,16 +1,19 @@
 # Episodarr
 
-**Status: working, being tested. Not released yet.**
+> [!NOTE]
+> I built Episodarr for my own Plex server, to keep my TV episodes in TheTVDB's order once Plex no longer uses
+> TheTVDB. It works well on my library, but it hasn't been tried on many others, so there may be edge cases I
+> haven't run into. If something looks wrong, please [open an issue](https://github.com/jeremehancock/Episodarr/issues).
 
 Episodarr makes Plex number your TV episodes exactly the way Sonarr names your files. The file Sonarr calls
 S10E11 is the episode Plex shows as S10E11, with that episode's title and summary. It runs as a small Docker
 container that Plex asks for show and episode details (a "custom metadata provider", Plex Media Server 1.43 or
 newer).
 
-**It's for you if** you use Sonarr and Plex together and want Plex's episode numbers to match your files. Plex
-stops using TheTVDB on 3 December 2026 and its own TV agent then follows TMDB's episode order. For most shows
+**It's for you if** you use Sonarr and Plex together and want Plex's episode numbers to match your files. From 3
+December 2026 Plex no longer uses TheTVDB, and its own TV agent follows TMDB's episode order. For most shows
 that's fine, but for some the two databases number episodes differently or TMDB is missing episodes, so Plex
-would label files as the wrong episodes. Episodarr gives Plex TheTVDB's numbering straight from your Sonarr (no
+labels files as the wrong episodes. Episodarr gives Plex TheTVDB's numbering straight from your Sonarr (no
 TheTVDB account or key needed).
 
 **On this page:** [Quick start](#quick-start) ·
@@ -301,6 +304,8 @@ Measured on a library of 420 shows, 1,430 seasons and 19,000 episodes (Plex on t
 ### Known limits
 
 - TV libraries only. English only.
+- One Sonarr only. If you run a second Sonarr (for 4K or anime, for example), Episodarr only knows the shows in
+  the one `SONARR_URL` points to. Shows that are only in the other one get no details from it.
 - Where TheTVDB and TMDB both only have "Episode N" for an episode, that's what Plex shows, even if Plex Series
   had a real title from Plex's own data.
 - Where Episodarr has no picture for an episode, Plex may use one from Plex Series, which picks it by TMDB's
@@ -311,3 +316,7 @@ Measured on a library of 420 shows, 1,430 seasons and 19,000 episodes (Plex on t
 ## License
 
 GPL-3.0. See [LICENSE](LICENSE).
+
+## AI Disclosure
+
+This project was created with the help of AI.
