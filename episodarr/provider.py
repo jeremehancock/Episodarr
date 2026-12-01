@@ -24,6 +24,7 @@ from .shows import Show, ShowBuilder, Unavailable
 from .showmatch import find_series
 from .sonarr import SonarrClient, SonarrError, SonarrUnreachable
 from .tmdb import TmdbClient
+from .tvmaze import TvmazeClient
 
 log = logging.getLogger(__name__)
 
@@ -175,13 +176,15 @@ def episode_item(show: Show, ep: dict) -> dict:
     season = ep["seasonNumber"]
     key = episode_key(tvdb, ep)
     skey, pkey = season_key(tvdb, season), show_key(tvdb)
-    fill = show.result.fills.get(ep["id"])
+    # TMDB's fill first, then TVmaze's, which only ever holds what TMDB left.
+    fills = [f for f in (show.result.fills.get(ep["id"]), show.backup.fills.get(ep["id"])) if f]
     title = (ep.get("title") or "").strip()
-    if fill and fill.title:
-        title = fill.title
+    filled_title = next((f.title for f in fills if f.title), None)
+    if filled_title:
+        title = filled_title
     if not title:
         title = f"Episode {ep['episodeNumber']}"
-    summary = (ep.get("overview") or "").strip() or (fill.summary if fill and fill.summary else "")
+    summary = (ep.get("overview") or "").strip() or next((f.summary for f in fills if f.summary), "")
     item = {
         "ratingKey": key,
         "key": f"/library/metadata/{key}",
@@ -210,7 +213,7 @@ def episode_item(show: Show, ep: dict) -> dict:
         item["duration"] = int(ep["runtime"]) * 60000
     if ep.get("tvdbId"):
         item["Guid"] = [{"id": f"tvdb://{ep['tvdbId']}"}]
-    thumb = _image(ep.get("images"), "screenshot") or (fill.thumb if fill and fill.thumb else None)
+    thumb = _image(ep.get("images"), "screenshot") or next((f.thumb for f in fills if f.thumb), None)
     if thumb:
         item["thumb"] = thumb
         item["Image"] = [{"type": "snapshot", "url": thumb, "alt": title}]
@@ -225,10 +228,11 @@ def create_app(
     tmdb: TmdbClient | None,
     reports: ReportStore | None = None,
     builder: ShowBuilder | None = None,
+    tvmaze: TvmazeClient | None = None,
 ) -> Flask:
     app = Flask(__name__)
     reports = reports or ReportStore()
-    builder = builder or ShowBuilder(sonarr, tmdb, reports)
+    builder = builder or ShowBuilder(sonarr, tmdb, reports, tvmaze=tvmaze)
 
     def container(items, offset=0, total=None, extra=None):
         body = {
@@ -489,12 +493,12 @@ def create_app(
         return accept["text/html"] > accept["application/json"]
 
     def health_answer(as_html: bool):
-        page_ = health(settings, sonarr, tmdb.check if tmdb else None)
+        page_ = health(settings, sonarr, tmdb.check if tmdb else None, tvmaze.check if tvmaze else None)
         code = 200 if page_["status"] == "ok" else 503
         if not as_html:
             return jsonify(page_), code
         shows = reports.all()  # from memory: no second trip to Sonarr
-        headline = (overview(shows, tmdb is not None)["headline"] if shows
+        headline = (overview(shows, tmdb is not None, tvmaze is not None)["headline"] if shows
                     else "No show has been checked yet. Shows appear after Plex refreshes them.")
         return Response(render_health(page_, headline), status=code, mimetype="text/html")
 
@@ -517,10 +521,10 @@ def create_app(
     @app.get("/report.json")
     def report_json():
         shows = current_reports()
-        return jsonify({"summary": overview(shows, tmdb is not None), "shows": shows})
+        return jsonify({"summary": overview(shows, tmdb is not None, tvmaze is not None), "shows": shows})
 
     @app.get("/report")
     def report_page():
-        return Response(render_report(current_reports(), tmdb is not None), mimetype="text/html")
+        return Response(render_report(current_reports(), tmdb is not None, tvmaze is not None), mimetype="text/html")
 
     return app

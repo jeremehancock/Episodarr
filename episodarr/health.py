@@ -39,8 +39,19 @@ TMDB_SAY = {
 }
 
 
-def health(settings: Settings, sonarr: SonarrClient, tmdb_check: Callable[[], dict] | None = None) -> dict:
-    """tmdb_check returns a dict like {"state": "ok"} or {"state": "key rejected"}."""
+TVMAZE_SAY = {
+    "ok": "Working. What TMDB can't fill, TVmaze may (no key needed).",
+    "off": "Off, because TVMAZE_ENABLED is false, so TVmaze isn't asked for anything.",
+    "unreachable": "Episodarr can't reach TVmaze right now. Shows are served without it, and it's tried again on "
+                   "the next refresh. This doesn't stop anything else working.",
+    "not checked": "Not checked.",
+}
+
+
+def health(settings: Settings, sonarr: SonarrClient, tmdb_check: Callable[[], dict] | None = None,
+           tvmaze_check: Callable[[], dict] | None = None) -> dict:
+    """tmdb_check and tvmaze_check return a dict like {"state": "ok"} or {"state": "unreachable"}.
+    TVmaze is never required, so its state never makes the answer a problem."""
     if not settings.tmdb_enabled:
         tmdb = {"state": TMDB_OFF}
     elif tmdb_check is None:
@@ -48,6 +59,13 @@ def health(settings: Settings, sonarr: SonarrClient, tmdb_check: Callable[[], di
     else:
         tmdb = dict(tmdb_check())
     tmdb.setdefault("say", TMDB_SAY.get(tmdb["state"], f"TMDB: {tmdb['state']}."))
+    if not settings.tvmaze_enabled:
+        tvmaze = {"state": "off"}
+    elif tvmaze_check is None:
+        tvmaze = {"state": "not checked"}
+    else:
+        tvmaze = dict(tvmaze_check())
+    tvmaze.setdefault("say", TVMAZE_SAY.get(tvmaze["state"], f"TVmaze: {tvmaze['state']}."))
     sonarr_info = sonarr_state(sonarr)
     ok = sonarr_info["state"] == "ok" and tmdb["state"] in ("ok", TMDB_OFF)
     return {
@@ -55,4 +73,5 @@ def health(settings: Settings, sonarr: SonarrClient, tmdb_check: Callable[[], di
         "version": __version__,
         "sonarr": {"url": settings.sonarr_url, **sonarr_info},
         "tmdb": tmdb,
+        "tvmaze": tvmaze,
     }

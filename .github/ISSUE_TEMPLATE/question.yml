@@ -1,0 +1,31 @@
+name: I have a question
+description: Not sure how to set something up, or whether Episodarr can do something? Ask here.
+labels: ['question']
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Happy to help. The README's [How it handles odd cases](https://github.com/jeremehancock/Episodarr#how-it-handles-odd-cases)
+        and [Known limits](https://github.com/jeremehancock/Episodarr#known-limits) sections answer the most common
+        ones, and `/health` and `/report` on your Episodarr often say what's going on, so they're worth a quick look first.
+
+        **Never paste an API key or a Plex token.** Double-check anything you copy from your `docker-compose.yml`
+        or `.env`.
+  - type: textarea
+    id: question
+    attributes:
+      label: Your question
+    validations:
+      required: true
+  - type: textarea
+    id: tried
+    attributes:
+      label: What you've tried so far
+      description: Anything you've already checked or changed, so the answer doesn't repeat it.
+  - type: dropdown
+    id: tmdb
+    attributes:
+      label: Is TMDB_API_KEY set?
+      options:
+        - "Yes"
+        - "No"

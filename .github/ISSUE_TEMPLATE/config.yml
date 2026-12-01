@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: How it handles odd cases, and its known limits
+    url: https://github.com/jeremehancock/Episodarr#how-it-handles-odd-cases
+    about: What Episodarr does when Sonarr, TMDB or TVmaze is down, shows Sonarr doesn't manage, and what it can't do.

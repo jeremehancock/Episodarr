@@ -13,6 +13,7 @@ from .provider import create_app
 from .report import ReportStore
 from .sonarr import SonarrClient
 from .tmdb import Cache, TmdbClient
+from .tvmaze import TvmazeClient
 
 log = logging.getLogger("episodarr")
 
@@ -47,8 +48,15 @@ def build(env=None):
         tmdb = TmdbClient(settings.tmdb_api_key, Cache(os.path.join(settings.cache_dir, "episodarr.sqlite")))
     else:
         log.info("No TMDB_API_KEY set: running without gap-filling and TMDB pictures.")
-    log.info("Episodarr starting: Sonarr at %s, TMDB %s", settings.sonarr_url, "on" if tmdb else "off")
-    return create_app(settings, sonarr, tmdb, ReportStore(os.path.join(settings.cache_dir, "report.json")))
+    tvmaze = None
+    if settings.tvmaze_enabled:
+        tvmaze = TvmazeClient(Cache(os.path.join(settings.cache_dir, "tvmaze.sqlite")))
+    else:
+        log.info("TVMAZE_ENABLED=false: TVmaze isn't asked for anything.")
+    log.info("Episodarr starting: Sonarr at %s, TMDB %s, TVmaze %s", settings.sonarr_url, "on" if tmdb else "off",
+             "on" if tvmaze else "off")
+    return create_app(settings, sonarr, tmdb, ReportStore(os.path.join(settings.cache_dir, "report.json")),
+                      tvmaze=tvmaze)
 
 
 def __getattr__(name):

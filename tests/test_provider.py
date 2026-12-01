@@ -2,25 +2,28 @@ import json
 
 import pytest
 
-from conftest import TEST_KEY, TEST_URL, FakeSonarr, FakeTmdb
+from conftest import TEST_KEY, TEST_URL, FakeSonarr, FakeTmdb, FakeTvmaze
 from episodarr.config import load_settings
 from episodarr.provider import IDENTIFIER, create_app
 from episodarr.report import ReportStore
 from episodarr.sonarr import SonarrClient
 from episodarr.tmdb import Cache, TmdbClient
+from episodarr.tvmaze import TvmazeClient
 
 TMDB_KEY = "tmdbtestkey000111222333444555666"
 ENV = {"SONARR_URL": TEST_URL, "SONARR_API_KEY": TEST_KEY, "TMDB_API_KEY": TMDB_KEY}
 
 
 class Env:
-    def __init__(self, tmdb_on=True):
-        self.sonarr_http, self.tmdb_http = FakeSonarr(), FakeTmdb()
+    def __init__(self, tmdb_on=True, tvmaze_on=False, reports=None):
+        self.sonarr_http, self.tmdb_http, self.tvmaze_http = FakeSonarr(), FakeTmdb(), FakeTvmaze()
         settings = load_settings(ENV if tmdb_on else {k: v for k, v in ENV.items() if k != "TMDB_API_KEY"})
         sonarr = SonarrClient(TEST_URL, TEST_KEY, http=self.sonarr_http)
         tmdb = TmdbClient(TMDB_KEY, Cache(":memory:"), http=self.tmdb_http, sleep=lambda s: None) if tmdb_on else None
-        self.reports = ReportStore()
-        self.client = create_app(settings, sonarr, tmdb, self.reports).test_client()
+        tvmaze = (TvmazeClient(Cache(":memory:"), http=self.tvmaze_http, sleep=lambda s: None, spacing=0)
+                  if tvmaze_on else None)
+        self.reports = reports or ReportStore()
+        self.client = create_app(settings, sonarr, tmdb, self.reports, tvmaze=tvmaze).test_client()
 
     def get(self, path, **kw):
         return self.client.get(path, **kw)
@@ -439,3 +442,11 @@ def test_report_page_skips_seasons_saved_by_an_older_version(env):
                                            "explanation": "No episode in this season matched a TMDB episode by date"}]})
     page = env.get("/report").get_data(as_text=True)
     assert "Top Gear" in page and "No episode in this season matched" not in page
+
+
+def test_complete_shows_are_tagged_complete_not_normal():
+    env = Env()
+    env.get("/library/metadata/tvdb-72173")  # Arrested Development: nothing missing
+    page = env.get("/report").get_data(as_text=True)
+    assert "<h2><span class='tag normal'>Complete</span> Complete from TheTVDB</h2>" in page
+    assert "<strong>Complete</strong>: TheTVDB had everything" in page
