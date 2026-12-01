@@ -15,22 +15,22 @@ true,
 "2": [
 true,
 "title",
-"16 of 16 known titles agree (100%)"
+"18 of 18 known titles agree (100%)"
 ],
 "3": [
 true,
 "title",
-"7 of 7 known titles agree (100%)"
+"13 of 13 known titles agree (100%)"
 ],
 "4": [
-false,
-"none",
-"only 0 date matches, too few to check"
+true,
+"title",
+"15 of 15 known titles agree (100%)"
 ],
 "5": [
-false,
-"none",
-"only 0 date matches, too few to check"
+true,
+"title",
+"16 of 16 known titles agree (100%)"
 ]
 },
 "unmatched": {
@@ -1188,6 +1188,26 @@ null,
 "The final bonfire continues",
 null
 ],
+"32415": [
+null,
+"The couples reunite at their final bonfire to make the most important decision of their lives.",
+null
+],
+"32416": [
+null,
+"The couples reunite at their final bonfire to make the most important decision of their lives.",
+null
+],
+"32439": [
+null,
+"The couples reunite at their final bonfire. Will they leave together, alone, or with someone new?",
+null
+],
+"32440": [
+null,
+"The couples reunite at their final bonfire. Will they leave together, alone, or with someone new?",
+null
+],
 "32443": [
 null,
 "The couples attempt to remain composed as they watch their partners invite singles on dates.",
@@ -1212,6 +1232,31 @@ null
 null,
 "Mark reveals another shocking twist as the couples anticipate video messages from their partners.",
 null
+],
+"32524": [
+null,
+"The couples deal with the aftermath of video messages at both villas.",
+null
+],
+"32525": [
+null,
+"The couples go on romantic overnight dates with their top choice singles.",
+null
+],
+"32526": [
+null,
+"Couples Marisela & Christopher and Vanessa & Roberto reunite for their explosive final bonfires.",
+null
+],
+"32527": [
+null,
+"The couples reunite for their final bonfires.",
+null
+],
+"32528": [
+null,
+"The couples and singles return for a dramatic 90-minute reunion following their time on the island.",
+null
 ]
 },
 "seasons": {
@@ -1228,22 +1273,22 @@ true,
 "2": [
 true,
 "title",
-"10 of 10 known titles agree (100%)"
+"12 of 12 known titles agree (100%)"
 ],
 "3": [
 true,
 "title",
-"10 of 10 known titles agree (100%)"
+"12 of 12 known titles agree (100%)"
 ],
 "4": [
 true,
 "title",
-"10 of 10 known titles agree (100%)"
+"12 of 12 known titles agree (100%)"
 ],
 "5": [
 true,
 "title",
-"9 of 9 known titles agree (100%)"
+"12 of 12 known titles agree (100%)"
 ],
 "6": [
 false,
@@ -1257,18 +1302,9 @@ false,
 ]
 },
 "unmatched": {
-"32415": "neighbour S02E11 has no date match",
-"32416": "2 Sonarr regular episodes on 2019-12-19",
-"32429": "2 Sonarr regular episodes on 2021-04-27",
-"32439": "neighbour S04E11 has no date match",
-"32440": "2 Sonarr regular episodes on 2022-05-25",
+"32429": "TMDB has nothing better for this episode",
 "32442": "TMDB has nothing better for this episode",
 "32519": "TMDB has nothing better for this episode",
-"32524": "neighbour S05E10 has no date match",
-"32525": "neighbour S05E10 has no date match",
-"32526": "2 TMDB regular episodes on 2023-08-16",
-"32527": "2 Sonarr regular episodes on 2023-08-23",
-"32528": "2 Sonarr regular episodes on 2023-08-23",
 "32642": "season 0 not trusted: specials are never filled from TMDB (their dates are too unreliable)"
 }
 },
@@ -1289,7 +1325,7 @@ false,
 "1": [
 true,
 "title",
-"21 of 22 known titles agree (95%)"
+"23 of 24 known titles agree (96%)"
 ],
 "10": [
 true,
@@ -1299,7 +1335,7 @@ true,
 "2": [
 true,
 "title",
-"22 of 22 known titles agree (100%)"
+"24 of 24 known titles agree (100%)"
 ],
 "3": [
 true,
@@ -1324,7 +1360,7 @@ true,
 "7": [
 true,
 "title",
-"20 of 20 known titles agree (100%)"
+"22 of 22 known titles agree (100%)"
 ],
 "8": [
 true,
@@ -1356,9 +1392,9 @@ false,
 "specials are never filled from TMDB (their dates are too unreliable)"
 ],
 "1": [
-false,
-"none",
-"only 0 date matches, too few to check"
+true,
+"title",
+"25 of 25 known titles agree (100%)"
 ],
 "10": [
 false,
@@ -1366,9 +1402,9 @@ false,
 "only 0 date matches, too few to check"
 ],
 "11": [
-false,
-"none",
-"only 0 date matches, too few to check"
+true,
+"title",
+"20 of 20 known titles agree (100%)"
 ],
 "12": [
 true,
@@ -1398,22 +1434,22 @@ true,
 "17": [
 true,
 "title",
-"20 of 20 known titles agree (100%)"
+"25 of 25 known titles agree (100%)"
 ],
 "18": [
 true,
 "title",
-"24 of 24 known titles agree (100%)"
+"26 of 26 known titles agree (100%)"
 ],
 "19": [
 true,
 "title",
-"22 of 22 known titles agree (100%)"
+"26 of 26 known titles agree (100%)"
 ],
 "2": [
-false,
-"none",
-"only 0 date matches, too few to check"
+true,
+"title",
+"23 of 23 known titles agree (100%)"
 ],
 "20": [
 true,
@@ -1461,9 +1497,9 @@ true,
 "4 of 4 known titles agree (100%)"
 ],
 "7": [
-false,
-"none",
-"only 0 date matches, too few to check"
+true,
+"title",
+"8 of 8 known titles agree (100%)"
 ],
 "8": [
 false,
@@ -1483,14 +1519,14 @@ false,
 "44421": "no air date in Sonarr",
 "44422": "no air date in Sonarr",
 "44423": "no TMDB special episode within a day of 2004-08-01",
-"44424": "3 Sonarr special episodes on 2012-02-17",
-"44425": "4 Sonarr special episodes on 2009-01-06",
+"44424": "season 0 not trusted: specials are never filled from TMDB (their dates are too unreliable)",
+"44425": "season 0 not trusted: specials are never filled from TMDB (their dates are too unreliable)",
 "44431": "no air date in Sonarr",
 "44432": "no air date in Sonarr",
 "44433": "no air date in Sonarr",
-"44434": "2 Sonarr special episodes on 1998-02-17",
-"44435": "3 Sonarr special episodes on 2012-02-17",
-"44436": "3 Sonarr special episodes on 2012-02-17",
+"44434": "season 0 not trusted: specials are never filled from TMDB (their dates are too unreliable)",
+"44435": "season 0 not trusted: specials are never filled from TMDB (their dates are too unreliable)",
+"44436": "season 0 not trusted: specials are never filled from TMDB (their dates are too unreliable)",
 "44437": "no air date in Sonarr",
 "44438": "no air date in Sonarr",
 "44439": "no air date in Sonarr",
@@ -1525,7 +1561,7 @@ false,
 "44472": "4 Sonarr special episodes on 2009-01-06",
 "44473": "season 0 not trusted: specials are never filled from TMDB (their dates are too unreliable)",
 "44474": "2 Sonarr special episodes on 2014-04-08",
-"44475": "4 Sonarr special episodes on 2009-01-06",
+"44475": "season 0 not trusted: specials are never filled from TMDB (their dates are too unreliable)",
 "44478": "no air date in Sonarr",
 "44479": "season 0 not trusted: specials are never filled from TMDB (their dates are too unreliable)",
 "44480": "no air date in Sonarr",
@@ -1568,7 +1604,7 @@ false,
 "44521": "no air date in Sonarr",
 "44522": "season 0 not trusted: specials are never filled from TMDB (their dates are too unreliable)",
 "44523": "2 Sonarr special episodes on 2014-04-08",
-"44524": "2 Sonarr special episodes on 1998-02-17",
+"44524": "season 0 not trusted: specials are never filled from TMDB (their dates are too unreliable)",
 "44525": "no air date in Sonarr",
 "44526": "no air date in Sonarr",
 "44527": "no air date in Sonarr",
@@ -1863,6 +1899,21 @@ null,
 null,
 "https://image.tmdb.org/t/p/original/ljZPA4iUHMPf6AoFTj56zveBU1j.jpg"
 ],
+"48207": [
+null,
+null,
+"https://image.tmdb.org/t/p/original/vNnutc5F0tPPNJinssgL3WfLv36.jpg"
+],
+"48208": [
+null,
+null,
+"https://image.tmdb.org/t/p/original/qGUCVy2wY6dp8Q8wgNFHwyAJJ8s.jpg"
+],
+"48210": [
+null,
+null,
+"https://image.tmdb.org/t/p/original/rznDeLc43VlTzjvFvluNCf8eAId.jpg"
+],
 "48211": [
 null,
 null,
@@ -2052,6 +2103,11 @@ null,
 null,
 null,
 "https://image.tmdb.org/t/p/original/80ClihOSrfLpe7bJPcss3JVIwZa.jpg"
+],
+"48251": [
+null,
+null,
+"https://image.tmdb.org/t/p/original/8toX9UMBxiVo20v72eJg0GD8p3l.jpg"
 ],
 "48256": [
 null,
@@ -2513,6 +2569,11 @@ null,
 null,
 "https://image.tmdb.org/t/p/original/CQ9ldVnrhJZ6l9nzr2rbaSu64j.jpg"
 ],
+"48352": [
+null,
+null,
+"https://image.tmdb.org/t/p/original/qHIwb9GY93GHy28QrSCTNiVdkM5.jpg"
+],
 "48356": [
 null,
 null,
@@ -2637,6 +2698,11 @@ null,
 null,
 null,
 "https://image.tmdb.org/t/p/original/1HB4LISJ82zOcQdKhWMT1zYpBxu.jpg"
+],
+"48385": [
+null,
+null,
+"https://image.tmdb.org/t/p/original/eE4tpmxud8Dzyrxz0qWsGfP30tH.jpg"
 ],
 "48390": [
 null,
@@ -2773,7 +2839,7 @@ true,
 "12": [
 true,
 "title",
-"16 of 16 known titles agree (100%)"
+"17 of 17 known titles agree (100%)"
 ],
 "13": [
 true,
@@ -2783,7 +2849,7 @@ true,
 "14": [
 true,
 "title",
-"18 of 18 known titles agree (100%)"
+"19 of 19 known titles agree (100%)"
 ],
 "15": [
 true,
@@ -2823,7 +2889,7 @@ true,
 "21": [
 true,
 "title",
-"12 of 12 known titles agree (100%)"
+"16 of 16 known titles agree (100%)"
 ],
 "22": [
 true,
@@ -2838,7 +2904,7 @@ true,
 "4": [
 true,
 "title",
-"14 of 14 known titles agree (100%)"
+"16 of 16 known titles agree (100%)"
 ],
 "5": [
 true,
@@ -2848,7 +2914,7 @@ true,
 "6": [
 true,
 "title",
-"15 of 15 known titles agree (100%)"
+"17 of 17 known titles agree (100%)"
 ],
 "7": [
 true,
@@ -2878,30 +2944,24 @@ true,
 "48106": "season 0 not trusted: specials are never filled from TMDB (their dates are too unreliable)",
 "48107": "season 0 not trusted: specials are never filled from TMDB (their dates are too unreliable)",
 "48108": "season 0 not trusted: specials are never filled from TMDB (their dates are too unreliable)",
-"48109": "2 Sonarr special episodes on 2013-04-09",
-"48110": "2 Sonarr special episodes on 2013-04-09",
+"48109": "season 0 not trusted: specials are never filled from TMDB (their dates are too unreliable)",
+"48110": "season 0 not trusted: specials are never filled from TMDB (their dates are too unreliable)",
 "48116": "season 0 not trusted: specials are never filled from TMDB (their dates are too unreliable)",
 "48118": "season 0 not trusted: specials are never filled from TMDB (their dates are too unreliable)",
 "48119": "season 0 not trusted: specials are never filled from TMDB (their dates are too unreliable)",
 "48120": "season 0 not trusted: specials are never filled from TMDB (their dates are too unreliable)",
-"48207": "2 Sonarr regular episodes on 2008-04-15",
-"48208": "2 Sonarr regular episodes on 2008-04-15",
-"48210": "neighbour S04E02 has no date match",
-"48251": "neighbour S06E15 has no date match",
-"48252": "neighbour S06E15 has no date match",
-"48253": "2 Sonarr regular episodes on 2010-07-20",
-"48254": "neighbour S06E15 has no date match",
-"48255": "2 Sonarr regular episodes on 2010-07-20",
-"48352": "neighbour S12E17 has no date match",
-"48353": "neighbour S12E17 has no date match",
-"48354": "2 Sonarr regular episodes on 2016-07-26",
+"48252": "neighbour S06E16 follows a different numbering pattern",
+"48253": "neighbour S06E16 follows a different numbering pattern",
+"48254": "neighbour S06E15 follows a different numbering pattern",
+"48255": "neighbour S06E16 follows a different numbering pattern",
+"48353": "neighbour S12E18 has no date match",
+"48354": "neighbour S12E18 has no date match",
 "48355": "2 Sonarr regular episodes on 2016-07-26",
 "48370": "TMDB has nothing better for this episode",
-"48385": "neighbour S14E13 has no date match",
-"48386": "neighbour S14E13 has no date match",
-"48387": "2 TMDB regular episodes on 2018-07-10",
-"48388": "neighbour S14E13 has no date match",
-"48389": "neighbour S14E13 has no date match",
+"48386": "neighbour S14E14 follows a different numbering pattern",
+"48387": "neighbour S14E14 follows a different numbering pattern",
+"48388": "neighbour S14E13 follows a different numbering pattern",
+"48389": "neighbour S14E13 follows a different numbering pattern",
 "55203": "no TMDB special episode within a day of 2022-07-05"
 }
 },

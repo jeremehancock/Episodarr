@@ -170,9 +170,11 @@ run step 8 again with the same save. Switching back can lose show posters too; t
 
 - **Numbering, titles, summaries and air dates from Sonarr.** Every episode Sonarr knows is shown under
   Sonarr's number, including specials TMDB doesn't have.
-- **Missing titles, summaries and episode pictures from TMDB** (with a TMDB key), only when it's safe: the TMDB
+- **Missing titles, summaries and episode pictures from TMDB** (with a TMDB key; a title counts as missing when it's
+  only a placeholder like "Episode 7", "Episode Seven" or "TBA"), only when it's safe: the TMDB
   episode aired on the same day (or one day off when nothing else is close), the rest of that season's dates
-  agree, and the episodes around it agree too. If any check fails, the gap stays as it is, because a wrong
+  agree, and the episodes around it agree too. When several episodes aired on one day, their titles decide which
+  is which (see "How it handles odd cases"). If any check fails, the gap stays as it is, because a wrong
   title is worse than "Episode 7". Specials are never filled.
 - **What TMDB couldn't fill, from TVmaze** (on by default, no key needed), with exactly the same checks against
   TVmaze's own episode list. TMDB's fill always comes first; TVmaze only fills what's still missing. If TVmaze can't
@@ -228,13 +230,14 @@ a look", or "1 problem needs your attention." Below it, everything is in one of 
 | Group | What it means | What to do |
 |---|---|---|
 | **Problem** | Episodarr couldn't do its job for a show: TMDB couldn't be reached or refused the key, or TVmaze couldn't be reached. Plex got Sonarr's data (or was asked to try again later, never because of TVmaze). | Check `/health` and `TMDB_API_KEY`. It clears by itself the next time the show is checked successfully. |
-| **Worth a look** | An episode with a file that Plex will still show with a placeholder title, like "Episode 7" or "TBA". Nothing is broken. | Usually the title is missing on TheTVDB, where Sonarr gets it. Once it's added there, the next Plex refresh shows it. |
-| **Normal** | Episodarr played safe: a summary or picture it couldn't be sure of, a season TMDB wasn't used for, or specials (never filled). | Nothing. A wrong title is worse than a missing one. |
+| **Worth a look** | An episode with a file that Plex will still show with a placeholder title, like "Episode 7" or "TBA", where at least one site couldn't confirm it has no real title. Nothing is broken. | Usually the title is missing on TheTVDB, where Sonarr gets it. Once it's added there, the next Plex refresh shows it. |
+| **Normal** | Episodarr played safe: a summary or picture it couldn't be sure of, a season TMDB wasn't used for, or specials (never filled). Also "Episode N" titles that every site Episodarr checked has as "Episode N" too, because the show doesn't name its episodes (many British dramas and streaming series). | Nothing. A wrong title is worse than a missing one. |
 
 Each show with something missing on TheTVDB has its own line, for example "Sister Wives (212 episodes, 150 complete
 from TheTVDB, 48 gaps filled from TMDB, 3 gaps filled from TVmaze, 11 left)". Every episode left alone says what's
-missing on TheTVDB and why TMDB (and TVmaze) didn't fill it, for example: "Two episodes aired on 7 January 2018 (a double-episode night, for example), so the
-date can't tell them apart, and Episodarr doesn't guess which is which." When there was no TMDB check at all, it says
+missing on TheTVDB and why TMDB (and TVmaze) didn't fill it, for example: "Two episodes aired on 7 January 2018 (a double-episode night or a whole season released at once,
+for example), so the date can't tell them apart. Their titles couldn't either, and Episodarr doesn't guess which is
+which." When there was no TMDB check at all, it says
 so: TMDB isn't set up, the show isn't on TMDB, or TMDB has no episode lists for it. TVmaze's part says why it
 couldn't help either (for example "This show isn't on TVmaze either.").
 
@@ -301,6 +304,12 @@ Measured on a library of 420 shows, 1,430 seasons and 19,000 episodes (Plex on t
   with Sonarr's titles and summaries.
 - **Shows numbered differently on TMDB:** Sonarr's numbers win, always.
 - **Two episodes in one file:** Plex shows the file under the first episode, as it always does.
+- **Several episodes on one day** (a double-episode night, or a whole season released at once): the date can't tell
+  them apart, so titles do. An episode is matched to the one TMDB episode that day whose title agrees with it
+  ("Final Bonfire - Part 1" and "Final Bonfire (1)"). If that leaves exactly one episode on each side, and both
+  sides list the same number that day, those two are matched too. Episode order is never used, because the
+  databases sometimes list one day's episodes in a different order. Where titles can't settle it (a binge season
+  where every title is "Episode N", for example), nothing is filled.
 - **Episodarr is down:** Plex keeps what it already has. New episodes get their details once it's back.
 - **Sonarr is down:** Episodarr tells Plex to try again later, so nothing already stored is replaced.
 - **TVmaze is down:** shows are served with Sonarr's and TMDB's data, the report lists the show as a problem until

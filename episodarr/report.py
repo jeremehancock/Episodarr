@@ -6,8 +6,9 @@ is only listed when TMDB wasn't trusted for it and that held an episode back. Sh
 
 Every item is in one of three groups:
 - problem: Episodarr couldn't do its job (TMDB unreachable or the key rejected);
-- worth a look: an episode Plex will still show with a placeholder title;
-- normal: everything else (a missing summary or picture, a season TMDB wasn't used for, specials).
+- worth a look: an episode Plex will still show with a placeholder title that another site might fill;
+- normal: everything else (a missing summary or picture, a season TMDB wasn't used for, specials, and
+  "Episode N" titles every site checked agrees on, because the show doesn't name its episodes).
 
 The report is kept in the data folder so a restart or an update doesn't empty it.
 """
@@ -104,11 +105,12 @@ def _why_season(why: Why, seasons: dict) -> str:
 WORDING = {
     "no_air_date": lambda w, s: "Sonarr has no air date for this episode, and Episodarr only matches by date.",
     "sonarr_same_day": lambda w, s: (
-        f"{_count(w.facts['count'])} episodes aired on {nice_date(w.facts['date'])} (a double-episode night, "
-        f"for example), so the date can't tell them apart, and Episodarr doesn't guess which is which."),
+        f"{_count(w.facts['count'])} episodes aired on {nice_date(w.facts['date'])} (a double-episode night or a "
+        f"whole season released at once, for example), so the date can't tell them apart. Their titles couldn't "
+        f"either, and Episodarr doesn't guess which is which."),
     "tmdb_same_day": lambda w, s: (
-        f"TMDB lists {w.facts['count']} episodes on {nice_date(w.facts['date'])}, so the date can't say which "
-        f"one this is."),
+        f"TMDB lists {w.facts['count']} episodes on {nice_date(w.facts['date'])}, and neither the date nor the "
+        f"title can say which one this is."),
     "tmdb_near_taken": lambda w, s: (
         f"Nothing aired on {nice_date(w.facts['date'])} on TMDB, and the episodes a day either side are either "
         f"more than one or already matched to other episodes."),
@@ -167,8 +169,13 @@ def _and(words: list[str]) -> str:
 def _fill_text(fill, source: str = "TMDB") -> str:
     c = fill.evidence
     got = [w for w, k in (("a title", "title"), ("a summary", "summary"), ("a picture", "thumb")) if getattr(fill, k)]
-    when = (f"aired the same day ({nice_date(c.date)})" if c.how == "same day"
-            else f"aired a day apart ({nice_date(c.date)} in Sonarr, {nice_date(c.tmdb_date)} on {source})")
+    when = {
+        "same day": f"aired the same day ({nice_date(c.date)})",
+        "same day, by title": (f"aired on {nice_date(c.date)} along with other episodes, and is the only one "
+                               f"that day whose title matches"),
+        "same day, last one left": (f"aired on {nice_date(c.date)} along with other episodes, and is the only "
+                                    f"one left once the others were matched by title"),
+    }.get(c.how, f"aired a day apart ({nice_date(c.date)} in Sonarr, {nice_date(c.tmdb_date)} on {source})")
     return (f"Got {_and(got)} from {source}'s S{c.tmdb_season:02d}E{c.tmdb_episode:02d} "
             f"\"{c.tmdb_title}\", which {when}.")
 
@@ -239,6 +246,28 @@ def _held_back_text(season: int, held: list[dict], v: SeasonVerdict, backup: Bac
 
 HELD_SHOWN = 5  # episodes named in a season note before "and N more"
 
+UNTITLED_KINDS = ("tmdb_nothing_better", "sonarr_same_day", "tmdb_same_day")
+UNTITLED_TEXT = ("Every site Episodarr checked lists this episode without a title too, so the show most likely "
+                 "doesn't name its episodes. Nothing needs doing.")
+
+
+def _untitled_everywhere(sid: int, tmdb_why, result: MatchResult | None, backup: Backup | None) -> bool:
+    """True when every source that was checked confirms the episode has no title there either:
+    its date match passed every check and is untitled, or every episode it lists that day is.
+    A source that wasn't checked (no key, show not listed) neither confirms nor blocks; at
+    least one must confirm. A real title anywhere, or no match, keeps it worth a look."""
+    def confirms(why) -> bool:
+        return getattr(why, "kind", None) in UNTITLED_KINDS and bool(getattr(why, "facts", {}).get("untitled"))
+
+    verdicts = []
+    if result is not None:
+        verdicts.append(confirms(tmdb_why))
+    if backup is not None and backup.state == "checked" and backup.result is not None:
+        verdicts.append(confirms(backup.result.unmatched.get(sid)))
+    if backup is not None and backup.state == "unreachable":
+        return False  # TVmaze couldn't say this time
+    return bool(verdicts) and all(verdicts)
+
 
 def show_report(title: str, tvdb_id: int, episodes: list[dict], result: MatchResult | None = None,
                 no_tmdb: str = "no_match", backup: Backup | None = None) -> dict:
@@ -263,20 +292,25 @@ def show_report(title: str, tvdb_id: int, episodes: list[dict], result: MatchRes
             continue  # no file, or TVmaze filled it
         missing = _missing(ep)
         placeholder = "title" in missing
+        untitled = placeholder and _untitled_everywhere(sid, why, result, backup)
         kind = getattr(why, "kind", "no_match")
-        explanation = " ".join(t for t in (explain(why, seasons), _tvmaze_text(sid, why, backup)) if t)
+        explanation = " ".join(t for t in (explain(why, seasons), _tvmaze_text(sid, why, backup),
+                                           UNTITLED_TEXT if untitled else "") if t)
         row = {
             "episode": f"S{ep['seasonNumber']:02d}E{ep['episodeNumber']:02d}",
             "sonarr_title": ep.get("title") or "",
             "why": str(why),
             "kind": kind,
             "missing": missing,
-            "group": WORTH_A_LOOK if placeholder else NORMAL,
+            "group": WORTH_A_LOOK if placeholder and not untitled else NORMAL,
             "explanation": explanation,
         }
         if placeholder:
             row["plex_shows"] = (ep.get("title") or "").strip() or f"Episode {ep['episodeNumber']}"
-            row["fix"] = PLACEHOLDER_FIX
+            if untitled:
+                row["untitled_everywhere"] = True
+            else:
+                row["fix"] = PLACEHOLDER_FIX
         not_filled.append(row)
         if kind == "season_untrusted":
             held.setdefault(ep["seasonNumber"], []).append({"episode": row["episode"], "missing": missing})

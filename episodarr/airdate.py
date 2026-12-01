@@ -4,10 +4,18 @@ Two passes (design decision 5):
 
 Pass 1, candidates. For every Sonarr episode (not only the gaps, so the checks
 have evidence), look for the one TMDB episode of the same kind (regular or
-special) that aired the same day. Both dates must be unique within the show
-for that kind. With no same-day episode, one day either side is allowed when
-exactly one TMDB episode is in that window and it isn't another episode's
-same-day match. A TMDB episode claimed by two Sonarr episodes is dropped.
+special) that aired the same day. With no same-day episode, one day either side
+is allowed when exactly one TMDB episode is in that window and it isn't another
+episode's same-day match. A TMDB episode claimed by two Sonarr episodes is dropped.
+
+When several episodes share a day (a whole season released at once, or a double
+episode), the date alone can't pair them, so titles do: a Sonarr episode is
+paired with the one TMDB episode that day whose title agrees with it, when no
+other episode that day agrees with either of them. When every other episode of
+that day is paired this way and both sides have the same number that day, the
+one left on each side is paired too, unless both have real titles that disagree.
+Episode order is never used (48 Hours lists one day's two episodes in opposite
+orders in Sonarr and TMDB).
 
 Pass 2, season checks. A season is trusted when, among candidates where both
 sides have real titles, at least 3 can be compared and 90% agree (title check);
@@ -63,7 +71,7 @@ class Candidate:
     tmdb_id: int
     date: str  # the Sonarr air date
     tmdb_date: str
-    how: str  # "same day" or "one day off"
+    how: str  # "same day", "one day off", "same day, by title" or "same day, last one left"
     tmdb_title: str
     tmdb_summary: str
     tmdb_still: str | None
@@ -126,6 +134,35 @@ def _has_thumb(ep: dict) -> bool:
     return any(i.get("coverType") == "screenshot" and i.get("remoteUrl") for i in ep.get("images") or [])
 
 
+def _pair_shared_day(mine: list[dict], theirs: list[dict]) -> dict[int, tuple[dict, str]]:
+    """Pair the Sonarr and TMDB episodes of one day that has several on either side.
+
+    By title first: a pair needs titles that agree, and neither side may agree with
+    anything else that day. Then, when exactly one episode is left on each side and
+    both sides had the same number that day, those two are paired, unless both have
+    real titles (which then disagree, or they'd have paired by title).
+    """
+    if not theirs:
+        return {}
+    agrees = {
+        ep["id"]: [t for t in theirs if same_title(ep.get("title"), t.get("name"))] for ep in mine
+    }
+    taken_by: Counter = Counter(t["id"] for found in agrees.values() for t in found)
+    paired: dict[int, tuple[dict, str]] = {}
+    for ep in mine:
+        found = agrees[ep["id"]]
+        if len(found) == 1 and taken_by[found[0]["id"]] == 1:
+            paired[ep["id"]] = (found[0], "same day, by title")
+    used = {t["id"] for t, _ in paired.values()}
+    left_mine = [ep for ep in mine if ep["id"] not in paired]
+    left_theirs = [t for t in theirs if t["id"] not in used]
+    if len(mine) == len(theirs) and len(left_mine) == 1 and len(left_theirs) == 1:
+        ep, tm = left_mine[0], left_theirs[0]
+        if is_placeholder(ep.get("title")) or is_placeholder(tm.get("name")):
+            paired[ep["id"]] = (tm, "same day, last one left")
+    return paired
+
+
 def find_candidates(sonarr_episodes: list[dict], tmdb_seasons: dict) -> tuple[dict[int, Candidate], dict[int, Why]]:
     """Pass 1. Returns (candidates by Sonarr id, reasons for Sonarr episodes with no candidate)."""
     tmdb_by_day: dict[tuple[str, str], list[dict]] = defaultdict(list)
@@ -138,22 +175,19 @@ def find_candidates(sonarr_episodes: list[dict], tmdb_seasons: dict) -> tuple[di
 
     found: dict[int, tuple[dict, dict, str]] = {}
     why: dict[int, Why] = {}
+    shared_days: dict[tuple[str, str], list[dict]] = defaultdict(list)
     for ep in sonarr_episodes:
         day = ep.get("airDate")
         if not day:
             why[ep["id"]] = Why("no_air_date", "no air date in Sonarr")
             continue
         kind = _kind(ep["seasonNumber"])
-        if sonarr_days[(kind, day)] > 1:
-            n = sonarr_days[(kind, day)]
-            why[ep["id"]] = Why("sonarr_same_day", f"{n} Sonarr {kind} episodes on {day}", count=n, date=day)
-            continue
         same = tmdb_by_day.get((kind, day), [])
+        if sonarr_days[(kind, day)] > 1 or len(same) > 1:
+            shared_days[(kind, day)].append(ep)  # several on one day: paired by title below
+            continue
         if len(same) == 1:
             found[ep["id"]] = (ep, same[0], "same day")
-            continue
-        if len(same) > 1:
-            why[ep["id"]] = Why("tmdb_same_day", f"{len(same)} TMDB {kind} episodes on {day}", count=len(same), date=day)
             continue
         near = tmdb_by_day.get((kind, _day(day, -1)), []) + tmdb_by_day.get((kind, _day(day, 1)), [])
         if len(near) == 1 and not sonarr_days[(kind, near[0]["air_date"])]:
@@ -163,6 +197,22 @@ def find_candidates(sonarr_episodes: list[dict], tmdb_seasons: dict) -> tuple[di
                                count=len(near), date=day)
         else:
             why[ep["id"]] = Why("tmdb_none_near", f"no TMDB {kind} episode within a day of {day}", date=day)
+
+    for (kind, day), mine in shared_days.items():
+        theirs = tmdb_by_day.get((kind, day), [])
+        paired = _pair_shared_day(mine, theirs)
+        # Whichever episode of that day it is, none has a title here (a binge season of "Episode N").
+        untitled = bool(theirs) and all(is_placeholder(t.get("name")) for t in theirs)
+        for ep in mine:
+            if ep["id"] in paired:
+                tm, how = paired[ep["id"]]
+                found[ep["id"]] = (ep, tm, how)
+            elif len(mine) > 1:
+                why[ep["id"]] = Why("sonarr_same_day", f"{len(mine)} Sonarr {kind} episodes on {day}",
+                                   count=len(mine), date=day, untitled=untitled)
+            else:
+                why[ep["id"]] = Why("tmdb_same_day", f"{len(theirs)} TMDB {kind} episodes on {day}",
+                                   count=len(theirs), date=day, untitled=untitled)
 
     # One-to-one: a TMDB episode claimed twice is given to neither.
     claims = Counter(t["id"] for _, t, _ in found.values())
@@ -323,5 +373,6 @@ def match(sonarr_episodes: list[dict], tmdb_seasons: dict) -> MatchResult:
         if fill.title or fill.summary or fill.thumb:
             result.fills[ep["id"]] = fill
         else:
-            result.unmatched[ep["id"]] = Why("tmdb_nothing_better", "TMDB has nothing better for this episode")
+            result.unmatched[ep["id"]] = Why("tmdb_nothing_better", "TMDB has nothing better for this episode",
+                                             untitled=is_placeholder(cand.tmdb_title))
     return result

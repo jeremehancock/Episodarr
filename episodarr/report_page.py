@@ -130,8 +130,10 @@ def _show(r: dict, tvmaze_on: bool = False) -> str:
     normal = [x for x in r.get("not_filled", []) if x["group"] == NORMAL]
     if normal:
         out.append(f"<h3>{_tag(NORMAL)} Left as they were</h3>"
-                   "<p class='muted'>These have real titles. TheTVDB is missing a summary or picture for them, "
-                   f"and {'neither TMDB nor TVmaze' if tvmaze_on else 'TMDB'} could safely fill it.</p>"
+                   "<p class='muted'>TheTVDB is missing a summary or picture for these, "
+                   f"and {'neither TMDB nor TVmaze' if tvmaze_on else 'TMDB'} could safely fill it. "
+                   "Where the title is a placeholder like \"Episode 3\", every site checked has no title for it "
+                   "either: the show doesn't name its episodes.</p>"
                    "<table><tr><th>Episode</th><th>Title</th><th>Missing on TheTVDB</th>"
                    f"<th>{_why_head(tvmaze_on)}</th></tr>")
         for x in normal:
