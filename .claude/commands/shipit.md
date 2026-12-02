@@ -192,6 +192,14 @@ no failed run and no skipped run, nothing. It has happened twice:
   for the same commit finished close together, and only `Publish :dev` followed. `Publish :latest` and the
   GitHub release never ran.
 
+Both happened during a GitHub incident ("Incident with Webhooks and Actions", Actions in major outage, opened
+16:26 UTC that day), so the cause was GitHub, not these workflows. When a publish is late, check GitHub's
+status and tell the owner what it says:
+
+```bash
+curl -s https://www.githubstatus.com/api/v2/summary.json | python3 -c "import json,sys; d=json.load(sys.stdin); print(d['status']['description']); [print(c['name'], c['status']) for c in d['components'] if c['status'] != 'operational']"
+```
+
 So never assume a publish ran. After every push that should publish (a push to `dev`, a merge to `main`):
 
 1. Watch that push's CI run to the end: `gh run watch <id> --exit-status`.
