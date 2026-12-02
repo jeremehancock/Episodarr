@@ -325,3 +325,50 @@ def test_worth_a_look_lists_start_folded():
     page = render([report], True, False)
     assert "Temptation Island (US): 1 episode</summary>" in page
     assert "<details open" not in page
+
+
+def _leftovers(show, worth, normal):
+    """A saved report entry with `worth` worth-a-look and `normal` normal episodes left (the shape show_report writes)."""
+    rows = ([{"episode": f"S01E{i:02}", "group": "worth a look", "plex_shows": f"Episode {i}", "missing": ["title"],
+              "explanation": "No match.", "sonarr_title": f"Episode {i}"} for i in range(1, worth + 1)]
+            + [{"episode": f"S02E{i:02}", "group": "normal", "missing": ["title"], "explanation": "Untitled everywhere.",
+                "sonarr_title": f"Episode {i}"} for i in range(1, normal + 1)])
+    left = worth + normal
+    return {"show": show, "tvdb_id": 1, "fills": [], "refused_seasons": [], "not_filled": rows, "problem": None,
+            "updated": 1796177656.0,
+            "counts": {"episodes": left, "complete": 0, "gaps": left, "filled": 0, "filled_tmdb": 0,
+                       "filled_tvmaze": 0, "not_filled": left, "refused_seasons": 0, "worth_a_look": worth,
+                       "normal": normal}}
+
+
+def test_show_line_splits_left_from_worth_a_look():
+    # Harlots on 2026-12-01 read "24 left, 6 worth a look", and the 24 included the 6.
+    from episodarr.report_page import _show_line
+    assert _show_line(_leftovers("Harlots", 6, 18)).endswith("18 left as they were, 6 worth a look")
+    top_gear = _show_line(_leftovers("Top Gear", 8, 0))
+    assert top_gear.endswith("8 worth a look") and "left" not in top_gear
+    wives = _show_line(_leftovers("Sister Wives", 0, 11))
+    assert wives.endswith("11 left as they were") and "worth a look" not in wives
+
+
+def _section(page, show):
+    start = page.index(f"<details><summary>{show} <span")
+    return page[start:page.index("</details>", start)]
+
+
+def test_show_entry_lists_its_worth_a_look_episodes_first():
+    from episodarr.report_page import render
+    page = render([_leftovers("Harlots", 6, 18), _leftovers("Top Gear", 8, 0), _leftovers("Sister Wives", 0, 11)],
+                  True, True)
+    harlots = _section(page, "Harlots")
+    assert harlots.index("Worth a look</h3>") < harlots.index("Left as they were</h3>")
+    worth_part = harlots[harlots.index("Worth a look</h3>"):harlots.index("Left as they were</h3>")]
+    assert worth_part.count("<td class='ep'>") == 6
+    assert harlots[harlots.index("Left as they were</h3>"):].count("<td class='ep'>") == 18
+    top_gear = _section(page, "Top Gear")
+    assert "Worth a look</h3>" in top_gear and "Left as they were" not in top_gear
+    assert top_gear.count("<td class='ep'>") == 8
+    assert "Worth a look</h3>" not in _section(page, "Sister Wives")
+    # The quick list at the top still has every worth-a-look episode.
+    quick = page[page.index("Worth a look</h2>"):page.index("Shows with gaps on TheTVDB")]
+    assert "Harlots: 6 episodes</summary>" in quick and "Top Gear: 8 episodes</summary>" in quick

@@ -47,10 +47,12 @@ def _show_line(r: dict) -> str:
             parts.append(f"{tmdb:,} {'gap' if tmdb == 1 else 'gaps'} filled from TMDB")
         if tvmaze:
             parts.append(f"{tvmaze:,} {'gap' if tvmaze == 1 else 'gaps'} filled from TVmaze")
-        if c.get("not_filled"):
-            parts.append(f"{c['not_filled']:,} left")
-        if c.get("worth_a_look"):
-            parts.append(f"{c['worth_a_look']} worth a look")
+        worth = c.get("worth_a_look", 0)
+        normal = c.get("not_filled", 0) - worth  # "left" counts only the normal ones, so the two add up
+        if normal:
+            parts.append(f"{normal:,} left as they were")
+        if worth:
+            parts.append(f"{worth:,} worth a look")
         return ", ".join(parts)
     parts = [f"{c.get('filled', 0)} filled"]  # saved by an older version
     if c.get("worth_a_look"):
@@ -94,15 +96,24 @@ def _worth(reports: list[dict], tvmaze_on: bool = False) -> str:
            "(each row says why). The usual fix: the title is missing on TheTVDB, where Sonarr gets it. Once someone adds it "
            "there, Sonarr picks it up and the next Plex refresh shows it.</p>"]
     for r in shows:
-        rows = [x for x in r["not_filled"] if x["group"] == WORTH_A_LOOK]
+        rows = _worth_rows(r)
         out.append(f"<details><summary>{escape(r['show'])}: {_plural(len(rows), 'episode')}</summary>"
-                   "<table><tr><th>Episode</th><th>Plex shows</th><th>Also missing on TheTVDB</th>"
-                   f"<th>{_why_head(tvmaze_on)}</th></tr>")
-        for x in rows:
-            also = ", ".join(m for m in x.get("missing", []) if m != "title")
-            out.append(f"<tr><td class='ep'>{x['episode']}</td><td>{escape(x.get('plex_shows', ''))}</td>"
-                       f"<td>{escape(also)}</td><td>{escape(x['explanation'])}</td></tr>")
-        out.append("</table></details>")
+                   f"{_worth_table(rows, tvmaze_on)}</details>")
+    return "".join(out)
+
+
+def _worth_rows(r: dict) -> list[dict]:
+    return [x for x in r.get("not_filled", []) if x["group"] == WORTH_A_LOOK]
+
+
+def _worth_table(rows: list[dict], tvmaze_on: bool) -> str:
+    out = ["<table><tr><th>Episode</th><th>Plex shows</th><th>Also missing on TheTVDB</th>"
+           f"<th>{_why_head(tvmaze_on)}</th></tr>"]
+    for x in rows:
+        also = ", ".join(m for m in x.get("missing", []) if m != "title")
+        out.append(f"<tr><td class='ep'>{x['episode']}</td><td>{escape(x.get('plex_shows', ''))}</td>"
+                   f"<td>{escape(also)}</td><td>{escape(x['explanation'])}</td></tr>")
+    out.append("</table>")
     return "".join(out)
 
 
@@ -119,6 +130,11 @@ def _show(r: dict, tvmaze_on: bool = False) -> str:
     flag = f" {_tag(PROBLEM)}" if r.get("problem") else ""
     out = [f"<details><summary>{escape(r['show'])}{flag} <span class='muted'>({escape(_show_line(r))})</span></summary>",
            f"<p class='muted'>Last checked {_when(r.get('updated'))}.</p>"]
+    worth = _worth_rows(r)
+    if worth:  # listed here too, so a show's entry holds everything it left (the top section is the quick list)
+        out.append(f"<h3>{_tag(WORTH_A_LOOK)} Worth a look</h3>"
+                   "<p class='muted'>Plex will still show a placeholder title for these. They're also in the "
+                   "Worth a look list at the top of the page.</p>" + _worth_table(worth, tvmaze_on))
     seasons = listed_seasons(r)
     if seasons:
         out.append(f"<h3>{_tag(NORMAL)} Seasons where TMDB wasn't used</h3><ul>")
