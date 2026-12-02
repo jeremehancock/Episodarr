@@ -251,22 +251,36 @@ UNTITLED_TEXT = ("Every site Episodarr checked lists this episode without a titl
                  "doesn't name its episodes. Nothing needs doing.")
 
 
-def _untitled_everywhere(sid: int, tmdb_why, result: MatchResult | None, backup: Backup | None) -> bool:
-    """True when every source that was checked confirms the episode has no title there either:
-    its date match passed every check and is untitled, or every episode it lists that day is.
-    A source that wasn't checked (no key, show not listed) neither confirms nor blocks; at
-    least one must confirm. A real title anywhere, or no match, keeps it worth a look."""
-    def confirms(why) -> bool:
-        return getattr(why, "kind", None) in UNTITLED_KINDS and bool(getattr(why, "facts", {}).get("untitled"))
+def _untitled_everywhere(sid: int, tmdb_why, result: MatchResult | None, backup: Backup | None,
+                         special: bool = False) -> bool:
+    """True when every source that was checked confirms the episode has no title there either, or
+    can't hold one, and at least one confirms. Each checked source does one of three things:
+    - confirms: its date match passed every check and is untitled, or every episode it lists that
+      day is; or it has no real title for any regular episode of the show and at least one of the
+      show's regular seasons passed the season check against it (proof it is the same show);
+    - neither confirms nor blocks: it has no real title anywhere, but nothing proves it is the
+      same show (whatever show it is, it can't hold this episode's title);
+      these two whole-show outcomes never apply to a special, since specials are left out of
+      the whole-show check;
+    - blocks: anything else (a real title somewhere, and this episode wasn't confirmed).
+    A source that wasn't checked (no key, show not listed) neither confirms nor blocks.
+    TVmaze being unreachable blocks: it couldn't say this time."""
+    def outcome(why, res: MatchResult) -> str:
+        if getattr(why, "kind", None) in UNTITLED_KINDS and bool(getattr(why, "facts", {}).get("untitled")):
+            return "confirms"
+        if not special and not res.titled:
+            proven = any(v.trusted for season, v in res.seasons.items() if season != 0)
+            return "confirms" if proven else "neutral"
+        return "blocks"
 
-    verdicts = []
+    outcomes = []
     if result is not None:
-        verdicts.append(confirms(tmdb_why))
+        outcomes.append(outcome(tmdb_why, result))
     if backup is not None and backup.state == "checked" and backup.result is not None:
-        verdicts.append(confirms(backup.result.unmatched.get(sid)))
+        outcomes.append(outcome(backup.result.unmatched.get(sid), backup.result))
     if backup is not None and backup.state == "unreachable":
-        return False  # TVmaze couldn't say this time
-    return bool(verdicts) and all(verdicts)
+        return False
+    return "confirms" in outcomes and "blocks" not in outcomes
 
 
 def show_report(title: str, tvdb_id: int, episodes: list[dict], result: MatchResult | None = None,
@@ -292,7 +306,7 @@ def show_report(title: str, tvdb_id: int, episodes: list[dict], result: MatchRes
             continue  # no file, or TVmaze filled it
         missing = _missing(ep)
         placeholder = "title" in missing
-        untitled = placeholder and _untitled_everywhere(sid, why, result, backup)
+        untitled = placeholder and _untitled_everywhere(sid, why, result, backup, special=ep["seasonNumber"] == 0)
         kind = getattr(why, "kind", "no_match")
         explanation = " ".join(t for t in (explain(why, seasons), _tvmaze_text(sid, why, backup),
                                            UNTITLED_TEXT if untitled else "") if t)

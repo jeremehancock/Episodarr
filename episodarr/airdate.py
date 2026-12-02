@@ -107,6 +107,9 @@ class MatchResult:
     seasons: dict[int, SeasonVerdict] = field(default_factory=dict)
     candidates: dict[int, Candidate] = field(default_factory=dict)
     unmatched: dict[int, Why] = field(default_factory=dict)  # Sonarr id -> why (gaps only)
+    # Whether the source has a real title for any regular (non-special) episode of the show. Defaults to
+    # true, the safe answer: the report only treats a source as untitled when match() found it so.
+    titled: bool = True
 
 
 def _kind(season_number: int) -> str:
@@ -335,11 +338,22 @@ def neighbour_check(
     return None
 
 
+def _titled(tmdb_seasons: dict) -> bool:
+    """True when any regular-season episode the source lists has a real title. Specials are left
+    out: sites often name them ("Christmas Special") even for shows that don't name episodes."""
+    return any(
+        not is_placeholder(ep.get("name"))
+        for number, season in (tmdb_seasons or {}).items()
+        if str(number) != "0"
+        for ep in (season or {}).get("episodes") or []
+    )
+
+
 def match(sonarr_episodes: list[dict], tmdb_seasons: dict) -> MatchResult:
     """Run all three passes and decide the fills for one show."""
     candidates, why = find_candidates(sonarr_episodes, tmdb_seasons)
     verdicts = check_seasons(sonarr_episodes, candidates)
-    result = MatchResult(seasons=verdicts, candidates=candidates)
+    result = MatchResult(seasons=verdicts, candidates=candidates, titled=_titled(tmdb_seasons))
     ordered = sorted(sonarr_episodes, key=lambda e: (e["seasonNumber"], e["episodeNumber"]))
     by_season: dict[int, list[dict]] = defaultdict(list)
     for ep in ordered:
