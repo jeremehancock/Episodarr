@@ -61,13 +61,13 @@ gh run list --limit 4                         # latest CI / publish runs
 | Not on `dev` | Stop. Say so; the work belongs on `dev`. Never commit to `main`. |
 | Active change, tasks incomplete | Stop. Tell the owner to finish the change first (`/openspec-apply-change`). `/shipit` does not write code. |
 | Uncommitted changes | Run the homelab gate, the test gate and the docs gate (below), then commit. |
-| Commits on `dev` not pushed | Push `dev` (or hand the owner the command). Then wait for CI and the `:dev` publish (`gh run watch`), and report the result. |
+| Commits on `dev` not pushed | Push `dev` (or hand the owner the command). Then make sure `:dev` really published ("Making sure the publish ran", below) and report the result. |
 | `:dev` published, change not yet checked | **Run the `:dev` check (below), then ask the owner to confirm.** Nothing is archived or bumped before they say it's good. |
 | `:dev` confirmed, `VERSION` equals the latest release tag | **Bump `VERSION` (below).** |
 | `:dev` confirmed, `VERSION` bumped, change still active | `openspec archive <change> --yes` (local only, nothing to commit). |
 | No active change, `dev` ahead of `main`, no open PR | Run the docs gate once more over `origin/main..dev`, then create the PR (below). |
 | PR open, not merged | Stop. Report the URL and wait. Merging is the owner's. |
-| PR merged, `dev` behind `main` | Resync (below), then watch the `main` publish and report what was released. |
+| PR merged, `dev` behind `main` | Make sure `main`'s publish ran and finished ("Making sure the publish ran"), report what was released, then resync (below). Never resync first. |
 | Everything aligned, no active change | Done. Report the final state. |
 
 ## The homelab gate
@@ -180,7 +180,41 @@ was verified, and the release impact:
 
 End the body with the attribution lines the session gives for pull requests.
 
+## Making sure the publish ran
+
+Publishing is its own workflow (`docker-publish.yml`) that GitHub starts when CI finishes for a push (a
+`workflow_run` trigger). GitHub occasionally never starts it: no failed run, no skipped run, nothing at
+all. It has happened twice:
+
+- Episodarr, 2026-12-02: one push to `dev`, CI passed, and `Publish :dev` never started.
+- Marquee v2.16.2, 2026-12-02: the resync pushed `dev` about a minute after the release merge, two CI runs
+  for the same commit finished close together, and only `Publish :dev` followed. `Publish :latest` and the
+  GitHub release never ran.
+
+So never assume a publish ran. After every push that should publish (a push to `dev`, a merge to `main`):
+
+1. Watch that push's CI run to the end: `gh run watch <id> --exit-status`.
+2. Wait up to 3 minutes for a publish run created after CI finished (use a Monitor or an until-loop, not
+   chained sleeps):
+   ```bash
+   gh run list --workflow docker-publish.yml --limit 3 --json databaseId,createdAt,status,conclusion,displayTitle
+   ```
+3. If none started, start it by hand on the same branch. This is the workflow's own manual override and
+   builds the branch's current commit (on `main` with a new `VERSION`, it does the full release):
+   ```bash
+   gh workflow run docker-publish.yml --ref <dev or main>
+   ```
+   Only do this when CI passed for the branch's current commit. Tell the owner it was started by hand
+   and why. If the command is refused, hand it to the owner as `! <command>`.
+4. Watch the publish to the end, then check the tag really moved: `last_updated` from
+   `curl -s https://hub.docker.com/v2/repositories/bozodev/episodarr/tags/<dev or latest>` is after the run
+   started. For a release, also `gh release view v<version>`.
+
+Report the tag as published only after step 4.
+
 ## Resyncing after a merge
+
+**First, wait for `main`'s publish to finish** (see "Making sure the publish ran": `Publish :latest` and, for a release, the GitHub release). Only then push `dev`. Pushing `dev` right after the merge is what stopped Marquee v2.16.2's release from publishing.
 
 ```bash
 git checkout dev && git fetch origin && git merge --ff-only origin/main && git push
