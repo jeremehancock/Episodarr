@@ -317,3 +317,13 @@ def test_binge_season_with_real_titles_gets_its_pictures():
     result = match(eps, tmdb(*[t_ep(2, n, "2024-06-23", titles[n - 1]) for n in range(1, 7)]))
     assert result.seasons[2].trusted
     assert all(result.fills[e["id"]].thumb and not result.fills[e["id"]].title for e in eps)
+
+
+def test_titled_ignores_specials_and_placeholders():
+    # Harlots: no regular episode has a real title on the site, but a special does.
+    eps = [s_ep(1, n, f"2017-03-{n * 7:02d}") for n in range(1, 4)]
+    untitled = tmdb(*[t_ep(1, n, f"2017-03-{n * 7:02d}", f"Episode {n}") for n in range(1, 4)],
+                    t_ep(0, 1, "2017-12-25", "Christmas Special"))
+    assert match(eps, untitled).titled is False
+    one_real = tmdb(t_ep(1, 1, "2017-03-07", "Episode 1"), t_ep(1, 2, "2017-03-14", "The Garden Party"))
+    assert match(eps, one_real).titled is True

@@ -206,6 +206,104 @@ def test_binge_day_with_no_titles_anywhere_is_normal():
     report = show_report("Made Up", 1, eps, titled)
     assert all(r["group"] == "worth a look" for r in report["not_filled"])
 
+def _site(days, names=None):
+    """A source's lists for a made-up season 1 (no summaries or pictures, so only titles matter)."""
+    names = names or {}
+    return tmdb(*[t_ep(1, n, d, names.get(n, f"Episode {n}"), overview="", still=None) for n, d in days.items()])
+
+
+# Harlots-like: weekly episodes, but Sonarr dates S01E03 ten days off, so it has no match on either site and its
+# neighbours can't be confirmed one by one either.
+_WEEKLY = {n: f"2017-03-{n * 7 - 6:02d}" for n in range(1, 5)}
+_SHIFTED = {n: f"2017-04-{n * 7 - 6:02d}" for n in range(1, 5)}  # every date off: nothing lines up
+
+
+def _harlots_eps():
+    days = {**_WEEKLY, 3: "2017-03-25"}
+    return _with_files([s_ep(1, n, d) for n, d in days.items()])
+
+
+def _groups(report):
+    return {r["episode"]: r["group"] for r in report["not_filled"]}
+
+
+def test_untitled_show_proven_on_both_sites_is_normal():
+    from episodarr.report import Backup
+    eps = _harlots_eps()
+    tm, tv = match(eps, _site(_WEEKLY)), match(eps, _site(_WEEKLY))
+    assert tm.seasons[1].trusted and not tm.titled
+    report = show_report("Harlots", 1, eps, tm, backup=Backup("checked", tv))
+    assert _groups(report)["S01E03"] == "normal"
+    row = next(r for r in report["not_filled"] if r["episode"] == "S01E03")
+    assert row.get("untitled_everywhere") and "doesn't name its episodes" in row["explanation"] and "fix" not in row
+
+
+def test_untitled_site_that_cant_be_lined_up_neither_confirms_nor_blocks():
+    # Temple: TMDB proven and untitled; TVmaze untitled too but dated differently, so nothing proves it.
+    from episodarr.report import Backup
+    eps = _harlots_eps()
+    tv = match(eps, _site(_SHIFTED))
+    assert not any(v.trusted for v in tv.seasons.values())
+    report = show_report("Temple", 1, eps, match(eps, _site(_WEEKLY)), backup=Backup("checked", tv))
+    assert set(_groups(report).values()) == {"normal"}
+
+
+def test_no_site_lining_up_stays_worth_a_look():
+    # Untitled everywhere, but neither site lines up with Sonarr by date at all.
+    from episodarr.report import Backup
+    eps = _harlots_eps()
+    report = show_report("Made Up", 1, eps, match(eps, _site(_SHIFTED)),
+                         backup=Backup("checked", match(eps, _site(_SHIFTED))))
+    assert set(_groups(report).values()) == {"worth a look"}
+
+
+def test_binge_day_confirmed_by_one_site_with_the_other_untitled_but_unlined_is_normal():
+    # The Winter King: all on one day in Sonarr and on TMDB, untitled; TVmaze dates them a week later, untitled too.
+    from episodarr.report import Backup
+    eps = _with_files([s_ep(1, n, "2023-12-21") for n in range(1, 4)])
+    tm = match(eps, _site({n: "2023-12-21" for n in range(1, 4)}))
+    tv = match(eps, _site({n: "2023-12-28" for n in range(1, 4)}))
+    report = show_report("The Winter King", 1, eps, tm, backup=Backup("checked", tv))
+    assert set(_groups(report).values()) == {"normal"}
+    titled_tv = match(eps, _site({n: "2023-12-28" for n in range(1, 4)}, {2: "The Battle of Badon"}))
+    report = show_report("The Winter King", 1, eps, tm, backup=Backup("checked", titled_tv))
+    assert set(_groups(report).values()) == {"worth a look"}
+
+
+def test_titled_elsewhere_blocks():
+    # Top Gear: TVmaze has real titles for the show, so it can't vouch for an episode it couldn't match.
+    from episodarr.report import Backup
+    eps = _harlots_eps()
+    tv = match(eps, _site(_SHIFTED, {1: "Race Across St Petersburg"}))
+    report = show_report("Top Gear", 1, eps, match(eps, _site(_WEEKLY)), backup=Backup("checked", tv))
+    assert _groups(report)["S01E03"] == "worth a look"
+
+
+def test_whole_show_rule_still_blocked_by_tvmaze_unreachable():
+    from episodarr.report import Backup
+    eps = _harlots_eps()
+    report = show_report("Harlots", 1, eps, match(eps, _site(_WEEKLY)), backup=Backup("unreachable"))
+    assert set(_groups(report).values()) == {"worth a look"}
+
+
+def test_nobody_confirming_stays_worth_a_look():
+    # TMDB off, TVmaze untitled but unproven: no site confirms.
+    from episodarr.report import Backup
+    eps = _harlots_eps()
+    report = show_report("Harlots", 1, eps, None, "no_key", backup=Backup("checked", match(eps, _site(_SHIFTED))))
+    assert set(_groups(report).values()) == {"worth a look"}
+
+
+def test_whole_show_rule_never_covers_a_special():
+    # A site may name specials while leaving regular episodes untitled, so a special isn't vouched for this way.
+    eps = _harlots_eps() + _with_files([s_ep(0, 1, "2017-12-25")])
+    site = _site(_WEEKLY)
+    site["0"] = {"episodes": [t_ep(0, 1, "2017-12-20", "Christmas Special", overview="", still=None)]}
+    report = show_report("Harlots", 1, eps, match(eps, site))
+    groups = _groups(report)
+    assert groups["S01E03"] == "normal" and groups["S00E01"] == "worth a look"
+
+
 def test_every_saved_show_is_fully_explained():
     from test_airdate import PAIRS, real
     for sonarr_id in PAIRS:
