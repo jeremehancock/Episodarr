@@ -327,3 +327,22 @@ def test_titled_ignores_specials_and_placeholders():
     assert match(eps, untitled).titled is False
     one_real = tmdb(t_ep(1, 1, "2017-03-07", "Episode 1"), t_ep(1, 2, "2017-03-14", "The Garden Party"))
     assert match(eps, one_real).titled is True
+
+
+def test_shared_day_records_the_real_titles_that_day():
+    # Sister Wives: two episodes on one day, neither pairable by title; TMDB has real titles for both.
+    eps = [s_ep(12, n, "2018-01-07") for n in (1, 2)]
+    _, why = find_candidates(eps, tmdb(t_ep(12, 1, "2018-01-07", "Kody's Big Decision"),
+                                       t_ep(12, 2, "2018-01-07", "Moving Day")))
+    titles = why[eps[0]["id"]].facts["titles"]
+    assert [t["title"] for t in titles] == ["Kody's Big Decision", "Moving Day"] and titles[0]["date"] == "2018-01-07"
+    _, why = find_candidates(eps, tmdb(*[t_ep(12, n, "2018-01-07", f"Episode {n}") for n in (1, 2)]))
+    assert why[eps[0]["id"]].facts["titles"] == []
+
+
+def test_claimed_twice_records_the_title():
+    # One TMDB episode a day from two Sonarr episodes: given to neither, but its title is kept for the report.
+    eps = [s_ep(1, 1, "2020-01-01"), s_ep(1, 2, "2020-01-03")]
+    _, why = find_candidates(eps, tmdb(t_ep(1, 1, "2020-01-02", "The Only One")))
+    assert why[eps[0]["id"]].kind == "tmdb_claimed_twice"
+    assert why[eps[0]["id"]].facts["titles"][0]["title"] == "The Only One"

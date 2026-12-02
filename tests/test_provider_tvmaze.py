@@ -164,3 +164,15 @@ def test_health_json_has_tvmaze_and_stays_200_when_it_is_down():
     env.tvmaze_http.down = True
     resp = env.get("/health.json")
     assert resp.status_code == 200 and resp.get_json()["tvmaze"]["state"] == "unreachable"
+
+
+def test_worth_a_look_end_to_end_shows_tvmaze_titles():
+    # Top Gear S22E01 to E07: TVmaze lists real titles on their dates, held back by the neighbour check.
+    env = Env(tvmaze_on=True)
+    report = top_gear_report(env)
+    worth = [r for r in report["not_filled"] if r["group"] == "worth a look"]
+    assert [r["episode"] for r in worth] == [f"S22E0{n}" for n in range(1, 8)]
+    assert worth[0]["site_titles"][0]["title"] == "Race Across St. Petersburg"
+    assert worth[0]["site_titles"][0]["url"].startswith("https://www.tvmaze.com/episodes/")
+    page = env.get("/report").get_data(as_text=True)
+    assert "Worth a look</h2>" in page and "Race Across St. Petersburg\u201d</a> on 25 January 2015" in page
