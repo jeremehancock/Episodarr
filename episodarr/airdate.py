@@ -166,6 +166,11 @@ def _pair_shared_day(mine: list[dict], theirs: list[dict]) -> dict[int, tuple[di
     return paired
 
 
+def _title_fact(ep: dict) -> dict:
+    """A source episode's title, date and page link (TVmaze has one), as the report shows it."""
+    return {"title": (ep.get("name") or "").strip(), "date": ep.get("air_date"), "url": ep.get("url")}
+
+
 def find_candidates(sonarr_episodes: list[dict], tmdb_seasons: dict) -> tuple[dict[int, Candidate], dict[int, Why]]:
     """Pass 1. Returns (candidates by Sonarr id, reasons for Sonarr episodes with no candidate)."""
     tmdb_by_day: dict[tuple[str, str], list[dict]] = defaultdict(list)
@@ -206,23 +211,26 @@ def find_candidates(sonarr_episodes: list[dict], tmdb_seasons: dict) -> tuple[di
         paired = _pair_shared_day(mine, theirs)
         # Whichever episode of that day it is, none has a title here (a binge season of "Episode N").
         untitled = bool(theirs) and all(is_placeholder(t.get("name")) for t in theirs)
+        # The real titles the source lists that day, for the report: whichever this episode is, it may be one.
+        titles = [_title_fact(t) for t in theirs if not is_placeholder(t.get("name"))]
         for ep in mine:
             if ep["id"] in paired:
                 tm, how = paired[ep["id"]]
                 found[ep["id"]] = (ep, tm, how)
             elif len(mine) > 1:
                 why[ep["id"]] = Why("sonarr_same_day", f"{len(mine)} Sonarr {kind} episodes on {day}",
-                                   count=len(mine), date=day, untitled=untitled)
+                                   count=len(mine), date=day, untitled=untitled, titles=titles)
             else:
                 why[ep["id"]] = Why("tmdb_same_day", f"{len(theirs)} TMDB {kind} episodes on {day}",
-                                   count=len(theirs), date=day, untitled=untitled)
+                                   count=len(theirs), date=day, untitled=untitled, titles=titles)
 
     # One-to-one: a TMDB episode claimed twice is given to neither.
     claims = Counter(t["id"] for _, t, _ in found.values())
     candidates: dict[int, Candidate] = {}
     for sid, (ep, tm, how) in found.items():
         if claims[tm["id"]] > 1:
-            why[sid] = Why("tmdb_claimed_twice", "the same TMDB episode fits more than one Sonarr episode")
+            why[sid] = Why("tmdb_claimed_twice", "the same TMDB episode fits more than one Sonarr episode",
+                           titles=[] if is_placeholder(tm.get("name")) else [_title_fact(tm)])
             continue
         still = tm.get("still_path")
         candidates[sid] = Candidate(

@@ -140,8 +140,11 @@ WORDING = {
 }
 NO_TMDB_KINDS = ("tmdb_off", "not_on_tmdb", "tmdb_no_episodes")
 
-PLACEHOLDER_FIX = ("The title is missing on TheTVDB, where Sonarr gets it. Once someone adds it there, Sonarr "
-                   "picks it up and the next Plex refresh shows it.")
+WHAT_TO_DO = ("If it looks right, you can set the title in Plex yourself (Plex keeps a title you set), or add it on "
+              "TheTVDB, where Sonarr gets it, so every Plex user gets it.")
+NO_TITLE_TEXT = ("No site Episodarr checked has a title for this episode, so Plex shows TheTVDB's placeholder. "
+                 "Nothing needs doing.")
+SHARED_DAY_KINDS = ("sonarr_same_day", "tmdb_same_day", "tmdb_claimed_twice")
 
 
 def explain(why: Why | str, seasons: dict) -> str:
@@ -189,7 +192,12 @@ def _same_reason(a, b) -> bool:
     """Both sources failed for the identical reason (same kind, same episode or date). A season
     reason is never "the same": its explanation depends on that source's own season check."""
     return (getattr(a, "kind", None) == getattr(b, "kind", None) and getattr(a, "kind", None) != "season_untrusted"
-            and getattr(a, "facts", None) == getattr(b, "facts", None))
+            and _facts_but_titles(a) == _facts_but_titles(b))
+
+
+def _facts_but_titles(why) -> dict:
+    """A reason's facts without the titles a source listed (each source has its own)."""
+    return {k: v for k, v in (getattr(why, "facts", None) or {}).items() if k != "titles"}
 
 
 def _tvmaze_text(sid: int, tmdb_why, backup: Backup | None) -> str:
@@ -283,6 +291,37 @@ def _untitled_everywhere(sid: int, tmdb_why, result: MatchResult | None, backup:
     return "confirms" in outcomes and "blocks" not in outcomes
 
 
+def _site_titles(sid: int, tmdb_why, result: MatchResult | None, backup: Backup | None) -> tuple[list[dict], str]:
+    """The real titles TMDB and TVmaze list for an episode that Episodarr didn't use, and why, in one
+    sentence per source. A source's title counts only when it is the episode's own date match (held
+    back by a check) or listed on the episode's own air date (a shared day, or a match two episodes
+    claimed). A neighbour's title on another day never counts."""
+    sources = []
+    if result is not None:
+        sources.append(("tmdb", "TMDB", result, tmdb_why))
+    if backup is not None and backup.state == "checked" and backup.result is not None:
+        sources.append(("tvmaze", "TVmaze", backup.result, backup.result.unmatched.get(sid)))
+    found, why_text = [], []
+    for source, name, res, why in sources:
+        titles = []
+        cand = res.candidates.get(sid)
+        if cand is not None and not is_placeholder(cand.tmdb_title):
+            titles = [{"title": cand.tmdb_title, "date": cand.tmdb_date, "url": cand.url}]
+        elif getattr(why, "kind", None) in SHARED_DAY_KINDS:
+            titles = list(getattr(why, "facts", {}).get("titles") or [])
+        if not titles:
+            continue
+        for t in titles:
+            row = {"source": source, "title": t["title"], "date": t.get("date")}
+            if source == "tvmaze" and t.get("url"):
+                row["url"] = t["url"]
+            found.append(row)
+        text = explain(why, res.seasons) if why is not None else ""
+        if text:
+            why_text.append(f"{name}: " + (_as_tvmaze(text) if source == "tvmaze" else text))
+    return found, " ".join(why_text)
+
+
 def show_report(title: str, tvdb_id: int, episodes: list[dict], result: MatchResult | None = None,
                 no_tmdb: str = "no_match", backup: Backup | None = None) -> dict:
     """One show's entry. With no match result (TMDB off, the show not on TMDB, no episode
@@ -306,25 +345,31 @@ def show_report(title: str, tvdb_id: int, episodes: list[dict], result: MatchRes
             continue  # no file, or TVmaze filled it
         missing = _missing(ep)
         placeholder = "title" in missing
-        untitled = placeholder and _untitled_everywhere(sid, why, result, backup, special=ep["seasonNumber"] == 0)
         kind = getattr(why, "kind", "no_match")
-        explanation = " ".join(t for t in (explain(why, seasons), _tvmaze_text(sid, why, backup),
-                                           UNTITLED_TEXT if untitled else "") if t)
+        reasons = " ".join(t for t in (explain(why, seasons), _tvmaze_text(sid, why, backup)) if t)
+        titles, why_not_used = _site_titles(sid, why, result, backup) if placeholder else ([], "")
+        untitled = placeholder and not titles and _untitled_everywhere(
+            sid, why, result, backup, special=ep["seasonNumber"] == 0)
+        # A normal placeholder leads with the plain answer; every row keeps why each site didn't fill it.
+        lead = (UNTITLED_TEXT if untitled else NO_TITLE_TEXT) if placeholder and not titles else ""
+        explanation = " ".join(t for t in (lead, reasons) if t)
         row = {
             "episode": f"S{ep['seasonNumber']:02d}E{ep['episodeNumber']:02d}",
             "sonarr_title": ep.get("title") or "",
             "why": str(why),
             "kind": kind,
             "missing": missing,
-            "group": WORTH_A_LOOK if placeholder and not untitled else NORMAL,
+            "group": WORTH_A_LOOK if titles else NORMAL,
             "explanation": explanation,
         }
         if placeholder:
             row["plex_shows"] = (ep.get("title") or "").strip() or f"Episode {ep['episodeNumber']}"
-            if untitled:
+            if titles:
+                row["site_titles"] = titles
+                row["why_not_used"] = why_not_used
+                row["what_to_do"] = WHAT_TO_DO
+            elif untitled:
                 row["untitled_everywhere"] = True
-            else:
-                row["fix"] = PLACEHOLDER_FIX
         not_filled.append(row)
         if kind == "season_untrusted":
             held.setdefault(ep["seasonNumber"], []).append({"episode": row["episode"], "missing": missing})

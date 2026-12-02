@@ -94,12 +94,29 @@ def test_double_episode_night_is_normal_and_explained():
     assert overview([report])["headline"] == "Nothing needs your attention."
 
 
-def test_placeholder_title_with_no_match_is_worth_a_look():
+def _tba_report(tmdb_title=None):
+    """Temptation Island S03E07 "TBA". TMDB has its own S03E07 on the same day (titled when tmdb_title is given),
+    but one date match is too few to trust the season, so it is held back; or, with no title, nothing near."""
     eps = _with_files([s_ep(3, 7, "2021-05-02", "TBA")])
-    report = show_report("Temptation Island (US)", 2, eps, match(eps, tmdb(t_ep(3, 1, "2021-03-01"))))
+    their = tmdb(t_ep(3, 7, "2021-05-02", tmdb_title, overview="", still=None)) if tmdb_title else tmdb(t_ep(3, 1, "2021-03-01"))
+    return show_report("Temptation Island (US)", 2, eps, match(eps, their))
+
+
+def test_placeholder_title_with_no_title_anywhere_is_normal():
+    report = _tba_report()
     row = report["not_filled"][0]
-    assert row["group"] == "worth a look" and row["plex_shows"] == "TBA" and "TheTVDB" in row["fix"]
-    assert row["explanation"].startswith("TMDB has no episode within a day of 2 May 2021")
+    assert row["group"] == "normal" and row["plex_shows"] == "TBA" and "fix" not in row and "site_titles" not in row
+    assert row["explanation"].startswith("No site Episodarr checked has a title for this episode")
+    assert overview([report])["headline"] == "Nothing needs your attention."
+
+
+def test_placeholder_with_a_held_back_title_is_worth_a_look():
+    report = _tba_report("Hidden Truths")
+    row = report["not_filled"][0]
+    assert row["group"] == "worth a look" and row["plex_shows"] == "TBA"
+    assert row["site_titles"] == [{"source": "tmdb", "title": "Hidden Truths", "date": "2021-05-02"}]
+    assert row["why_not_used"].startswith("TMDB: TMDB wasn't used for season 3.")
+    assert "set the title in Plex" in row["what_to_do"] and "TheTVDB" in row["what_to_do"]
     top = overview([report])
     assert top["status"] == "worth a look" and top["headline"].startswith("Nothing is broken. 1 episode is worth a look")
 
@@ -113,8 +130,9 @@ def test_untrusted_season_explained_in_words():
     s0 = _specials_report()["refused_seasons"][0]
     assert s0["explanation"].startswith("Specials kept Sonarr's data. S00E01 (missing a summary and a picture) wasn't filled")
     assert "Specials are never filled from TMDB" in s0["explanation"]
+    # Its placeholder rows have no title on TMDB, so they are normal and say so; the season line above says why.
     row = next(r for r in report["not_filled"] if r["kind"] == "season_untrusted" and r["episode"].startswith("S03"))
-    assert row["explanation"].startswith("TMDB wasn't used for season 3.")
+    assert row["group"] == "normal" and row["explanation"].startswith("No site Episodarr checked has a title")
 
 
 def test_fill_explained_in_words():
@@ -169,19 +187,22 @@ def test_episode_n_everywhere_is_normal():
     assert report["counts"]["worth_a_look"] == 0
 
 
-def test_a_site_that_cant_confirm_keeps_it_worth_a_look():
-    # TVmaze has S01E02 with a real title on a date that doesn't line up, so it can't confirm "no title".
+def test_a_title_on_another_date_doesnt_make_it_worth_a_look():
+    # TVmaze has S01E02's real title three days off its date: not its date match, so it doesn't count.
     eps, result, backup = _untitled_show("The Garden Party")
     report = show_report("Made Up", 1, eps, result, backup=backup)
     row = next(r for r in report["not_filled"] if r["episode"] == "S01E02")
-    assert row["group"] == "worth a look" and "fix" in row
+    assert row["group"] == "normal" and "site_titles" not in row and not row.get("untitled_everywhere")
+    assert row["explanation"].startswith("No site Episodarr checked has a title")
 
 
-def test_tvmaze_unreachable_keeps_it_worth_a_look():
+def test_tvmaze_unreachable_is_normal_and_says_so():
     from episodarr.report import Backup
     eps, result, _ = _untitled_show()
     report = show_report("Downton Abbey", 1, eps, result, backup=Backup("unreachable"))
-    assert all(r["group"] == "worth a look" for r in report["not_filled"])
+    rows = report["not_filled"]
+    assert all(r["group"] == "normal" and "TVmaze couldn't be reached this time." in r["explanation"] for r in rows)
+    assert not any(r.get("untitled_everywhere") for r in rows)  # TVmaze couldn't confirm, so the weaker wording
 
 
 def test_tmdb_alone_can_confirm_when_tvmaze_is_off():
@@ -190,10 +211,11 @@ def test_tmdb_alone_can_confirm_when_tvmaze_is_off():
     assert all(r["group"] == "normal" for r in report["not_filled"])
 
 
-def test_no_check_at_all_stays_worth_a_look():
+def test_no_check_at_all_is_normal_and_says_why():
     eps = _with_files([s_ep(1, 1, "2010-09-07")])
     report = show_report("Made Up", 1, eps, None, "not_on_tmdb")
-    assert report["not_filled"][0]["group"] == "worth a look"
+    row = report["not_filled"][0]
+    assert row["group"] == "normal" and "isn't on TMDB" in row["explanation"]
 
 
 def test_binge_day_with_no_titles_anywhere_is_normal():
@@ -227,6 +249,13 @@ def _groups(report):
     return {r["episode"]: r["group"] for r in report["not_filled"]}
 
 
+def _wording(report):
+    """Each leftover's group and, for normal placeholders, which wording: "untitled" (the show most likely
+    doesn't name its episodes) or "no title" (no site Episodarr checked has one)."""
+    return {r["episode"]: r["group"] if r["group"] != "normal" else
+            ("untitled" if r.get("untitled_everywhere") else "no title") for r in report["not_filled"]}
+
+
 def test_untitled_show_proven_on_both_sites_is_normal():
     from episodarr.report import Backup
     eps = _harlots_eps()
@@ -245,16 +274,16 @@ def test_untitled_site_that_cant_be_lined_up_neither_confirms_nor_blocks():
     tv = match(eps, _site(_SHIFTED))
     assert not any(v.trusted for v in tv.seasons.values())
     report = show_report("Temple", 1, eps, match(eps, _site(_WEEKLY)), backup=Backup("checked", tv))
-    assert set(_groups(report).values()) == {"normal"}
+    assert set(_wording(report).values()) == {"untitled"}
 
 
-def test_no_site_lining_up_stays_worth_a_look():
+def test_no_site_lining_up_says_only_no_title():
     # Untitled everywhere, but neither site lines up with Sonarr by date at all.
     from episodarr.report import Backup
     eps = _harlots_eps()
     report = show_report("Made Up", 1, eps, match(eps, _site(_SHIFTED)),
                          backup=Backup("checked", match(eps, _site(_SHIFTED))))
-    assert set(_groups(report).values()) == {"worth a look"}
+    assert set(_wording(report).values()) == {"no title"}
 
 
 def test_binge_day_confirmed_by_one_site_with_the_other_untitled_but_unlined_is_normal():
@@ -264,34 +293,35 @@ def test_binge_day_confirmed_by_one_site_with_the_other_untitled_but_unlined_is_
     tm = match(eps, _site({n: "2023-12-21" for n in range(1, 4)}))
     tv = match(eps, _site({n: "2023-12-28" for n in range(1, 4)}))
     report = show_report("The Winter King", 1, eps, tm, backup=Backup("checked", tv))
-    assert set(_groups(report).values()) == {"normal"}
+    assert set(_wording(report).values()) == {"untitled"}
     titled_tv = match(eps, _site({n: "2023-12-28" for n in range(1, 4)}, {2: "The Battle of Badon"}))
     report = show_report("The Winter King", 1, eps, tm, backup=Backup("checked", titled_tv))
-    assert set(_groups(report).values()) == {"worth a look"}
+    # TVmaze's title is on another date, so it doesn't count, but TVmaze can't confirm "untitled" either.
+    assert set(_wording(report).values()) == {"no title"}
 
 
-def test_titled_elsewhere_blocks():
-    # Top Gear: TVmaze has real titles for the show, so it can't vouch for an episode it couldn't match.
+def test_titled_elsewhere_blocks_the_untitled_wording():
+    # TVmaze has real titles for the show, so it can't vouch "untitled" for an episode it couldn't match.
     from episodarr.report import Backup
     eps = _harlots_eps()
     tv = match(eps, _site(_SHIFTED, {1: "Race Across St Petersburg"}))
     report = show_report("Top Gear", 1, eps, match(eps, _site(_WEEKLY)), backup=Backup("checked", tv))
-    assert _groups(report)["S01E03"] == "worth a look"
+    assert _wording(report)["S01E03"] == "no title"
 
 
 def test_whole_show_rule_still_blocked_by_tvmaze_unreachable():
     from episodarr.report import Backup
     eps = _harlots_eps()
     report = show_report("Harlots", 1, eps, match(eps, _site(_WEEKLY)), backup=Backup("unreachable"))
-    assert set(_groups(report).values()) == {"worth a look"}
+    assert set(_wording(report).values()) == {"no title"}
 
 
-def test_nobody_confirming_stays_worth_a_look():
+def test_nobody_confirming_says_only_no_title():
     # TMDB off, TVmaze untitled but unproven: no site confirms.
     from episodarr.report import Backup
     eps = _harlots_eps()
     report = show_report("Harlots", 1, eps, None, "no_key", backup=Backup("checked", match(eps, _site(_SHIFTED))))
-    assert set(_groups(report).values()) == {"worth a look"}
+    assert set(_wording(report).values()) == {"no title"}
 
 
 def test_whole_show_rule_never_covers_a_special():
@@ -300,8 +330,8 @@ def test_whole_show_rule_never_covers_a_special():
     site = _site(_WEEKLY)
     site["0"] = {"episodes": [t_ep(0, 1, "2017-12-20", "Christmas Special", overview="", still=None)]}
     report = show_report("Harlots", 1, eps, match(eps, site))
-    groups = _groups(report)
-    assert groups["S01E03"] == "normal" and groups["S00E01"] == "worth a look"
+    wording = _wording(report)
+    assert wording["S01E03"] == "untitled" and wording["S00E01"] == "no title"
 
 
 def test_every_saved_show_is_fully_explained():
@@ -388,9 +418,9 @@ def test_no_match_result_lists_gaps_with_the_reason():
                         ("tmdb_no_episodes", "no episode lists")):
         report = show_report("Top Gear", 74608, eps, None, kind)
         assert report["counts"] == {"episodes": 3, "complete": 1, "gaps": 2, "filled": 0, "filled_tmdb": 0,
-                                    "filled_tvmaze": 0, "not_filled": 2, "refused_seasons": 0, "worth_a_look": 1, "normal": 1}
+                                    "filled_tvmaze": 0, "not_filled": 2, "refused_seasons": 0, "worth_a_look": 0, "normal": 2}
         assert all(words in r["explanation"] for r in report["not_filled"])
-        assert report["not_filled"][0]["group"] == "worth a look"
+        assert report["not_filled"][0]["group"] == "normal"  # no site was checked, so none lists a title
 
 
 def test_overview_leads_with_thetvdb():
@@ -418,8 +448,7 @@ def test_old_entries_add_nothing_to_thetvdb_totals():
 def test_worth_a_look_lists_start_folded():
     # A long page is easier to scan with one line per show; each opens on a click.
     from episodarr.report_page import render
-    eps = _with_files([s_ep(3, 7, "2021-05-02", "TBA")])
-    report = show_report("Temptation Island (US)", 2, eps, match(eps, tmdb(t_ep(3, 1, "2021-03-01"))))
+    report = _tba_report("Hidden Truths")
     page = render([report], True, False)
     assert "Temptation Island (US): 1 episode</summary>" in page
     assert "<details open" not in page
@@ -470,3 +499,64 @@ def test_show_entry_lists_its_worth_a_look_episodes_first():
     # The quick list at the top still has every worth-a-look episode.
     quick = page[page.index("Worth a look</h2>"):page.index("Shows with gaps on TheTVDB")]
     assert "Harlots: 6 episodes</summary>" in quick and "Top Gear: 8 episodes</summary>" in quick
+
+
+def test_held_back_tvmaze_title_is_worth_a_look_with_its_link():
+    # Top Gear S22: TVmaze lists a real title on the same day, held back because a neighbour has no match.
+    from episodarr.report import Backup
+    eps = _harlots_eps()  # S01E03 dated ten days off, so S01E02 and S01E04 fail the neighbour check
+    tv_eps = [t_ep(1, n, d, "Race Across St. Petersburg" if n == 2 else f"Episode {n}", overview="", still=None)
+              for n, d in _WEEKLY.items()]
+    tv_eps[1]["url"] = "https://www.tvmaze.com/episodes/1"
+    tv = match(eps, tmdb(*tv_eps))
+    report = show_report("Top Gear", 1, eps, match(eps, _site(_WEEKLY)), backup=Backup("checked", tv))
+    row = next(r for r in report["not_filled"] if r["episode"] == "S01E02")
+    assert row["group"] == "worth a look"
+    assert row["site_titles"] == [{"source": "tvmaze", "title": "Race Across St. Petersburg", "date": _WEEKLY[2],
+                                   "url": "https://www.tvmaze.com/episodes/1"}]
+    assert row["why_not_used"].startswith("TVmaze: The episode next to it") and "TVmaze match" in row["why_not_used"]
+    assert _wording(report)["S01E03"] in ("untitled", "no title")  # S01E03 has no title on its own date
+
+
+def test_busy_day_with_titles_is_worth_a_look_listing_them():
+    # Sister Wives: two placeholders on one day, TMDB has two real titles that day but can't say which is which.
+    eps = _with_files([s_ep(12, n, "2018-01-07") for n in (1, 2)])
+    their = tmdb(t_ep(12, 1, "2018-01-07", "Kody's Big Decision", overview="", still=None),
+                 t_ep(12, 2, "2018-01-07", "Moving Day", overview="", still=None))
+    report = show_report("Sister Wives", 1, eps, match(eps, their))
+    for row in report["not_filled"]:
+        assert row["group"] == "worth a look"
+        assert [t["title"] for t in row["site_titles"]] == ["Kody's Big Decision", "Moving Day"]
+        assert "can't tell them apart" in row["why_not_used"] or "can't say which" in row["why_not_used"]
+
+
+def test_worth_a_look_page_shows_the_title_link_missing_and_advice():
+    from episodarr.report_page import render
+    row = {"episode": "S22E03", "group": "worth a look", "missing": ["title", "picture"], "plex_shows": "Episode 3",
+           "sonarr_title": "Episode 3", "explanation": "x",
+           "site_titles": [{"source": "tvmaze", "title": "Homemade Ambulance", "date": "2015-02-08",
+                            "url": "https://www.tvmaze.com/episodes/9"}],
+           "why_not_used": "TVmaze: The episode next to it (S22E08) has no TVmaze match.",
+           "what_to_do": "If it looks right, you can set the title in Plex yourself."}
+    page = render([_entry_with("Top Gear", [row])], True, True)
+    assert "<a href='https://www.tvmaze.com/episodes/9'>" in page and "Homemade Ambulance" in page
+    assert "on 8 February 2015" in page and "The title and picture" in page
+    assert "set the title in Plex yourself" in page and "S22E08" in page
+
+
+def test_an_old_saved_worth_a_look_row_still_renders():
+    # Saved before this change: a fix and an explanation, no site titles.
+    from episodarr.report_page import render
+    row = {"episode": "S01E01", "group": "worth a look", "missing": ["title"], "plex_shows": "Episode 1",
+           "sonarr_title": "Episode 1", "explanation": "TMDB has no episode within a day.", "fix": "Add it on TheTVDB."}
+    page = render([_entry_with("Monster (2022)", [row])], True, True)
+    assert "TMDB has no episode within a day." in page and "Add it on TheTVDB." in page
+    assert "refresh the show to see it" in page
+
+
+def _entry_with(show, rows):
+    worth = sum(r["group"] == "worth a look" for r in rows)
+    return {"show": show, "tvdb_id": 1, "fills": [], "not_filled": rows, "refused_seasons": [],
+            "counts": {"episodes": len(rows), "complete": 0, "gaps": len(rows), "filled": 0, "filled_tmdb": 0,
+                       "filled_tvmaze": 0, "not_filled": len(rows), "refused_seasons": 0,
+                       "worth_a_look": worth, "normal": len(rows) - worth}}

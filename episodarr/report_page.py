@@ -30,8 +30,25 @@ def _tag(group: str) -> str:
 
 
 def _missing(row: dict) -> str:
+    """What's missing on TheTVDB, in words: "The title", "The title and picture"."""
     words = row.get("missing") or []
-    return escape(", ".join(words)) if words else ""
+    if not words:
+        return ""
+    text = words[0] if len(words) == 1 else ", ".join(words[:-1]) + " and " + words[-1]
+    return escape("The " + text)
+
+
+def _site_titles(row: dict) -> str:
+    """The titles TMDB and TVmaze list for a worth-a-look episode, each with its site and date (and TVmaze link)."""
+    items = []
+    for t in row.get("site_titles") or []:
+        site = "TVmaze" if t.get("source") == "tvmaze" else "TMDB"
+        title = escape(f"\u201c{t['title']}\u201d")
+        if t.get("url"):
+            title = f"<a href='{escape(t['url'])}'>{title}</a>"
+        when = f" on {escape(nice_date(t['date']))}" if t.get("date") else ""
+        items.append(f"{site} lists {title}{when}")
+    return "<br>".join(items) or "Not recorded (refresh the show to see it)"
 
 
 def _plural(n: int, one: str, many: str | None = None) -> str:
@@ -90,11 +107,10 @@ def _worth(reports: list[dict], tvmaze_on: bool = False) -> str:
     if not shows:
         return ""
     out = [f"<h2>{_tag(WORTH_A_LOOK)} Worth a look</h2>",
-           "<p>Nothing is broken here. These episodes have a file, but Plex will still show a placeholder title "
-           "(like \"Episode 7\" or \"TBA\"), because TheTVDB has no real title for them and " + ("neither TMDB nor TVmaze" if tvmaze_on
-                                                             else "TMDB") + " could fill it "
-           "(each row says why). The usual fix: the title is missing on TheTVDB, where Sonarr gets it. Once someone adds it "
-           "there, Sonarr picks it up and the next Plex refresh shows it.</p>"]
+           "<p>Nothing is broken here. Plex shows a placeholder title for these episodes (like \"Episode 7\" or "
+           "\"TBA\"), because TheTVDB has none. But " + ("TMDB or TVmaze" if tvmaze_on else "TMDB") + " lists a real "
+           "title on the episode's air date that Episodarr didn't use, because a safety check held it back. Each row "
+           "shows that title, why it wasn't used and what you can do, so you can decide whether it's right.</p>"]
     for r in shows:
         rows = _worth_rows(r)
         out.append(f"<details><summary>{escape(r['show'])}: {_plural(len(rows), 'episode')}</summary>"
@@ -107,12 +123,14 @@ def _worth_rows(r: dict) -> list[dict]:
 
 
 def _worth_table(rows: list[dict], tvmaze_on: bool) -> str:
-    out = ["<table><tr><th>Episode</th><th>Plex shows</th><th>Also missing on TheTVDB</th>"
-           f"<th>{_why_head(tvmaze_on)}</th></tr>"]
+    out = ["<table><tr><th>Episode</th><th>Missing on TheTVDB</th><th>Plex shows</th><th>The sites list</th>"
+           "<th>Why Episodarr didn't use it</th><th>What you can do</th></tr>"]
     for x in rows:
-        also = ", ".join(m for m in x.get("missing", []) if m != "title")
-        out.append(f"<tr><td class='ep'>{x['episode']}</td><td>{escape(x.get('plex_shows', ''))}</td>"
-                   f"<td>{escape(also)}</td><td>{escape(x['explanation'])}</td></tr>")
+        why = x.get("why_not_used") or x.get("explanation", "")  # older saved rows have only the explanation
+        todo = x.get("what_to_do") or x.get("fix", "")
+        out.append(f"<tr><td class='ep'>{x['episode']}</td><td>{_missing(x)}</td>"
+                   f"<td>{escape(x.get('plex_shows', ''))}</td><td>{_site_titles(x)}</td>"
+                   f"<td>{escape(why)}</td><td>{escape(todo)}</td></tr>")
     out.append("</table>")
     return "".join(out)
 
@@ -133,8 +151,9 @@ def _show(r: dict, tvmaze_on: bool = False) -> str:
     worth = _worth_rows(r)
     if worth:  # listed here too, so a show's entry holds everything it left (the top section is the quick list)
         out.append(f"<h3>{_tag(WORTH_A_LOOK)} Worth a look</h3>"
-                   "<p class='muted'>Plex will still show a placeholder title for these. They're also in the "
-                   "Worth a look list at the top of the page.</p>" + _worth_table(worth, tvmaze_on))
+                   "<p class='muted'>Plex shows a placeholder title for these, but a site lists a real title Episodarr "
+                   "didn't use. They're also in the Worth a look list at the top of the page.</p>"
+                   + _worth_table(worth, tvmaze_on))
     seasons = listed_seasons(r)
     if seasons:
         out.append(f"<h3>{_tag(NORMAL)} Seasons where TMDB wasn't used</h3><ul>")
@@ -144,10 +163,10 @@ def _show(r: dict, tvmaze_on: bool = False) -> str:
     normal = [x for x in r.get("not_filled", []) if x["group"] == NORMAL]
     if normal:
         out.append(f"<h3>{_tag(NORMAL)} Left as they were</h3>"
-                   "<p class='muted'>TheTVDB is missing a summary or picture for these, "
+                   "<p class='muted'>TheTVDB is missing something for these, "
                    f"and {'neither TMDB nor TVmaze' if tvmaze_on else 'TMDB'} could safely fill it. "
-                   "Where the title is a placeholder like \"Episode 3\", every site checked has no title for it "
-                   "either: the show doesn't name its episodes.</p>"
+                   "Where the title is a placeholder like \"Episode 3\", no site Episodarr checked has a title for "
+                   "it, so there's nothing to look at. Nothing needs doing.</p>"
                    "<table><tr><th>Episode</th><th>Title</th><th>Missing on TheTVDB</th>"
                    f"<th>{_why_head(tvmaze_on)}</th></tr>")
         for x in normal:
@@ -175,10 +194,10 @@ HOW_TO_READ = (
     "\"Episode 7\".</p>"
     "<ul><li><strong>Problem</strong>: Episodarr couldn't reach TMDB{or_tvmaze} (or TMDB refused its key), so it "
     "couldn't do its whole job for that show.</li>"
-    "<li><strong>Worth a look</strong>: an episode Plex will show with a placeholder title. Not an error, but "
-    "something you can see.</li>"
+    "<li><strong>Worth a look</strong>: an episode Plex shows with a placeholder title, where TMDB{or_tvmaze} lists a "
+    "real title for it that Episodarr didn't use. Not an error: you can decide whether the title is right.</li>"
     "<li><strong>Normal</strong>: Episodarr played safe. A missing summary or picture, a season TMDB wasn't used for, "
-    "or specials (never filled).</li>"
+    "specials (never filled), or a placeholder title no site Episodarr checked has a real title for.</li>"
     "<li><strong>Complete</strong>: TheTVDB had everything these shows' episodes need, so there was nothing to fill."
     "</li></ul>"
     "{tvmaze}"

@@ -209,7 +209,7 @@ def test_health_is_503_in_every_form_when_sonarr_is_down(env):
 def test_health_page_shows_the_report_answer(env):
     assert "No show has been checked yet" in env.get("/health", headers=BROWSER).get_data(as_text=True)
     env.get("/library/metadata/tvdb-74608?includeChildren=1")
-    assert "worth a look" in env.get("/health", headers=BROWSER).get_data(as_text=True)
+    assert "Nothing needs your attention" in env.get("/health", headers=BROWSER).get_data(as_text=True)
 
 
 def test_start_up_refuses_missing_key(capsys):
@@ -324,12 +324,13 @@ def test_problem_keeps_the_last_good_fills():
 # ------------------------------------------------------------ the report page
 
 def test_report_page_answers_first_and_groups_items(env):
-    env.get("/library/metadata/tvdb-74608?includeChildren=1")  # Top Gear: placeholder titles TMDB can't fill
+    env.get("/library/metadata/tvdb-74608?includeChildren=1")  # Top Gear: placeholders no site has a title for
     page = env.get("/report").get_data(as_text=True)
-    assert page.index("came complete from TheTVDB") < page.index("Nothing is broken.") < page.index("Worth a look</h2>")
-    assert page.index("Worth a look</h2>") < page.index("Shows with gaps on TheTVDB</h2>")
+    assert page.index("came complete from TheTVDB") < page.index("Nothing needs your attention.")
+    assert page.index("Nothing needs your attention.") < page.index("Shows with gaps on TheTVDB</h2>")
+    assert "Worth a look</h2>" not in page  # TMDB lists no real title for any of them
     assert "Seasons where TMDB wasn't used" in page and "Season 3 kept Sonarr&#x27;s data." in page
-    assert "Also missing on TheTVDB" in page and "Why TMDB didn't fill it" in page
+    assert "Missing on TheTVDB" in page and "Why TMDB didn't fill it" in page
     assert "episode data report" in page and "TMDB is only a backup" in page and "How to read this" in page
     assert "<script" not in page
 
@@ -353,7 +354,7 @@ def test_report_page_shows_a_problem_first():
 def test_report_json_has_summary_groups_and_old_fields(env):
     env.get("/library/metadata/tvdb-74608?includeChildren=1")
     body = env.get("/report.json").get_json()
-    assert body["summary"]["status"] == "worth a look"
+    assert body["summary"]["status"] != "problem"
     row = body["shows"][0]["not_filled"][0]
     assert {"episode", "sonarr_title", "why", "group", "explanation", "missing"} <= set(row)
 
@@ -399,7 +400,7 @@ def test_no_tmdb_key_still_lists_the_gaps():
     e = Env(tmdb_on=False)
     e.get("/library/metadata/tvdb-74608?includeChildren=1")
     entry = _entry(e, 74608)
-    assert entry["counts"]["gaps"] > 0 and entry["counts"]["worth_a_look"] > 0
+    assert entry["counts"]["gaps"] > 0 and entry["counts"]["worth_a_look"] == 0  # no site checked, so no title
     assert all(r["kind"] == "tmdb_off" and "TMDB isn't set up" in r["explanation"] for r in entry["not_filled"])
 
 
