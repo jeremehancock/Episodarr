@@ -183,10 +183,11 @@ End the body with the attribution lines the session gives for pull requests.
 ## Making sure the publish ran
 
 Publishing is its own workflow (`docker-publish.yml`) that GitHub starts when CI finishes for a push (a
-`workflow_run` trigger). GitHub occasionally never starts it: no failed run, no skipped run, nothing at
-all. It has happened twice:
+`workflow_run` trigger). GitHub sometimes starts it very late or not at all, and until it does there is
+no failed run and no skipped run, nothing. It has happened twice:
 
-- Episodarr, 2026-12-02: one push to `dev`, CI passed, and `Publish :dev` never started.
+- Episodarr, 2026-12-02: one push to `dev`, CI passed, and `Publish :dev` didn't start for about 10
+  minutes (it came at last, a minute after one was started by hand).
 - Marquee v2.16.2, 2026-12-02: the resync pushed `dev` about a minute after the release merge, two CI runs
   for the same commit finished close together, and only `Publish :dev` followed. `Publish :latest` and the
   GitHub release never ran.
@@ -205,7 +206,8 @@ So never assume a publish ran. After every push that should publish (a push to `
    gh workflow run docker-publish.yml --ref <dev or main>
    ```
    Only do this when CI passed for the branch's current commit. Tell the owner it was started by hand
-   and why. If the command is refused, hand it to the owner as `! <command>`.
+   and why. If the automatic one turns up late afterwards, it publishes the same commit again, which is
+   harmless (publishes for a branch queue, they never overlap). If the command is refused, hand it to the owner as `! <command>`.
 4. Watch the publish to the end, then check the tag really moved: `last_updated` from
    `curl -s https://hub.docker.com/v2/repositories/bozodev/episodarr/tags/<dev or latest>` is after the run
    started. For a release, also `gh release view v<version>`.
