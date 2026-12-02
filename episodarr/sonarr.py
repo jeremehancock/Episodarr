@@ -15,7 +15,8 @@ import time
 from typing import Any, Callable, Protocol
 
 DEFAULT_TIMEOUT = 20  # seconds; Plex itself gives up after about 90
-DEFAULT_TTL = 3600  # seconds an answer is reused
+DEFAULT_TTL = 3600  # seconds the series list is reused (episode lists are always read fresh)
+SERIES_RECHECK = 60  # at most one extra series-list read a minute, for shows not found in it
 
 
 class SonarrError(Exception):
@@ -82,6 +83,7 @@ class SonarrClient:
         self._clock = clock
         self._cache: dict[str, tuple[float, Any]] = {}
         self._lock = threading.Lock()
+        self._last_recheck: float | None = None
         self.requests_made = 0  # for the health page and tests
 
     # ------------------------------------------------------------ plumbing
@@ -138,13 +140,27 @@ class SonarrClient:
             raise NotSonarrV4(f"Sonarr {version or '(unknown version)'} found; Episodarr needs Sonarr v4.")
         return {"appName": "Sonarr", "version": version}
 
+    SERIES_PATH = "/api/v3/series?includeSeasonImages=true"
+
     def series(self) -> list[dict]:
-        body = self._cached("/api/v3/series?includeSeasonImages=true")
+        body = self._cached(self.SERIES_PATH)
         if not isinstance(body, list):
             raise SonarrUnreachable("Sonarr's series list was not a list.")
         if self._extra:
             return body + [self._extra["series"]]
         return body
+
+    def recheck_series(self) -> bool:
+        """Read the series list again, for a show that wasn't in the saved one (added to Sonarr minutes ago).
+        Done at most once every SERIES_RECHECK seconds; returns whether a fresh list was read."""
+        now = self._clock()
+        with self._lock:
+            if self._last_recheck is not None and now - self._last_recheck < SERIES_RECHECK:
+                return False
+            self._last_recheck = now
+            self._cache.pop(self.SERIES_PATH, None)
+        self.series()
+        return True
 
     def series_by_id(self, series_id: int) -> dict | None:
         for show in self.series():
@@ -161,7 +177,9 @@ class SonarrClient:
     def episodes(self, series_id: int) -> list[dict]:
         if self._extra and self._extra["series"]["id"] == series_id:
             return self._extra["episodes"]
-        body = self._cached(f"/api/v3/episode?seriesId={int(series_id)}&includeImages=true")
+        # Always fresh: a show is only rebuilt when Plex refreshes it, and a refresh should see Sonarr as it is now
+        # (new downloads, fixed titles). The built show is what's reused between a refresh's requests (shows.py).
+        body = self._get(f"/api/v3/episode?seriesId={int(series_id)}&includeImages=true")
         if not isinstance(body, list):
             raise SonarrUnreachable("Sonarr's episode list was not a list.")
         return body

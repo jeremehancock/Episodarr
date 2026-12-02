@@ -18,7 +18,7 @@ from .titles import is_placeholder
 from .tmdb import TmdbClient, TmdbError, TmdbUnreachable, need_for
 from .tvmaze import TvmazeClient, TvmazeUnreachable
 
-SHOW_TTL = 600
+SHOW_TTL = 60  # a refresh asks for a show, its seasons and episodes within seconds; one build serves them all
 
 
 class Unavailable(Exception):

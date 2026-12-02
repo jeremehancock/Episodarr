@@ -49,18 +49,40 @@ def test_episodes_have_ids_numbers_dates_and_thumbnails(fake_sonarr):
     assert "includeImages=true" in fake_sonarr.calls[0]
 
 
-def test_answers_are_reused_for_an_hour(fake_sonarr):
+def test_series_list_is_reused_for_an_hour(fake_sonarr):
+    clock = Clock()
+    c = client(fake_sonarr, clock)
+    c.series()
+    clock.now += 600
+    c.series()
+    assert len(fake_sonarr.calls) == 1
+    clock.now += 3000
+    c.series()
+    assert len(fake_sonarr.calls) == 2
+
+
+def test_episode_lists_are_read_fresh_every_time(fake_sonarr):
+    # Nobody Wants This, 2026-12-01: an hour-old list kept two new downloads out of a refresh.
     clock = Clock()
     c = client(fake_sonarr, clock)
     c.episodes(72)
-    c.episodes(72)
-    assert len(fake_sonarr.calls) == 1
-    clock.now += 3599
-    c.episodes(72)
-    assert len(fake_sonarr.calls) == 1
-    clock.now += 2
+    clock.now += 3600
     c.episodes(72)
     assert len(fake_sonarr.calls) == 2
+
+
+def test_series_recheck_at_most_once_a_minute(fake_sonarr):
+    clock = Clock()
+    c = client(fake_sonarr, clock)
+    c.series()
+    assert c.recheck_series() is True
+    assert len(fake_sonarr.calls) == 2
+    clock.now += 59
+    assert c.recheck_series() is False
+    assert len(fake_sonarr.calls) == 2
+    clock.now += 2
+    assert c.recheck_series() is True
+    assert len(fake_sonarr.calls) == 3
 
 
 def test_lookups_by_id(fake_sonarr):

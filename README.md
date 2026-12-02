@@ -197,7 +197,7 @@ run step 8 again with the same save. Switching back can lose show posters too; t
 | `TVMAZE_ENABLED` | no | `true` (default) or `false`. `false` means TVmaze is never asked for anything |
 | `PUID`, `PGID` | no | The user and group Episodarr runs as and that owns its `data` folder, default `1000` (use `id -u` and `id -g`) |
 | `PORT` | no | Port inside the container, default `8790` |
-| `LOG_LEVEL` | no | `debug`, `info` (default), `warning` or `error` |
+| `LOG_LEVEL` | no | `debug`, `info` (default), `warning` or `error`. `debug` also logs each request Plex makes (the address only, never its token) |
 | `CACHE_DIR` | no | Episodarr's data folder: TMDB and TVmaze answers (kept for 7 days) and the episode data report, default `/data` in the container |
 
 Keys never appear in the log, on the health page or on the report.
@@ -236,7 +236,9 @@ a look", or "1 problem needs your attention." Below it, everything is in one of 
 | **Normal** | Episodarr played safe: a summary or picture it couldn't be sure of, a season TMDB wasn't used for, or specials (never filled). Also "Episode N" titles that every site Episodarr checked has as "Episode N" too, because the show doesn't name its episodes (many British dramas and streaming series). | Nothing. A wrong title is worse than a missing one. |
 
 Each show with something missing on TheTVDB has its own line, for example "Sister Wives (212 episodes, 150 complete
-from TheTVDB, 48 gaps filled from TMDB, 3 gaps filled from TVmaze, 11 left)". Every episode left alone says what's
+from TheTVDB, 48 gaps filled from TMDB, 3 gaps filled from TVmaze, 9 left as they were, 2 worth a look)". Opening a
+show lists everything it left: its worth-a-look episodes first (they're also in the list at the top), then the normal
+ones. Every episode left alone says what's
 missing on TheTVDB and why TMDB (and TVmaze) didn't fill it, for example: "Two episodes aired on 7 January 2018 (a double-episode night or a whole season released at once,
 for example), so the date can't tell them apart. Their titles couldn't either, and Episodarr doesn't guess which is
 which." When there was no TMDB check at all, it says
@@ -250,7 +252,9 @@ episodes it filled are folded away under each show, with the source (TMDB or TVm
 each one came from. Every TVmaze fill links to the TVmaze page it came from. Shows with
 nothing missing on TheTVDB are folded together at the end, under "Complete from TheTVDB".
 
-The report covers the shows Plex has refreshed, with or without a TMDB key. It's saved in the data folder
+The report covers the shows Plex has refreshed, with or without a TMDB key. A show's line is updated each time Plex
+refreshes it, from Sonarr as it is at that moment, so after a new download a refresh of the show counts it straight
+away. It's saved in the data folder
 (`report.json`), so restarts and updates keep it, and shows you remove from Sonarr drop off. Shows last checked by
 0.3.0 aren't in the TheTVDB totals until Plex refreshes them again. `/report.json` is the same report as data.
 
@@ -318,7 +322,9 @@ Measured on a library of 420 shows, 1,430 seasons and 19,000 episodes (Plex on t
   its next good check, and the health page stays green (TVmaze's row says it can't be reached).
 - **Shows Sonarr doesn't manage:** Episodarr finds shows by their folder, then by title and year, so it can't
   match a show Sonarr doesn't have. An existing one keeps the details it has; a new one gets none. Add it to
-  Sonarr.
+  Sonarr: a show added there matches on Plex's next try, no restart needed.
+- **Just downloaded or renamed in Sonarr:** a Plex refresh of the show reads Sonarr as it is at that moment, so new
+  episodes and fixed titles show up straight away.
 - **Episodes Sonarr doesn't list** (an extra special or bonus file): Episodarr has no details for them, so they
   may show as "Episode N" with no summary. Add the episode in Sonarr if it should have them.
 

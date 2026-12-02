@@ -235,6 +235,11 @@ def create_app(
 ) -> Flask:
     app = Flask(__name__)
     reports = reports or ReportStore()
+
+    @app.before_request
+    def note_request():
+        # Debug level only. The path alone: Plex can send its token in the query string, which is never logged.
+        log.debug("request: %s %s", request.method, request.path)
     builder = builder or ShowBuilder(sonarr, tmdb, reports, tvmaze=tvmaze)
 
     def container(items, offset=0, total=None, extra=None):
@@ -318,6 +323,12 @@ def create_app(
         return None
 
     def find_show(hints, title_key) -> dict | None:
+        found = look_up_show(hints, title_key)
+        if found is None and sonarr.recheck_series():  # maybe added to Sonarr after the saved list was read
+            found = look_up_show(hints, title_key)
+        return found
+
+    def look_up_show(hints, title_key) -> dict | None:
         for g in (hints.get("guid"), hints.get("parentGuid"), hints.get("grandparentGuid")):
             tvdb = tvdb_from_guid(g)
             if tvdb:

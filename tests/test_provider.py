@@ -459,3 +459,39 @@ def test_favicon_is_served_and_linked(env):
     link = "<link rel='icon' type='image/svg+xml' href='favicon.svg'>"  # relative, like the pages' other links
     for path, headers in (("/report", {}), ("/health", BROWSER)):
         assert link in env.get(path, headers=headers).get_data(as_text=True)
+
+
+def test_show_added_to_sonarr_after_the_list_was_read_matches(env, monkeypatch):
+    import conftest
+    import episodarr.sonarr
+    real_load = conftest.load
+    body = {"type": 2, "title": "Brand New Show", "filename": "Brand New Show/Season 1/Brand New Show - S01E01.mkv"}
+    assert items(env.match(body)) == []  # not in Sonarr yet
+
+    def with_new_show(*parts):
+        data = real_load(*parts)
+        if parts == ("sonarr", "series.json"):
+            data = data + [{**data[0], "id": 999001, "tvdbId": 999001, "title": "Brand New Show", "year": 2026,
+                            "path": "/tv/Brand New Show", "titleSlug": "brand-new-show", "tmdbId": 0}]
+        return data
+
+    monkeypatch.setattr(conftest, "load", with_new_show)  # the owner adds it to Sonarr
+    assert items(env.match(body)) == []  # within a minute of the last re-check: the saved list is used
+    monkeypatch.setattr(episodarr.sonarr, "SERIES_RECHECK", 0)  # a minute later
+    (show,) = items(env.match(body))
+    assert show["ratingKey"] == "tvdb-999001"
+
+
+def test_unknown_folders_reread_the_series_list_at_most_once_a_minute(env):
+    for n in range(10):
+        env.match({"type": 2, "title": f"Not In Sonarr {n}", "filename": f"Not In Sonarr {n}/S01E01.mkv"})
+    assert sum("/api/v3/series" in c for c in env.sonarr_http.calls) == 2  # the first read and one re-check
+
+
+def test_requests_logged_at_debug_without_the_query(env, caplog):
+    import logging
+    with caplog.at_level(logging.DEBUG, logger="episodarr.provider"):
+        env.get("/library/metadata/tvdb-74608?X-Plex-Token=secret123")
+    lines = [r.getMessage() for r in caplog.records if r.getMessage().startswith("request:")]
+    assert lines == ["request: GET /library/metadata/tvdb-74608"]
+    assert "secret123" not in caplog.text
