@@ -110,6 +110,13 @@ class MatchResult:
     # Whether the source has a real title for any regular (non-special) episode of the show. Defaults to
     # true, the safe answer: the report only treats a source as untitled when match() found it so.
     titled: bool = True
+    # For the report only (no check reads these, so they never change a fill):
+    # Sonarr's regular seasons where the source lists no regular episode on any of the season's air dates, a day
+    # either side included (Monster season 1 against a TVmaze show that holds another story of the anthology).
+    seasons_not_listed: set[int] = field(default_factory=set)
+    # Specials with a real title the source lists on a regular episode's own air date, by Sonarr id (Top Gear
+    # S22E08 and TVmaze's "The Big Send Off Special"). Same day only, never a day either side.
+    special_titles: dict[int, list[dict]] = field(default_factory=dict)
 
 
 def _kind(season_number: int) -> str:
@@ -204,7 +211,7 @@ def find_candidates(sonarr_episodes: list[dict], tmdb_seasons: dict) -> tuple[di
             why[ep["id"]] = Why("tmdb_near_taken", f"{len(near)} TMDB {kind} episodes within a day of {day}, or taken",
                                count=len(near), date=day)
         else:
-            why[ep["id"]] = Why("tmdb_none_near", f"no TMDB {kind} episode within a day of {day}", date=day)
+            why[ep["id"]] = Why("tmdb_none_near", f"no TMDB {kind} episode within a day of {day}", date=day, episode_kind=kind)
 
     for (kind, day), mine in shared_days.items():
         theirs = tmdb_by_day.get((kind, day), [])
@@ -219,10 +226,12 @@ def find_candidates(sonarr_episodes: list[dict], tmdb_seasons: dict) -> tuple[di
                 found[ep["id"]] = (ep, tm, how)
             elif len(mine) > 1:
                 why[ep["id"]] = Why("sonarr_same_day", f"{len(mine)} Sonarr {kind} episodes on {day}",
-                                   count=len(mine), date=day, untitled=untitled, titles=titles)
+                                   count=len(mine), date=day, untitled=untitled, titles=titles, listed=len(theirs),
+                                   episode_kind=kind)
             else:
                 why[ep["id"]] = Why("tmdb_same_day", f"{len(theirs)} TMDB {kind} episodes on {day}",
-                                   count=len(theirs), date=day, untitled=untitled, titles=titles)
+                                   count=len(theirs), date=day, untitled=untitled, titles=titles, listed=len(theirs),
+                                   episode_kind=kind)
 
     # One-to-one: a TMDB episode claimed twice is given to neither.
     claims = Counter(t["id"] for _, t, _ in found.values())
@@ -357,11 +366,38 @@ def _titled(tmdb_seasons: dict) -> bool:
     )
 
 
+def _what_the_source_lists(sonarr_episodes: list[dict], tmdb_seasons: dict) -> tuple[set[int], dict[int, list[dict]]]:
+    """Report-only facts: (Sonarr regular seasons the source lists nothing for on any of their dates, a day either
+    side included; titled specials the source lists on each regular episode's own air date)."""
+    regular_days, specials_by_day = set(), defaultdict(list)
+    for ep in _tmdb_episodes(tmdb_seasons):
+        if _kind(ep.get("season_number") or 0) == "regular":
+            regular_days.add(ep["air_date"])
+        elif not is_placeholder(ep.get("name")):
+            specials_by_day[ep["air_date"]].append(ep)
+    dates: dict[int, set[str]] = defaultdict(set)
+    special_titles: dict[int, list[dict]] = {}
+    for ep in sonarr_episodes:
+        day = ep.get("airDate")
+        if ep["seasonNumber"] == 0 or not day:
+            continue
+        dates[ep["seasonNumber"]].add(day)
+        if specials_by_day.get(day):
+            special_titles[ep["id"]] = [_title_fact(t) for t in specials_by_day[day]]
+    not_listed = {
+        season for season, days in dates.items()
+        if not any(_day(d, delta) in regular_days for d in days for delta in (-1, 0, 1))
+    }
+    return not_listed, special_titles
+
+
 def match(sonarr_episodes: list[dict], tmdb_seasons: dict) -> MatchResult:
     """Run all three passes and decide the fills for one show."""
     candidates, why = find_candidates(sonarr_episodes, tmdb_seasons)
     verdicts = check_seasons(sonarr_episodes, candidates)
-    result = MatchResult(seasons=verdicts, candidates=candidates, titled=_titled(tmdb_seasons))
+    not_listed, special_titles = _what_the_source_lists(sonarr_episodes, tmdb_seasons)
+    result = MatchResult(seasons=verdicts, candidates=candidates, titled=_titled(tmdb_seasons),
+                         seasons_not_listed=not_listed, special_titles=special_titles)
     ordered = sorted(sonarr_episodes, key=lambda e: (e["seasonNumber"], e["episodeNumber"]))
     by_season: dict[int, list[dict]] = defaultdict(list)
     for ep in ordered:

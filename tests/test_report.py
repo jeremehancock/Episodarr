@@ -106,7 +106,8 @@ def test_placeholder_title_with_no_title_anywhere_is_normal():
     report = _tba_report()
     row = report["not_filled"][0]
     assert row["group"] == "normal" and row["plex_shows"] == "TBA" and "fix" not in row and "site_titles" not in row
-    assert row["explanation"].startswith("No site Episodarr checked has a title for this episode")
+    assert row["explanation"].startswith("The title is missing, and TMDB lists no regular episode on any of season 3's")
+    assert "Nothing needs doing" not in row["explanation"] and row["explanation"].endswith("every Plex user gets it.")
     assert overview([report])["headline"] == "Nothing needs your attention."
 
 
@@ -132,7 +133,8 @@ def test_untrusted_season_explained_in_words():
     assert "Specials are never filled from TMDB" in s0["explanation"]
     # Its placeholder rows have no title on TMDB, so they are normal and say so; the season line above says why.
     row = next(r for r in report["not_filled"] if r["kind"] == "season_untrusted" and r["episode"].startswith("S03"))
-    assert row["group"] == "normal" and row["explanation"].startswith("No site Episodarr checked has a title")
+    assert row["group"] == "normal" and row["explanation"].startswith("Episodarr found no title it could use for this "
+                                                                      "episode on TMDB, so it sends")
 
 
 def test_fill_explained_in_words():
@@ -193,7 +195,8 @@ def test_a_title_on_another_date_doesnt_make_it_worth_a_look():
     report = show_report("Made Up", 1, eps, result, backup=backup)
     row = next(r for r in report["not_filled"] if r["episode"] == "S01E02")
     assert row["group"] == "normal" and "site_titles" not in row and not row.get("untitled_everywhere")
-    assert row["explanation"].startswith("No site Episodarr checked has a title")
+    assert row["explanation"].startswith("Episodarr found no title it could use for this episode on TMDB or TVmaze")
+    assert "TVmaze has no regular episode within a day of 14 September 2010" in row["explanation"]
 
 
 def test_tvmaze_unreachable_is_normal_and_says_so():
@@ -563,7 +566,7 @@ def test_report_never_claims_what_plex_shows():
     assert top["headline"] == ("Nothing is broken. 1 episode is worth a look: Episodarr sends Plex a placeholder "
                                "title for it, but a site lists a real one.")
     page = render([report], True, True)
-    assert "<th>Episodarr sends</th>" in page and "<td>TBA</td>" in page
+    assert "<th>Episodarr sends</th>" in page and "<td class='nw'>TBA</td>" in page
     assert "Episodarr can't see titles you set in Plex yourself" in page
     for wrong in ("Plex shows", "Plex will still show", "Plex will show"):
         assert wrong not in page and wrong not in top["headline"]
@@ -686,3 +689,149 @@ def test_no_search_lists_everything_closed():
         assert "class='hit'" not in page and "<details open>" not in page and "class='found'" not in page
         assert _listed(page) == ["Top Gear", "Deadliest Catch", "Grey&#x27;s Anatomy", "Last Week Tonight", "Amélie"]
         assert "<form class='search'" in page
+
+
+
+# ------------------------------------------------------------ saying only what the sites listed
+
+def _backup(eps, seasons):
+    from episodarr.report import Backup
+    result = match(eps, seasons)
+    return Backup("checked", result, dict(result.fills))
+
+
+def _monster():
+    """Monster (2022): ten season 1 episodes on 21 September 2022, E01 "Episode One". The TMDB and TVmaze shows
+    Sonarr links to hold other stories of the anthology (Lizzie Borden 2026, Menendez 2024)."""
+    titles = ["Episode One", "Please Don't Go", "Doin' A Dahmer", "The Good Boy Box", "Blood On Their Hands",
+              "Silenced", "Cassandra", "Lionel", "The Bogeyman", "God of Forgiveness, God of Vengeance"]
+    eps = _with_files([s_ep(1, n, "2022-09-21", titles[n - 1], "Summary", True) for n in range(1, 11)])
+    eps += _with_files([s_ep(2, n, "2024-09-19", f"Menendez {n}", "Summary", True) for n in range(1, 10)])
+    eps += _with_files([s_ep(4, n, "2026-09-17", f"Borden {n}", "Summary", True) for n in range(1, 9)])
+    lizzie = tmdb(*[t_ep(1, n, "2026-09-17", f"Borden {n}") for n in range(1, 9)])
+    menendez = tmdb(*[t_ep(1, n, "2024-09-19", f"Menendez {n}") for n in range(1, 10)])
+    return show_report("Monster (2022)", 389492, eps, match(eps, lizzie), backup=_backup(eps, menendez),
+                       site_ids={"tmdb": 299939, "tvmaze": 68626})
+
+
+def test_monster_row_says_the_linked_shows_list_nothing_for_the_season():
+    (row,) = _monster()["not_filled"]
+    text = row["explanation"]
+    assert row["episode"] == "S01E01" and row["group"] == "normal" and not row.get("untitled_everywhere")
+    assert text.startswith("The title is missing, and TMDB lists no regular episode on any of season 1's dates under "
+                           "the show Sonarr links to (TMDB show 299939) and TVmaze lists no regular episode on any of "
+                           "season 1's dates under the show Sonarr links to (TVmaze show 68626)")
+    assert "separate shows" in text and "set it in Plex" in text
+    for gone in ("No site Episodarr checked has a title", "Nothing needs doing", "Their titles couldn't either"):
+        assert gone not in text
+    assert row["site_pages"] == [
+        {"source": "tmdb", "label": "TMDB show 299939", "url": "https://www.themoviedb.org/tv/299939"},
+        {"source": "tvmaze", "label": "TVmaze show 68626", "url": "https://www.tvmaze.com/shows/68626"}]
+
+
+def test_same_day_reason_says_the_site_lists_nothing_that_day():
+    from episodarr.airdate import Why
+    from episodarr.report import explain
+    why = Why("sonarr_same_day", "x", count=10, date="2022-09-21", untitled=False, titles=[], listed=0,
+              episode_kind="regular")
+    assert explain(why, {}) == "TMDB lists no regular episode on 21 September 2022, so there was nothing to match."
+    older = Why("sonarr_same_day", "x", count=10, date="2022-09-21", untitled=False, titles=[])  # saved before
+    assert explain(older, {}).startswith("10 episodes aired on 21 September 2022")
+
+
+def _top_gear_s22e08(extra_specials=()):
+    """Top Gear S22E08 "Episode 8" (28 June 2015): TMDB has it untitled; TVmaze has no regular episode near it but
+    lists "The Big Send Off Special" that day."""
+    weekly = [s_ep(22, n, f"2015-05-{n:02d}", f"Story {n}", "Summary", True) for n in range(1, 4)]
+    e8 = s_ep(22, 8, "2015-06-28", overview="Classic cars", thumb=True)
+    eps = _with_files(weekly + [e8])
+    their = tmdb(*[t_ep(22, n, f"2015-05-{n:02d}", f"Story {n}") for n in range(1, 4)],
+                 t_ep(22, 8, "2015-06-28", "Episode 8"))
+    tv = tmdb(*[t_ep(22, n, f"2015-05-{n:02d}", f"Story {n}") for n in range(1, 4)],
+              t_ep(0, 0, "2015-06-28", "The Big Send Off Special"), *extra_specials)
+    return show_report("Top Gear", 74608, eps, match(eps, their), backup=_backup(eps, tv),
+                       site_ids={"tmdb": 45, "tvmaze": 522})
+
+
+def test_a_same_day_special_is_named_but_never_a_title():
+    report = _top_gear_s22e08()
+    (row,) = report["not_filled"]
+    assert row["group"] == "normal" and "site_titles" not in row and report["counts"]["worth_a_look"] == 0
+    assert "TVmaze has no regular episode within a day of 28 June 2015." in row["explanation"]
+    assert ("TVmaze lists a special that day, \u201cThe Big Send Off Special\u201d, and Episodarr never pairs a "
+            "regular episode with a special.") in row["explanation"]
+
+
+def test_a_special_a_day_away_is_not_named():
+    eps = [s_ep(22, 8, "2015-06-28")]
+    result = match(eps, tmdb(t_ep(0, 0, "2015-06-29", "Day after")))
+    assert result.special_titles == {}
+
+
+def test_a_making_of_special_leaves_an_untitled_show_alone():
+    # Peaky Blinders S01E01: every site lists it untitled; TMDB also lists "Making Peaky Blinders" that day.
+    eps = _with_files([s_ep(1, n, f"2013-09-{n * 7:02d}", overview="Summary", thumb=True) for n in range(1, 5)])
+    their = tmdb(*[t_ep(1, n, f"2013-09-{n * 7:02d}", f"Episode {n}") for n in range(1, 5)],
+                 t_ep(0, 1, "2013-09-07", "Making Peaky Blinders"))
+    report = show_report("Peaky Blinders", 1, eps, match(eps, their))
+    row = next(r for r in report["not_filled"] if r["episode"] == "S01E01")
+    assert row["group"] == "normal" and row.get("untitled_everywhere") and "Making Peaky" not in row["explanation"]
+
+
+def test_page_links_the_show_pages_and_drops_the_old_claim():
+    from episodarr.report_page import render
+    page = render([_monster()], True, True)
+    assert "<a href='https://www.themoviedb.org/tv/299939'>TMDB show 299939</a>" in page
+    assert "<a href='https://www.tvmaze.com/shows/68626'>TVmaze show 68626</a>" in page
+    assert "no site Episodarr checked has" not in page.lower()
+
+
+def test_same_day_reasons_still_merge_when_the_sites_list_different_counts():
+    # Sister Wives S12E02: two Sonarr episodes that day; TMDB lists two, TVmaze three. Same sentence, said once.
+    from episodarr.airdate import MatchResult, Why
+    from episodarr.report import Backup, _tvmaze_text
+    tmdb_why = Why("sonarr_same_day", "x", count=2, date="2018-01-07", untitled=False, titles=[], listed=2,
+                   episode_kind="regular")
+    tv_why = Why("sonarr_same_day", "x", count=2, date="2018-01-07", untitled=False, titles=[], listed=3,
+                 episode_kind="regular")
+    nothing = Why("sonarr_same_day", "x", count=2, date="2018-01-07", untitled=False, titles=[], listed=0,
+                  episode_kind="regular")
+    assert _tvmaze_text(1, tmdb_why, Backup("checked", MatchResult(unmatched={1: tv_why}))) == "The same goes for TVmaze."
+    assert _tvmaze_text(1, tmdb_why, Backup("checked", MatchResult(unmatched={1: nothing}))).startswith(
+        "As for TVmaze: TVmaze lists no regular episode on 7 January 2018")
+
+
+# ------------------------------------------------------------ the "doesn't name its episodes" opening
+
+def test_untitled_opening_says_what_each_site_did():
+    # Downton Abbey: both sites' date matches are untitled.
+    eps, result, backup = _untitled_show()
+    row = show_report("Downton Abbey", 1, eps, result, backup=backup)["not_filled"][0]
+    assert row["explanation"].startswith("TMDB and TVmaze list this episode without a title, so the show most "
+                                         "likely doesn't name its episodes. Nothing needs doing.")
+
+
+def test_untitled_opening_when_a_site_cant_line_up():
+    # The Winter King: ten on one day in Sonarr; TMDB lists ten untitled that day; TVmaze names no episode but
+    # dates them all weeks apart (another country's broadcast), so it can't confirm.
+    eps = _with_files([s_ep(1, n, "2023-12-21", overview="Summary", thumb=True) for n in range(1, 11)])
+    their = tmdb(*[t_ep(1, n, "2023-12-21", f"Episode {n}") for n in range(1, 11)])
+    tv = tmdb(*[t_ep(1, n, f"2023-08-{n + 10:02d}", f"Episode {n}") for n in range(1, 11)])
+    row = show_report("The Winter King", 1, eps, match(eps, their), backup=_backup(eps, tv))["not_filled"][0]
+    assert row["untitled_everywhere"] and row["group"] == "normal"
+    assert row["explanation"].startswith(
+        "TMDB lists every episode on 21 December 2023 without a title. TVmaze has no title for any episode of the "
+        "show Sonarr links to, but its dates don't line up with Sonarr's, so it can't confirm this one. So the show "
+        "most likely doesn't name its episodes. Nothing needs doing.")
+    assert "Every site" not in row["explanation"]
+
+
+def test_short_titles_stay_on_one_line_long_ones_wrap():
+    from episodarr.report_page import render
+    long_title = "God of Forgiveness, God of Vengeance"
+    eps = _with_files([s_ep(1, 10, "2020-01-01", "Episode 10", "Summary"), s_ep(1, 11, "2020-01-08", long_title)])
+    report = show_report("Made Up", 1, eps, match(eps, tmdb(t_ep(1, 1, "2019-01-01"))))
+    page = render([report], True, False)
+    assert "<td class='nw'>Episode 10</td>" in page and "<td class='nw'>The title and picture</td>" in page
+    assert f"<td>{long_title}</td>" in page and "<td>The summary and picture</td>" not in page
+    assert "@media (min-width:48rem){td.nw{white-space:nowrap}}" in page  # computers only; phones need the room

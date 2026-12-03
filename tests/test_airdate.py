@@ -346,3 +346,65 @@ def test_claimed_twice_records_the_title():
     _, why = find_candidates(eps, tmdb(t_ep(1, 1, "2020-01-02", "The Only One")))
     assert why[eps[0]["id"]].kind == "tmdb_claimed_twice"
     assert why[eps[0]["id"]].facts["titles"][0]["title"] == "The Only One"
+
+
+# ------------------------------------------------------------ report-only facts (never change a fill)
+
+def _fills(result):
+    return {sid: (f.title, f.summary, f.thumb) for sid, f in result.fills.items()}
+
+
+def test_binge_day_the_site_has_nothing_on():
+    # Monster (2022) season 1: ten episodes on one day, and the linked site holds another story of the anthology.
+    eps = [s_ep(1, n, "2022-09-21", "Episode One" if n == 1 else f"Title {n}") for n in range(1, 11)]
+    other_story = tmdb(*[t_ep(1, n, "2024-09-19") for n in range(1, 10)])
+    result = match(eps, other_story)
+    why = result.unmatched[eps[0]["id"]]
+    assert why.kind == "sonarr_same_day" and why.facts["listed"] == 0
+    assert result.seasons_not_listed == {1}
+    assert not result.fills
+
+
+def test_binge_season_the_site_lists_untitled_is_listed():
+    # A binge season whose episodes the site lists, untitled (Adolescence-like): the site does list the season.
+    eps = [s_ep(1, n, "2025-03-13") for n in range(1, 5)]
+    result = match(eps, tmdb(*[t_ep(1, n, "2025-03-13", name=f"Episode {n}") for n in range(1, 5)]))
+    assert result.seasons_not_listed == set()
+    assert result.unmatched[eps[0]["id"]].facts["listed"] == 4
+
+
+def test_season_listed_a_day_away_counts_as_listed():
+    eps = [s_ep(1, 1, "2020-01-01")]
+    assert match(eps, tmdb(t_ep(1, 1, "2020-01-02"))).seasons_not_listed == set()
+
+
+def test_titled_special_on_the_same_date_is_recorded_but_never_filled():
+    # Top Gear S22E08 and TVmaze's "The Big Send Off Special", both on 28 June 2015.
+    eps = [s_ep(22, 8, "2015-06-28")]
+    special = t_ep(0, 0, "2015-06-28", name="The Big Send Off Special")
+    result = match(eps, tmdb(special, t_ep(0, 0, "2015-06-27", name="Day before"), t_ep(0, 0, "2015-06-28",
+                                                                                         name="TBA")))
+    assert [t["title"] for t in result.special_titles[eps[0]["id"]]] == ["The Big Send Off Special"]
+    assert not result.fills and eps[0]["id"] in result.unmatched
+
+
+def test_titled_special_a_day_away_is_not_recorded():
+    eps = [s_ep(22, 8, "2015-06-28")]
+    result = match(eps, tmdb(t_ep(0, 0, "2015-06-29", name="The Big Send Off Special")))
+    assert result.special_titles == {}
+
+
+def test_report_facts_never_change_a_fill_on_saved_data():
+    # The facts are added beside the reasons; every fill on the saved fixtures must be what the rules alone give.
+    from episodarr import airdate
+    for sonarr_id in PAIRS:
+        eps, seasons = real(sonarr_id)
+        with_facts = match(eps, seasons)
+        saved = airdate._what_the_source_lists
+        airdate._what_the_source_lists = lambda *_: (set(), {})
+        try:
+            without = match(eps, seasons)
+        finally:
+            airdate._what_the_source_lists = saved
+        assert _fills(with_facts) == _fills(without)
+        assert with_facts.unmatched == without.unmatched

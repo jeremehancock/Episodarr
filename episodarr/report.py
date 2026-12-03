@@ -101,21 +101,33 @@ def _why_season(why: Why, seasons: dict) -> str:
     return f"TMDB wasn't used for {_season_name(number).lower()}. " + (season_text(v) if v else "")
 
 
+def _listed_nothing(w: Why) -> str:
+    """Several Sonarr episodes on a day the site lists nothing on (reasons saved before this have no count)."""
+    return f"TMDB lists no {_kind_word(w)} on {nice_date(w.facts['date'])}, so there was nothing to match."
+
+
+def _kind_word(w: Why) -> str:
+    """'regular episode' or 'special' when the reason says which kind it looked for (older saved ones don't)."""
+    return {"regular": "regular episode", "special": "special"}.get((w.facts or {}).get("episode_kind"), "episode")
+
+
 # One sentence for every kind of reason in airdate.py. A kind missing here fails a test.
 WORDING = {
     "no_air_date": lambda w, s: "Sonarr has no air date for this episode, and Episodarr only matches by date.",
     "sonarr_same_day": lambda w, s: (
+        _listed_nothing(w) if w.facts.get("listed") == 0 else
         f"{_count(w.facts['count'])} episodes aired on {nice_date(w.facts['date'])} (a double-episode night or a "
         f"whole season released at once, for example), so the date can't tell them apart. Their titles couldn't "
         f"either, and Episodarr doesn't guess which is which."),
     "tmdb_same_day": lambda w, s: (
+        _listed_nothing(w) if w.facts.get("listed") == 0 else
         f"TMDB lists {w.facts['count']} episodes on {nice_date(w.facts['date'])}, and neither the date nor the "
         f"title can say which one this is."),
     "tmdb_near_taken": lambda w, s: (
         f"Nothing aired on {nice_date(w.facts['date'])} on TMDB, and the episodes a day either side are either "
         f"more than one or already matched to other episodes."),
     "tmdb_none_near": lambda w, s: (
-        f"TMDB has no episode within a day of {nice_date(w.facts['date'])}. It may be missing from TMDB, or TMDB "
+        f"TMDB has no {_kind_word(w)} within a day of {nice_date(w.facts['date'])}. It may be missing from TMDB, or TMDB "
         f"has a different date for it."),
     "tmdb_claimed_twice": lambda w, s: (
         "One TMDB episode fits more than one of Sonarr's episodes, so Episodarr gave it to neither."),
@@ -143,8 +155,15 @@ NO_TMDB_KINDS = ("tmdb_off", "not_on_tmdb", "tmdb_no_episodes")
 WHAT_TO_DO = ("If it looks right, set the title in Plex yourself (Plex keeps a title you set, even though Episodarr "
               "will keep listing the episode here), or add it on TheTVDB, where Sonarr gets it, so every Plex user "
               "gets it.")
-NO_TITLE_TEXT = ("No site Episodarr checked has a title for this episode, so Episodarr sends TheTVDB's placeholder. "
-                 "Nothing needs doing.")
+KNOW_IT = ("If you know the title, you can set it in Plex yourself or add it on TheTVDB, where Sonarr gets it, so "
+           "every Plex user gets it.")
+SPLIT_SHOW = ("A site sometimes lists a show's seasons as separate shows, or doesn't have them, so Episodarr can't "
+              "tell whether this episode has a title there.")
+SPECIAL_NOTE = ("{site} lists {a_special} that day, {titles}, and Episodarr never pairs a regular episode with a "
+                "special.")
+NOTHING_THERE = ("sonarr_same_day", "tmdb_same_day", "tmdb_none_near")
+SITE_PAGES = {"tmdb": ("TMDB", "https://www.themoviedb.org/tv/{id}"),
+              "tvmaze": ("TVmaze", "https://www.tvmaze.com/shows/{id}")}
 SHARED_DAY_KINDS = ("sonarr_same_day", "tmdb_same_day", "tmdb_claimed_twice")
 
 
@@ -197,8 +216,33 @@ def _same_reason(a, b) -> bool:
 
 
 def _facts_but_titles(why) -> dict:
-    """A reason's facts without the titles a source listed (each source has its own)."""
-    return {k: v for k, v in (getattr(why, "facts", None) or {}).items() if k != "titles"}
+    """A reason's facts without the titles and the count a source listed (each source has its own). Whether the
+    source listed nothing that day is kept, because that changes the sentence."""
+    facts = getattr(why, "facts", None) or {}
+    out = {k: v for k, v in facts.items() if k not in ("titles", "listed")}
+    if "listed" in facts:
+        out["listed_nothing"] = facts["listed"] == 0
+    return out
+
+
+def _special_note(sid: int, why, res: MatchResult | None, site: str) -> str:
+    """When a site lists no regular episode on or near the date but does list a special with a real title that
+    very day (TVmaze's "The Big Send Off Special" on Top Gear S22E08's date), name it. It is never used as the
+    episode's title: most same-day specials are extras ("Making Peaky Blinders")."""
+    facts = getattr(why, "facts", None) or {}
+    kind = getattr(why, "kind", None)
+    if res is None or kind not in NOTHING_THERE or (kind != "tmdb_none_near" and facts.get("listed") != 0):
+        return ""
+    specials = res.special_titles.get(sid) or []
+    if not specials:
+        return ""
+    titles = _and([f"\u201c{s['title']}\u201d" for s in specials])
+    a_special = "a special" if len(specials) == 1 else "specials"
+    return SPECIAL_NOTE.format(site=site, a_special=a_special, titles=titles)
+
+
+def _with_note(text: str, note: str) -> str:
+    return " ".join(t for t in (text, note) if t)
 
 
 def _tvmaze_text(sid: int, tmdb_why, backup: Backup | None) -> str:
@@ -212,9 +256,10 @@ def _tvmaze_text(sid: int, tmdb_why, backup: Backup | None) -> str:
     why = backup.result.unmatched.get(sid) if backup.result else None
     if why is None:
         return "TVmaze has this episode, but it's missing the same things."
+    note = _special_note(sid, why, backup.result, "TVmaze")
     if _same_reason(why, tmdb_why):
-        return "The same goes for TVmaze."
-    return "As for TVmaze: " + _as_tvmaze(explain(why, backup.result.seasons))
+        return _with_note("The same goes for TVmaze.", note)
+    return _with_note("As for TVmaze: " + _as_tvmaze(explain(why, backup.result.seasons)), note)
 
 
 def _fill_row(fill, by_id: dict, seasons: dict, source: str) -> dict:
@@ -256,47 +301,90 @@ def _held_back_text(season: int, held: list[dict], v: SeasonVerdict, backup: Bac
 HELD_SHOWN = 5  # episodes named in a season note before "and N more"
 
 UNTITLED_KINDS = ("tmdb_nothing_better", "sonarr_same_day", "tmdb_same_day")
-UNTITLED_TEXT = ("Every site Episodarr checked lists this episode without a title too, so the show most likely "
-                 "doesn't name its episodes. Nothing needs doing.")
+UNTITLED_END = "so the show most likely doesn't name its episodes. Nothing needs doing."
+# What each checked site did, in words; {verb} is singular or plural (one site, or both). "neutral" is a site
+# that can neither confirm nor block: it names no episode of the show it's linked to, but none of its seasons
+# lines up with Sonarr's, so Episodarr can't say it is the same show.
+UNTITLED_SAYS = {
+    "match": "{sites} {verb} this episode without a title",
+    "day": "{sites} {verb} every episode on {date} without a title",
+    "show": "{sites} {have} no title for any of this show's episodes",
+    "neutral": ("{sites} {have} no title for any episode of the show Sonarr links to, but {its} dates don't line up "
+                "with Sonarr's, so {it_they} can't confirm this one"),
+}
+
+
+def _untitled_outcomes(sid: int, tmdb_why, result: MatchResult | None, backup: Backup | None,
+                       special: bool = False) -> list[tuple[str, str]] | None:
+    """What each checked source says about the episode having no title: (site, outcome), or None when TVmaze
+    couldn't be reached (it couldn't say this time, so nothing is confirmed). Outcomes:
+    - "match": its date match passed every check and is untitled;
+    - "day": the episode shares its air date with others, and every episode the source lists that day is untitled;
+    - "show": it has no real title for any regular episode of the show, and at least one of the show's regular
+      seasons passed the season check against it (proof it is the same show);
+    - "neutral": it has no real title anywhere, but nothing proves it is the same show (whatever show it is, it
+      can't hold this episode's title), so it neither confirms nor blocks;
+      "show" and "neutral" never apply to a special, since specials are left out of the whole-show check;
+    - "blocks": anything else (a real title somewhere, and this episode wasn't confirmed).
+    A source that wasn't checked (no key, show not listed) isn't listed."""
+    def outcome(why, res: MatchResult) -> str:
+        kind = getattr(why, "kind", None)
+        if kind in UNTITLED_KINDS and bool(getattr(why, "facts", {}).get("untitled")):
+            return "match" if kind == "tmdb_nothing_better" else "day"
+        if not special and not res.titled:
+            proven = any(v.trusted for season, v in res.seasons.items() if season != 0)
+            return "show" if proven else "neutral"
+        return "blocks"
+
+    if backup is not None and backup.state == "unreachable":
+        return None
+    outcomes = []
+    if result is not None:
+        outcomes.append(("TMDB", outcome(tmdb_why, result)))
+    if backup is not None and backup.state == "checked" and backup.result is not None:
+        outcomes.append(("TVmaze", outcome(backup.result.unmatched.get(sid), backup.result)))
+    return outcomes
 
 
 def _untitled_everywhere(sid: int, tmdb_why, result: MatchResult | None, backup: Backup | None,
                          special: bool = False) -> bool:
-    """True when every source that was checked confirms the episode has no title there either, or
-    can't hold one, and at least one confirms. Each checked source does one of three things:
-    - confirms: its date match passed every check and is untitled, or every episode it lists that
-      day is; or it has no real title for any regular episode of the show and at least one of the
-      show's regular seasons passed the season check against it (proof it is the same show);
-    - neither confirms nor blocks: it has no real title anywhere, but nothing proves it is the
-      same show (whatever show it is, it can't hold this episode's title);
-      these two whole-show outcomes never apply to a special, since specials are left out of
-      the whole-show check;
-    - blocks: anything else (a real title somewhere, and this episode wasn't confirmed).
-    A source that wasn't checked (no key, show not listed) neither confirms nor blocks.
-    TVmaze being unreachable blocks: it couldn't say this time."""
-    def outcome(why, res: MatchResult) -> str:
-        if getattr(why, "kind", None) in UNTITLED_KINDS and bool(getattr(why, "facts", {}).get("untitled")):
-            return "confirms"
-        if not special and not res.titled:
-            proven = any(v.trusted for season, v in res.seasons.items() if season != 0)
-            return "confirms" if proven else "neutral"
-        return "blocks"
-
-    outcomes = []
-    if result is not None:
-        outcomes.append(outcome(tmdb_why, result))
-    if backup is not None and backup.state == "checked" and backup.result is not None:
-        outcomes.append(outcome(backup.result.unmatched.get(sid), backup.result))
-    if backup is not None and backup.state == "unreachable":
+    """True when no checked source blocks and at least one confirms (see _untitled_outcomes)."""
+    outcomes = _untitled_outcomes(sid, tmdb_why, result, backup, special)
+    if not outcomes:
         return False
-    return "confirms" in outcomes and "blocks" not in outcomes
+    said = [o for _, o in outcomes]
+    return "blocks" not in said and any(o in ("match", "day", "show") for o in said)
+
+
+def _untitled_text(sid: int, tmdb_why, result: MatchResult | None, backup: Backup | None, ep: dict,
+                   special: bool = False) -> str:
+    """The opening of a row every checked site confirms (or can't contradict) as untitled, saying what each site
+    actually did: "TMDB lists every episode on 21 December 2023 without a title, and TVmaze has no title for any
+    episode of the show Sonarr links to, but its dates don't line up with Sonarr's, so it can't confirm this one,
+    so the show most likely doesn't name its episodes. Nothing needs doing." """
+    groups: dict[str, list[str]] = {}
+    for site, said in _untitled_outcomes(sid, tmdb_why, result, backup, special) or []:
+        groups.setdefault(said, []).append(site)
+    parts = []
+    for said in ("match", "day", "show", "neutral"):
+        sites = groups.get(said)
+        if not sites:
+            continue
+        one = len(sites) == 1
+        parts.append(UNTITLED_SAYS[said].format(
+            sites=" and ".join(sites), verb="lists" if one else "list", have="has" if one else "have",
+            its="its" if one else "their", it_they="it" if one else "they", date=nice_date(ep.get("airDate"))))
+    if len(parts) == 1:
+        return f"{parts[0]}, {UNTITLED_END}"
+    return " ".join(p + "." for p in parts) + " So" + UNTITLED_END[2:]
 
 
 def _site_titles(sid: int, tmdb_why, result: MatchResult | None, backup: Backup | None) -> tuple[list[dict], str]:
     """The real titles TMDB and TVmaze list for an episode that Episodarr didn't use, and why, in one
     sentence per source. A source's title counts only when it is the episode's own date match (held
     back by a check) or listed on the episode's own air date (a shared day, or a match two episodes
-    claimed). A neighbour's title on another day never counts."""
+    claimed). A neighbour's title on another day never counts, and neither does a special listed on a
+    regular episode's date: most are extras ("Making Peaky Blinders"), so the row only names it (_special_note)."""
     sources = []
     if result is not None:
         sources.append(("tmdb", "TMDB", result, tmdb_why))
@@ -323,11 +411,62 @@ def _site_titles(sid: int, tmdb_why, result: MatchResult | None, backup: Backup 
     return found, " ".join(why_text)
 
 
+def _site_pages(site_ids: dict | None) -> dict[str, dict]:
+    """The show page Sonarr links to on each site, by source."""
+    pages = {}
+    for source, show_id in (site_ids or {}).items():
+        if show_id and source in SITE_PAGES:
+            name, url = SITE_PAGES[source]
+            pages[source] = {"source": source, "label": f"{name} show {show_id}", "url": url.format(id=show_id)}
+    return pages
+
+
+def _nothing_listed(ep: dict, why, res: MatchResult, name: str, pages: dict, source: str) -> str | None:
+    """What a checked site had when it lists nothing for this episode: its whole season (said with the show page
+    Sonarr links to) or its date. None when the site does list something there."""
+    season = ep["seasonNumber"]
+    if season != 0 and season in res.seasons_not_listed:
+        page = pages.get(source)
+        where = f"the show Sonarr links to ({page['label']})" if page else "the show Sonarr links to"
+        return f"{name} lists no regular episode on any of {_season_name(season).lower()}'s dates under {where}"
+    kind = getattr(why, "kind", None)
+    facts = getattr(why, "facts", None) or {}
+    if kind in ("sonarr_same_day", "tmdb_same_day") and facts.get("listed") == 0:
+        return f"{name} lists no regular episode on {nice_date(ep.get('airDate'))}"
+    if kind == "tmdb_none_near":
+        return f"{name} lists no regular episode within a day of {nice_date(ep.get('airDate'))}"
+    return None
+
+
+def _placeholder_lead(ep: dict, sid: int, tmdb_why, result: MatchResult | None, backup: Backup | None,
+                      pages: dict) -> tuple[str, bool]:
+    """The opening of a normal placeholder row that no site confirms as untitled: only what the sites Episodarr
+    asked actually had. Returns (text, whether it already says why each site didn't fill it)."""
+    checked = []
+    if result is not None:
+        checked.append(("tmdb", "TMDB", result, tmdb_why))
+    if backup is not None and backup.state == "checked" and backup.result is not None:
+        checked.append(("tvmaze", "TVmaze", backup.result, backup.result.unmatched.get(sid)))
+    if not checked:
+        return "No other site was checked for this episode, so Episodarr sends TheTVDB's placeholder.", False
+    said = [_nothing_listed(ep, why, res, name, pages, source) for source, name, res, why in checked]
+    if all(said):
+        whole_season = any(" any of " in s for s in said)
+        notes = " ".join(n for n in (_special_note(sid, why, res, name) for _, name, res, why in checked) if n)
+        return " ".join(t for t in (
+            f"The title is missing, and {_and(said)}, so Episodarr sends TheTVDB's placeholder.",
+            SPLIT_SHOW if whole_season else "It may be missing there.", notes) if t), True
+    names = " or ".join(name for _, name, _, _ in checked)
+    return f"Episodarr found no title it could use for this episode on {names}, so it sends TheTVDB's placeholder.", False
+
+
 def show_report(title: str, tvdb_id: int, episodes: list[dict], result: MatchResult | None = None,
-                no_tmdb: str = "no_match", backup: Backup | None = None) -> dict:
+                no_tmdb: str = "no_match", backup: Backup | None = None, site_ids: dict | None = None) -> dict:
     """One show's entry. With no match result (TMDB off, the show not on TMDB, no episode
     lists, or nothing needed), every gap gets the no_tmdb reason. backup is what TVmaze
-    filled after TMDB, if it was asked."""
+    filled after TMDB, if it was asked. site_ids are the TMDB and TVmaze show ids Sonarr
+    links to ({"tmdb": 299939, "tvmaze": 68626}), for the report's links."""
+    pages = _site_pages(site_ids)
     by_id = {e["id"]: e for e in episodes}
     seasons = result.seasons if result else {}
     tv_fills = backup.fills if backup else {}
@@ -347,13 +486,26 @@ def show_report(title: str, tvdb_id: int, episodes: list[dict], result: MatchRes
         missing = _missing(ep)
         placeholder = "title" in missing
         kind = getattr(why, "kind", "no_match")
-        reasons = " ".join(t for t in (explain(why, seasons), _tvmaze_text(sid, why, backup)) if t)
+        tmdb_text = _with_note(explain(why, seasons), _special_note(sid, why, result, "TMDB"))
+        reasons = " ".join(t for t in (tmdb_text, _tvmaze_text(sid, why, backup)) if t)
+        special_ep = ep["seasonNumber"] == 0
         titles, why_not_used = _site_titles(sid, why, result, backup) if placeholder else ([], "")
-        untitled = placeholder and not titles and _untitled_everywhere(
-            sid, why, result, backup, special=ep["seasonNumber"] == 0)
-        # A normal placeholder leads with the plain answer; every row keeps why each site didn't fill it.
-        lead = (UNTITLED_TEXT if untitled else NO_TITLE_TEXT) if placeholder and not titles else ""
-        explanation = " ".join(t for t in (lead, reasons) if t)
+        untitled = placeholder and not titles and _untitled_everywhere(sid, why, result, backup, special=special_ep)
+        # A normal placeholder leads with the plain answer; every row keeps why each site didn't fill it, unless
+        # the lead already says it (the site lists nothing on that date or in that season).
+        lead, row_pages = "", []
+        if placeholder and not titles:
+            if untitled:
+                lead = _untitled_text(sid, why, result, backup, ep, special=special_ep)
+            else:
+                lead, said_why = _placeholder_lead(ep, sid, why, result, backup, pages)
+                if said_why:  # keep only the reasons of sites that weren't checked (not on TMDB, TVmaze down)
+                    tvmaze_checked = backup is not None and backup.state == "checked"
+                    reasons = " ".join(t for t in (explain(why, seasons) if result is None else "",
+                                                   "" if tvmaze_checked else _tvmaze_text(sid, why, backup)) if t)
+                row_pages = [p for p in pages.values() if p["label"] in lead]
+        hint = KNOW_IT if placeholder and not titles and not untitled else ""
+        explanation = " ".join(t for t in (lead, reasons, hint) if t)
         row = {
             "episode": f"S{ep['seasonNumber']:02d}E{ep['episodeNumber']:02d}",
             "sonarr_title": ep.get("title") or "",
@@ -373,6 +525,8 @@ def show_report(title: str, tvdb_id: int, episodes: list[dict], result: MatchRes
                 row["what_to_do"] = WHAT_TO_DO
             elif untitled:
                 row["untitled_everywhere"] = True
+            if row_pages:
+                row["site_pages"] = row_pages
         not_filled.append(row)
         if kind == "season_untrusted":
             held.setdefault(ep["seasonNumber"], []).append({"episode": row["episode"], "missing": missing})

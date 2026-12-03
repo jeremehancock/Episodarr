@@ -114,6 +114,16 @@ def _missing(row: dict) -> str:
     return escape("The " + text)
 
 
+def _explanation(row: dict) -> str:
+    """A normal row's text, with the show pages it names ("TMDB show 299939") linked."""
+    text = escape(row.get("explanation", ""))
+    for page in row.get("site_pages") or []:
+        label = escape(page.get("label", ""))
+        if label and page.get("url"):
+            text = text.replace(label, f"<a href='{escape(page['url'])}'>{label}</a>", 1)
+    return text
+
+
 def _site_titles(row: dict) -> str:
     """The titles TMDB and TVmaze list for a worth-a-look episode, each with its site and date (and TVmaze link)."""
     items = []
@@ -195,6 +205,20 @@ def _worth(reports: list[dict], tvmaze_on: bool = False, search: Search | None =
     return "".join(out)
 
 
+SHORT = 24  # a cell this short stays on one line, so "Episode 10" never breaks; longer text wraps as usual
+
+
+def _cell(html: str, plain: str) -> str:
+    """A table cell for a title or "Missing on TheTVDB": short text stays on one line (long explanation columns
+    otherwise squeeze it to "Episode / 10"), long text still wraps, so a phone never scrolls sideways for it."""
+    return f"<td class='nw'>{html}</td>" if len(plain) <= SHORT else f"<td>{html}</td>"
+
+
+def _missing_cell(row: dict) -> str:
+    html = _missing(row)
+    return _cell(html, html)  # only fixed words, nothing escaped changes its length much
+
+
 def _worth_rows(r: dict) -> list[dict]:
     return [x for x in r.get("not_filled", []) if x["group"] == WORTH_A_LOOK]
 
@@ -205,8 +229,8 @@ def _worth_table(rows: list[dict], tvmaze_on: bool, search: Search | None = None
     for x in rows:
         why = x.get("why_not_used") or x.get("explanation", "")  # older saved rows have only the explanation
         todo = x.get("what_to_do") or x.get("fix", "")
-        out.append(f"<tr{_hit(bool(search) and search.row(x))}><td class='ep'>{x['episode']}</td><td>{_missing(x)}</td>"
-                   f"<td>{escape(x.get('plex_shows', ''))}</td><td>{_site_titles(x)}</td>"
+        out.append(f"<tr{_hit(bool(search) and search.row(x))}><td class='ep'>{x['episode']}</td>{_missing_cell(x)}"
+                   f"{_cell(escape(x.get('plex_shows', '')), x.get('plex_shows', ''))}<td>{_site_titles(x)}</td>"
                    f"<td>{escape(why)}</td><td>{escape(todo)}</td></tr>")
     out.append("</table>")
     return "".join(out)
@@ -244,14 +268,14 @@ def _show(r: dict, tvmaze_on: bool = False, search: Search | None = None) -> str
         out.append(f"<h3>{_tag(NORMAL)} Left as they were</h3>"
                    "<p class='muted'>TheTVDB is missing something for these, "
                    f"and {'neither TMDB nor TVmaze' if tvmaze_on else 'TMDB'} could safely fill it. "
-                   "Where the title is a placeholder like \"Episode 3\", no site Episodarr checked has a title for "
-                   "it, so there's nothing to look at. Nothing needs doing.</p>"
+                   "Where the title is a placeholder like \"Episode 3\", each row says what the sites Episodarr "
+                   "checked list for it. When every site lists it without a title, nothing needs doing.</p>"
                    "<table><tr><th>Episode</th><th>Title</th><th>Missing on TheTVDB</th>"
                    f"<th>{_why_head(tvmaze_on)}</th></tr>")
         for x in normal:
             out.append(f"<tr{_hit(bool(search) and search.row(x))}><td class='ep'>{x['episode']}</td>"
-                       f"<td>{escape(x['sonarr_title'])}</td>"
-                       f"<td>{_missing(x)}</td><td>{escape(x['explanation'])}</td></tr>")
+                       f"{_cell(escape(x['sonarr_title']), x['sonarr_title'])}"
+                       f"{_missing_cell(x)}<td>{_explanation(x)}</td></tr>")
         out.append("</table>")
     if r.get("fills"):
         sources = " and TVmaze" if any(f.get("source") == "tvmaze" for f in r["fills"]) else ""
@@ -280,7 +304,9 @@ HOW_TO_READ = (
     "Episodarr can't see titles you set in Plex yourself, so an episode you've already fixed in Plex stays listed."
     "</li>"
     "<li><strong>Normal</strong>: Episodarr played safe. A missing summary or picture, a season TMDB wasn't used for, "
-    "specials (never filled), or a placeholder title no site Episodarr checked has a real title for.</li>"
+    "specials (never filled), or a placeholder title Episodarr found no usable title for. Each row says what the "
+    "sites listed: when every site lists the episode without a title, nothing needs doing; when a site lists nothing "
+    "for it, the title may still exist somewhere Episodarr can't see.</li>"
     "<li><strong>Complete</strong>: TheTVDB had everything these shows' episodes need, so there was nothing to fill."
     "</li></ul>"
     "{tvmaze}"

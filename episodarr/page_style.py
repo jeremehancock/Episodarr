@@ -17,7 +17,7 @@ details{border:1px solid var(--line);border-radius:.4rem;padding:.5rem .75rem;ma
 summary{cursor:pointer;font-weight:600}
 table{border-collapse:collapse;width:100%;margin:.5rem 0}
 td,th{border-bottom:1px solid var(--line);padding:.3rem .5rem;text-align:left;vertical-align:top}
-th{background:var(--soft)}td.ep{white-space:nowrap;font-variant-numeric:tabular-nums}
+th{background:var(--soft)}td.ep{white-space:nowrap;font-variant-numeric:tabular-nums}@media (min-width:48rem){td.nw{white-space:nowrap}}
 .muted{opacity:.75}
 .search{display:flex;gap:.5rem;margin:.75rem 0}.search input{flex:1;max-width:28rem;font:inherit;padding:.3rem .5rem}
 .search button{font:inherit;padding:.3rem .8rem}.found{font-weight:600}
