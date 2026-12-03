@@ -234,7 +234,7 @@ a look", or "1 problem needs your attention." Below it, everything is in one of 
 |---|---|---|
 | **Problem** | Episodarr couldn't do its job for a show: TMDB couldn't be reached or refused the key, or TVmaze couldn't be reached. Plex got Sonarr's data (or was asked to try again later, never because of TVmaze). | Check `/health` and `TMDB_API_KEY`. It clears by itself the next time the show is checked successfully. |
 | **Worth a look** | An episode with a file that Episodarr sends Plex with a placeholder title, like "Episode 7" or "TBA", where TMDB or TVmaze lists a real title for it on its air date that Episodarr didn't use, because a safety check held it back. The row shows that title (with a link for TVmaze), why it wasn't used, and what's missing. Nothing is broken. | If the title looks right, set it in Plex yourself (Plex keeps a title you set), or add it on TheTVDB, where Sonarr gets it, so the next refresh shows it for everyone. Episodarr can't see titles set in Plex, so an episode you fixed there stays listed; that's expected. |
-| **Normal** | Episodarr played safe: a summary or picture it couldn't be sure of, a season TMDB wasn't used for, or specials (never filled). Also a placeholder title that no site Episodarr checked has a real title for. Where every site has "Episode N" too, the row says the show most likely doesn't name its episodes (many British dramas and streaming series). | Nothing. A wrong title is worse than a missing one. |
+| **Normal** | Episodarr played safe: a summary or picture it couldn't be sure of, a season TMDB wasn't used for, or specials (never filled). Also a placeholder title Episodarr found no usable title for; the row says what each site listed. Where the sites confirm it has no title there either, the row says the show most likely doesn't name its episodes (many British dramas and streaming series), and what each site listed. Where a site lists nothing on the episode's date, or nothing in its whole season under the show Sonarr links to (linked in the row), the title may still exist elsewhere: some sites list each season of an anthology as a separate show. A special the site lists that same day is named in the row but never used as the episode's title. | Usually nothing: a wrong title is worse than a missing one. If you know the missing title, set it in Plex yourself or add it on TheTVDB. |
 
 Each show with something missing on TheTVDB has its own line, for example "Sister Wives (212 episodes, 150 complete
 from TheTVDB, 48 gaps filled from TMDB, 3 gaps filled from TVmaze, 9 left as they were, 2 worth a look)". Opening a
@@ -339,6 +339,9 @@ Measured on a library of 420 shows, 1,430 seasons and 19,000 episodes (Plex on t
 - Where Episodarr has no picture for an episode, Plex may use one from Plex Series, which picks it by TMDB's
   numbering. On a show numbered differently, that picture could belong to another episode. Titles, summaries and
   which file plays are never affected.
+- Episodarr looks only at the TMDB and TVmaze shows Sonarr links to. Where a site lists each season of an anthology
+  as a separate show (Sonarr has one show with several seasons), only the season that show holds can be filled from
+  that site. The report says when a site lists nothing for a season and links the show it checked.
 - Plex's custom provider support is new and may change.
 
 ## License

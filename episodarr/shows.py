@@ -32,6 +32,7 @@ class Show:
     result: MatchResult = field(default_factory=MatchResult)
     tmdb_show: dict | None = None
     tmdb_seasons: dict = field(default_factory=dict)
+    tmdb_id: int | None = None  # the TMDB show Episodarr used (Sonarr's, or found by TheTVDB id), for the report
     backup: Backup = field(default_factory=Backup)  # what TVmaze filled after TMDB
 
     @property
@@ -88,10 +89,13 @@ class ShowBuilder:
         title = series.get("title") or ""
         why, failed = self._tmdb_pass(show)  # may raise Unavailable
         self._tvmaze_pass(show)
+        site_ids = {"tmdb": show.tmdb_id, "tvmaze": show.series.get("tvMazeId")}
         if show.tmdb_seasons:
-            self._reports.save(show_report(title, show.tvdb_id, episodes, show.result, backup=show.backup))
+            self._reports.save(show_report(title, show.tvdb_id, episodes, show.result, backup=show.backup,
+                                           site_ids=site_ids))
         elif why:
-            self._reports.save(show_report(title, show.tvdb_id, episodes, None, why, backup=show.backup))
+            self._reports.save(show_report(title, show.tvdb_id, episodes, None, why, backup=show.backup,
+                                           site_ids=site_ids))
         if show.backup.state == "unreachable" and not failed:  # a TMDB problem already explains this refresh
             self._reports.problem(title, show.tvdb_id, TVMAZE_PROBLEM)
         return show
@@ -106,6 +110,7 @@ class ShowBuilder:
         tmdb_id, failed = None, False
         try:
             tmdb_id = series.get("tmdbId") or self._tmdb.find_by_tvdb(series["tvdbId"])
+            show.tmdb_id = tmdb_id
             if tmdb_id:
                 show.tmdb_show = self._tmdb.show(tmdb_id)
                 if need != "no" and show.tmdb_show:
