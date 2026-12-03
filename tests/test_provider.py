@@ -175,6 +175,19 @@ def test_works_without_tmdb():
     assert eps and all(ep["title"] for ep in eps)
 
 
+def test_report_search_through_the_web_page(env):
+    env.get("/library/metadata/tvdb-278518?includeChildren=1")  # Last Week Tonight
+    env.get("/library/metadata/tvdb-74608?includeChildren=1")  # Top Gear
+    page = env.get("/report?q=top+gear").get_data(as_text=True)
+    assert "1 show matches \u201ctop gear\u201d." in page and "<details open><summary>Top Gear" in page
+    listed = page.split("</div>", 1)[1].split("How to read this")[0]
+    assert "Last Week Tonight" not in listed
+    assert "Nothing in the report matches" in env.get("/report?q=xyz").get_data(as_text=True)
+    assert "<script" not in page
+    whole = env.get("/report").get_data(as_text=True)
+    assert "Last Week Tonight" in whole and "class='found'" not in whole
+
+
 def test_report_page_after_a_refresh(env):
     env.get("/library/metadata/tvdb-278518?includeChildren=1")
     assert "Last Week Tonight" in env.get("/report").get_data(as_text=True)

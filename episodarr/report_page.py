@@ -3,15 +3,91 @@
 TheTVDB first (how much Plex got complete from it), then the answer to "does anything
 need my attention?", then problems, episodes worth a look, every show with gaps (normal
 items and fills folded away), and the shows complete from TheTVDB folded together.
-No scripts (folding uses <details>), light and dark, and never a key.
+No scripts (folding uses <details>; the search is a plain form that reloads the page with ?q=),
+light and dark, and never a key.
 """
 from __future__ import annotations
 
+import re
 import time
+import unicodedata
 from html import escape
 
 from .page_style import ICON_LINK, STYLE
 from .report import NORMAL, PROBLEM, WORTH_A_LOOK, has_tvdb_counts, listed_seasons, nice_date, overview
+
+
+SET_IN_PLEX = ("Episodarr can't see titles you set in Plex yourself. If you've already set one, Plex keeps it "
+               "and there's nothing more to do; the episode stays listed here because Episodarr's sources still have "
+               "no title it could use.")
+
+MAX_SEARCH = 100
+_EPISODE_CODE = re.compile(r"^s(\d{1,4})e(\d{1,4})$")
+
+
+def searchable(text: str) -> str:
+    """Lower case, no accents, apostrophes dropped and other punctuation as spaces: "Grey's Anatomy" -> "greys anatomy"."""
+    text = unicodedata.normalize("NFKD", text or "")
+    text = "".join(c for c in text if not unicodedata.combining(c)).lower()
+    text = re.sub(r"['\u2019`]", "", text)
+    return " ".join(re.sub(r"[^0-9a-z]+", " ", text).split())
+
+
+class Search:
+    """What was searched for, and whether a show, an episode row or a season matches it."""
+
+    def __init__(self, query: str):
+        self.text = query.strip()[:MAX_SEARCH]
+        self.words = searchable(self.text)
+        code = _EPISODE_CODE.match(self.words.replace(" ", ""))
+        self.code = f"S{int(code.group(1)):02d}E{int(code.group(2)):02d}" if code else None
+
+    def _in(self, *texts) -> bool:
+        return bool(self.words) and any(self.words in searchable(t) for t in texts if t)
+
+    def name(self, r: dict) -> bool:
+        return self._in(r.get("show"))
+
+    def row(self, x: dict) -> bool:
+        """A left-alone row: its episode number or any title it shows."""
+        if self.code and x.get("episode") == self.code:
+            return True
+        return self._in(x.get("episode"), x.get("sonarr_title"), x.get("plex_shows"),
+                        *(t.get("title") for t in x.get("site_titles") or []))
+
+    def fill(self, f: dict) -> bool:
+        if self.code and f.get("episode") == self.code:
+            return True
+        return self._in(f.get("episode"), f.get("new_title"), f.get("sonarr_title"))
+
+    def season(self, season: dict) -> bool:
+        return bool(self.code) and any(h.get("episode") == self.code for h in season.get("held_back") or [])
+
+    def episodes(self, r: dict) -> bool:
+        return (any(self.row(x) for x in r.get("not_filled") or []) or any(self.fill(f) for f in r.get("fills") or [])
+                or any(self.season(s) for s in listed_seasons(r)))
+
+    def matches(self, r: dict) -> bool:
+        return self.name(r) or (not _complete(r) and self.episodes(r))
+
+
+def _hit(found: bool) -> str:
+    return " class='hit'" if found else ""
+
+
+def _search_box(search: Search | None, found: int) -> str:
+    value = escape(search.text) if search else ""
+    form = ("<form class='search' method='get' action='report' role='search'>"
+            f"<input type='search' name='q' value='{value}' maxlength='{MAX_SEARCH}' aria-label='Search the report' "
+            "placeholder='Show, episode (S22E03) or title'> <button type='submit'>Search</button></form>")
+    if not search:
+        return form
+    shown = f"\u201c{escape(search.text)}\u201d"
+    if found:
+        line = f"{_plural(found, 'show')} {'matches' if found == 1 else 'match'} {shown}."
+    else:
+        line = f"Nothing in the report matches {shown}. The report only covers shows Plex has refreshed."
+    return f"{form}<p class='found'>{line} <a href='report'>Show everything</a></p>"
 
 
 _CLASS = {NORMAL: "normal", WORTH_A_LOOK: "look", PROBLEM: "problem"}
@@ -102,19 +178,20 @@ def _why_head(tvmaze_on: bool) -> str:
     return "Why TMDB and TVmaze didn't fill it" if tvmaze_on else "Why TMDB didn't fill it"
 
 
-def _worth(reports: list[dict], tvmaze_on: bool = False) -> str:
+def _worth(reports: list[dict], tvmaze_on: bool = False, search: Search | None = None) -> str:
     shows = [r for r in reports if (r.get("counts") or {}).get("worth_a_look")]
     if not shows:
         return ""
     out = [f"<h2>{_tag(WORTH_A_LOOK)} Worth a look</h2>",
-           "<p>Nothing is broken here. Plex shows a placeholder title for these episodes (like \"Episode 7\" or "
-           "\"TBA\"), because TheTVDB has none. But " + ("TMDB or TVmaze" if tvmaze_on else "TMDB") + " lists a real "
-           "title on the episode's air date that Episodarr didn't use, because a safety check held it back. Each row "
-           "shows that title, why it wasn't used and what you can do, so you can decide whether it's right.</p>"]
+           "<p>Nothing is broken here. Episodarr sends Plex a placeholder title for these episodes (like "
+           "\"Episode 7\" or \"TBA\"), because TheTVDB has none. But " + ("TMDB or TVmaze" if tvmaze_on else "TMDB")
+           + " lists a real title on the episode's air date that Episodarr didn't use, because a safety check held it "
+           "back. Each row shows that title, why it wasn't used and what you can do, so you can decide whether it's "
+           "right.</p><p>" + SET_IN_PLEX + "</p>"]
     for r in shows:
         rows = _worth_rows(r)
-        out.append(f"<details><summary>{escape(r['show'])}: {_plural(len(rows), 'episode')}</summary>"
-                   f"{_worth_table(rows, tvmaze_on)}</details>")
+        out.append(f"<details{' open' if search else ''}><summary>{escape(r['show'])}: "
+                   f"{_plural(len(rows), 'episode')}</summary>{_worth_table(rows, tvmaze_on, search)}</details>")
     return "".join(out)
 
 
@@ -122,43 +199,45 @@ def _worth_rows(r: dict) -> list[dict]:
     return [x for x in r.get("not_filled", []) if x["group"] == WORTH_A_LOOK]
 
 
-def _worth_table(rows: list[dict], tvmaze_on: bool) -> str:
-    out = ["<table><tr><th>Episode</th><th>Missing on TheTVDB</th><th>Plex shows</th><th>The sites list</th>"
+def _worth_table(rows: list[dict], tvmaze_on: bool, search: Search | None = None) -> str:
+    out = ["<table><tr><th>Episode</th><th>Missing on TheTVDB</th><th>Episodarr sends</th><th>The sites list</th>"
            "<th>Why Episodarr didn't use it</th><th>What you can do</th></tr>"]
     for x in rows:
         why = x.get("why_not_used") or x.get("explanation", "")  # older saved rows have only the explanation
         todo = x.get("what_to_do") or x.get("fix", "")
-        out.append(f"<tr><td class='ep'>{x['episode']}</td><td>{_missing(x)}</td>"
+        out.append(f"<tr{_hit(bool(search) and search.row(x))}><td class='ep'>{x['episode']}</td><td>{_missing(x)}</td>"
                    f"<td>{escape(x.get('plex_shows', ''))}</td><td>{_site_titles(x)}</td>"
                    f"<td>{escape(why)}</td><td>{escape(todo)}</td></tr>")
     out.append("</table>")
     return "".join(out)
 
 
-def _fill_row(f: dict) -> str:
+def _fill_row(f: dict, search: Search | None = None) -> str:
     title = f["new_title"] or f["sonarr_title"]
     source = "TVmaze" if f.get("source") == "tvmaze" else "TMDB"
     link = (f" <a href='{escape(f['tvmaze_url'])}'>TVmaze page</a>"
             if f.get("source") == "tvmaze" and f.get("tvmaze_url") else "")
-    return (f"<tr><td class='ep'>{f['episode']}</td><td>{source}</td><td>{escape(title)}: "
+    return (f"<tr{_hit(bool(search) and search.fill(f))}><td class='ep'>{f['episode']}</td><td>{source}</td><td>{escape(title)}: "
             f"{escape(f.get('explanation', ''))}{link}</td><td>{escape(f.get('season_explanation', ''))}</td></tr>")
 
 
-def _show(r: dict, tvmaze_on: bool = False) -> str:
+def _show(r: dict, tvmaze_on: bool = False, search: Search | None = None) -> str:
+    """One show's entry. In a search it is opened, and the rows that matched are highlighted."""
     flag = f" {_tag(PROBLEM)}" if r.get("problem") else ""
-    out = [f"<details><summary>{escape(r['show'])}{flag} <span class='muted'>({escape(_show_line(r))})</span></summary>",
+    out = [f"<details{' open' if search else ''}><summary>{escape(r['show'])}{flag} <span class='muted'>({escape(_show_line(r))})</span></summary>",
            f"<p class='muted'>Last checked {_when(r.get('updated'))}.</p>"]
     worth = _worth_rows(r)
     if worth:  # listed here too, so a show's entry holds everything it left (the top section is the quick list)
         out.append(f"<h3>{_tag(WORTH_A_LOOK)} Worth a look</h3>"
-                   "<p class='muted'>Plex shows a placeholder title for these, but a site lists a real title Episodarr "
-                   "didn't use. They're also in the Worth a look list at the top of the page.</p>"
-                   + _worth_table(worth, tvmaze_on))
+                   "<p class='muted'>Episodarr sends a placeholder title for these, but a site lists a real title "
+                   "Episodarr didn't use. They're also in the Worth a look list at the top of the page. "
+                   + SET_IN_PLEX + "</p>"
+                   + _worth_table(worth, tvmaze_on, search))
     seasons = listed_seasons(r)
     if seasons:
         out.append(f"<h3>{_tag(NORMAL)} Seasons where TMDB wasn't used</h3><ul>")
         for s in seasons:
-            out.append(f"<li>{escape(s['explanation'])}</li>")
+            out.append(f"<li{_hit(bool(search) and search.season(s))}>{escape(s['explanation'])}</li>")
         out.append("</ul>")
     normal = [x for x in r.get("not_filled", []) if x["group"] == NORMAL]
     if normal:
@@ -170,14 +249,16 @@ def _show(r: dict, tvmaze_on: bool = False) -> str:
                    "<table><tr><th>Episode</th><th>Title</th><th>Missing on TheTVDB</th>"
                    f"<th>{_why_head(tvmaze_on)}</th></tr>")
         for x in normal:
-            out.append(f"<tr><td class='ep'>{x['episode']}</td><td>{escape(x['sonarr_title'])}</td>"
+            out.append(f"<tr{_hit(bool(search) and search.row(x))}><td class='ep'>{x['episode']}</td>"
+                       f"<td>{escape(x['sonarr_title'])}</td>"
                        f"<td>{_missing(x)}</td><td>{escape(x['explanation'])}</td></tr>")
         out.append("</table>")
     if r.get("fills"):
         sources = " and TVmaze" if any(f.get("source") == "tvmaze" for f in r["fills"]) else ""
-        out.append(f"<details><summary>Filled from TMDB{sources} ({len(r['fills'])})</summary>"
+        opened = " open" if search and any(search.fill(f) for f in r["fills"]) else ""
+        out.append(f"<details{opened}><summary>Filled from TMDB{sources} ({len(r['fills'])})</summary>"
                    "<table><tr><th>Episode</th><th>From</th><th>What it got</th><th>Season check</th></tr>")
-        out.extend(_fill_row(f) for f in r["fills"])
+        out.extend(_fill_row(f, search) for f in r["fills"])
         out.append("</table></details>")
     out.append("</details>")
     return "".join(out)
@@ -194,8 +275,10 @@ HOW_TO_READ = (
     "\"Episode 7\".</p>"
     "<ul><li><strong>Problem</strong>: Episodarr couldn't reach TMDB{or_tvmaze} (or TMDB refused its key), so it "
     "couldn't do its whole job for that show.</li>"
-    "<li><strong>Worth a look</strong>: an episode Plex shows with a placeholder title, where TMDB{or_tvmaze} lists a "
-    "real title for it that Episodarr didn't use. Not an error: you can decide whether the title is right.</li>"
+    "<li><strong>Worth a look</strong>: an episode Episodarr sends with a placeholder title, where TMDB{or_tvmaze} "
+    "lists a real title for it that Episodarr didn't use. Not an error: you can decide whether the title is right. "
+    "Episodarr can't see titles you set in Plex yourself, so an episode you've already fixed in Plex stays listed."
+    "</li>"
     "<li><strong>Normal</strong>: Episodarr played safe. A missing summary or picture, a season TMDB wasn't used for, "
     "specials (never filled), or a placeholder title no site Episodarr checked has a real title for.</li>"
     "<li><strong>Complete</strong>: TheTVDB had everything these shows' episodes need, so there was nothing to fill."
@@ -213,7 +296,8 @@ TVMAZE_NOTE = (
 )
 
 
-def render(reports: list[dict], tmdb_on: bool = True, tvmaze_on: bool = False) -> str:
+def render(reports: list[dict], tmdb_on: bool = True, tvmaze_on: bool = False, query: str | None = None) -> str:
+    """The page. With a search (query), the summary stays the whole report's and only matching shows are listed."""
     top = overview(reports, tmdb_on, tvmaze_on)
     lines = "".join(f"<p>{escape(line)}</p>" for line in top["lines"])
     cover = (f"<p class='muted'>Covers {_plural(len(reports), 'show')} Plex has refreshed. Last checked "
@@ -221,20 +305,24 @@ def render(reports: list[dict], tmdb_on: bool = True, tvmaze_on: bool = False) -
     tvdb = f"<p>{escape(top['tvdb'])}</p>" if top.get("tvdb") else ""
     summary = (f"<div class='box {_CLASS[top['status']]}'>{tvdb}<p class='headline'>{escape(top['headline'])}</p>"
                f"{lines}{cover}</div>")
-    with_gaps = [r for r in reports if not _complete(r)]
-    complete = [r for r in reports if _complete(r)]
-    shows = ("<h2>Shows with gaps on TheTVDB</h2>" + "".join(_show(r, tvmaze_on) for r in with_gaps)
+    search = Search(query) if query and query.strip() else None
+    listed = [r for r in reports if search.matches(r)] if search else reports
+    with_gaps = [r for r in listed if not _complete(r)]
+    complete = [r for r in listed if _complete(r)]
+    shows = ("<h2>Shows with gaps on TheTVDB</h2>" + "".join(_show(r, tvmaze_on, search) for r in with_gaps)
              if with_gaps else "")
     if complete:
         not_needed = "neither TMDB nor TVmaze was" if tvmaze_on else "TMDB wasn't"
         items = "".join(f"<li>{escape(r['show'])}: {_plural(r['counts']['episodes'], 'episode')}</li>" for r in complete)
-        shows += (f"<h2><span class='tag normal'>Complete</span> Complete from TheTVDB</h2><details><summary>Complete from TheTVDB "
+        shows += (f"<h2><span class='tag normal'>Complete</span> Complete from TheTVDB</h2><details{' open' if search else ''}><summary>Complete from TheTVDB "
                   f"({_plural(len(complete), 'show')})</summary><p class='muted'>Everything these shows' episodes need "
                   f"came from TheTVDB, so {not_needed} needed.</p><ul>{items}</ul></details>")
+    found = _search_box(search, len(listed)) if reports else ""
     return ("<!doctype html><html lang='en'><head><meta charset='utf-8'>"
             "<meta name='viewport' content='width=device-width,initial-scale=1'>"
             f"{ICON_LINK}"
             f"<title>Episodarr episode data report</title><style>{STYLE}</style></head><body>"
-            f"<h1>Episodarr episode data report</h1>{summary}{_problems(reports)}{_worth(reports, tvmaze_on)}{shows}"
+            f"<h1>Episodarr episode data report</h1>{found}{summary}{_problems(listed)}{_worth(listed, tvmaze_on, search)}"
+            f"{shows}"
             f"{HOW_TO_READ.replace('{tvmaze}', TVMAZE_NOTE if tvmaze_on else '').replace('{or_tvmaze}', ' or TVmaze' if tvmaze_on else '')}"
             "</body></html>")

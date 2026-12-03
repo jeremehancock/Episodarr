@@ -554,9 +554,135 @@ def test_an_old_saved_worth_a_look_row_still_renders():
     assert "refresh the show to see it" in page
 
 
+def test_report_never_claims_what_plex_shows():
+    # Episodarr can't see Plex, and a title set by hand in Plex wins, so the report says what Episodarr sends.
+    from episodarr.report_page import render
+    report = _tba_report("Hidden Truths")
+    assert "Plex keeps a title you set" in report["not_filled"][0]["what_to_do"]
+    top = overview([report])
+    assert top["headline"] == ("Nothing is broken. 1 episode is worth a look: Episodarr sends Plex a placeholder "
+                               "title for it, but a site lists a real one.")
+    page = render([report], True, True)
+    assert "<th>Episodarr sends</th>" in page and "<td>TBA</td>" in page
+    assert "Episodarr can't see titles you set in Plex yourself" in page
+    for wrong in ("Plex shows", "Plex will still show", "Plex will show"):
+        assert wrong not in page and wrong not in top["headline"]
+    normal = _tba_report()
+    assert "so Episodarr sends TheTVDB's placeholder" in normal["not_filled"][0]["explanation"]
+    assert "Plex shows" not in render([normal], True, True)
+
+
+def test_the_wording_change_moves_nothing():
+    # Same groups and counts as before the wording change (Temptation Island-style rows).
+    worth, normal = _tba_report("Hidden Truths"), _tba_report()
+    assert worth["counts"]["worth_a_look"] == 1 and worth["not_filled"][0]["plex_shows"] == "TBA"
+    assert normal["counts"]["worth_a_look"] == 0 and normal["counts"]["normal"] == 1
+
+
 def _entry_with(show, rows):
     worth = sum(r["group"] == "worth a look" for r in rows)
     return {"show": show, "tvdb_id": 1, "fills": [], "not_filled": rows, "refused_seasons": [],
             "counts": {"episodes": len(rows), "complete": 0, "gaps": len(rows), "filled": 0, "filled_tmdb": 0,
                        "filled_tvmaze": 0, "not_filled": len(rows), "refused_seasons": 0,
                        "worth_a_look": worth, "normal": len(rows) - worth}}
+
+
+# ------------------------------------------------------------ searching the report
+
+def _search_reports():
+    from test_airdate import s_ep
+    peugeot = {"episode": "S22E05", "group": "worth a look", "missing": ["title"], "plex_shows": "Episode 5",
+               "sonarr_title": "Episode 5", "explanation": "x", "why_not_used": "held back",
+               "site_titles": [{"source": "tvmaze", "title": "History of Peugeot", "date": "2015-02-22"}]}
+    other = dict(peugeot, episode="S22E06", plex_shows="Episode 6", sonarr_title="Episode 6",
+                 site_titles=[{"source": "tvmaze", "title": "Something Else", "date": "2015-03-01"}])
+    top_gear = _entry_with("Top Gear", [peugeot, other])
+    catch = _entry_with("Deadliest Catch", [{"episode": "S10E11", "group": "normal", "missing": ["summary"],
+                                             "sonarr_title": "Bitter End", "explanation": "x"}])
+    catch["fills"] = [{"episode": "S10E12", "source": "tmdb", "new_title": "Cold Front", "sonarr_title": "Episode 12",
+                       "explanation": "same day"}]
+    greys = _entry_with("Grey's Anatomy", [{"episode": "S01E01", "group": "normal", "missing": ["picture"],
+                                            "sonarr_title": "A Hard Day's Night", "explanation": "x"}])
+    eps = _with_files([s_ep(1, n, f"2020-01-{n:02d}", f"T{n}", "Text", True) for n in range(1, 4)])
+    complete = show_report("Last Week Tonight with John Oliver", 9, eps)
+    amelie = _entry_with("Amélie's Café", [{"episode": "S01E02", "group": "normal", "missing": ["picture"],
+                                           "sonarr_title": "Crème Brûlée", "explanation": "x"}])
+    return [top_gear, catch, greys, complete, amelie]
+
+
+def _page(query):
+    from episodarr.report_page import render
+    return render(_search_reports(), True, True, query)
+
+
+def _listed(page):
+    return [name for name in ("Top Gear", "Deadliest Catch", "Grey&#x27;s Anatomy", "Last Week Tonight", "Amélie")
+            if f"{name}" in page.split("<h2>How to read this</h2>")[0].split("</form>")[-1].split("</div>", 1)[-1]]
+
+
+def test_search_by_show_name_opens_it():
+    page = _page("top gear")
+    assert _listed(page) == ["Top Gear"] and "1 show matches “top gear”." in page
+    assert "<details open><summary>Top Gear" in page and "<a href='report'>Show everything</a>" in page
+
+
+def test_search_by_episode_number_in_any_spelling():
+    for query in ("S10E11", "s10e11", "s10 e11"):
+        page = _page(query)
+        assert _listed(page) == ["Deadliest Catch"], query
+        assert "<tr class='hit'><td class='ep'>S10E11</td>" in page
+    page = _page("s22e5")  # short form finds S22E05
+    assert _listed(page) == ["Top Gear"] and "<tr class='hit'><td class='ep'>S22E05</td>" in page
+    assert "<tr><td class='ep'>S22E06</td>" in page  # the show's other rows stay, not highlighted
+
+
+def test_search_by_a_sites_title_or_a_filled_title():
+    page = _page("peugeot")
+    assert _listed(page) == ["Top Gear"] and "<tr class='hit'><td class='ep'>S22E05</td>" in page
+    page = _page("cold front")
+    assert _listed(page) == ["Deadliest Catch"]
+    assert "<details open><summary>Filled from TMDB" in page and "<tr class='hit'><td class='ep'>S10E12</td>" in page
+
+
+def test_search_ignores_capitals_accents_and_punctuation():
+    assert _listed(_page("GREYS anatomy")) == ["Grey&#x27;s Anatomy"]
+    assert _listed(_page("grey's")) == ["Grey&#x27;s Anatomy"]
+    assert _listed(_page("hard days night")) == ["Grey&#x27;s Anatomy"]
+    assert _listed(_page("amelie")) == ["Amélie"] and _listed(_page("creme brulee")) == ["Amélie"]
+
+
+def test_search_finds_a_show_complete_from_thetvdb_by_name():
+    page = _page("last week tonight")
+    assert _listed(page) == ["Last Week Tonight"] and "<details open><summary>Complete from TheTVDB" in page
+    assert _listed(_page("T2")) == []  # complete shows keep no episode rows, so only their name is searched
+
+
+def test_search_with_no_match_says_so():
+    page = _page("xyz")
+    assert _listed(page) == []
+    assert ("Nothing in the report matches “xyz”. The report only covers shows Plex has refreshed." in page)
+    assert "<a href='report'>Show everything</a>" in page
+    assert _listed(_page("!!!")) == []  # nothing searchable left
+
+
+def test_search_text_is_shown_as_text():
+    page = _page("<b>Temptation Island</b>'")
+    assert "<b>Temptation" not in page and "&lt;b&gt;Temptation Island&lt;/b&gt;" in page
+    assert "value='&lt;b&gt;Temptation Island&lt;/b&gt;&#x27;'" in page
+
+
+def test_search_keeps_the_whole_reports_summary():
+    from episodarr.report_page import render
+    whole = render(_search_reports(), True, True)
+    searched = _page("xyz")
+    box = lambda p: p[p.index("<div class='box"):p.index("</div>") + 6]  # noqa: E731
+    assert box(whole) == box(searched) and "worth a look" in box(whole)
+
+
+def test_no_search_lists_everything_closed():
+    from episodarr.report_page import render
+    for query in (None, "", "   "):
+        page = render(_search_reports(), True, True, query)
+        assert "class='hit'" not in page and "<details open>" not in page and "class='found'" not in page
+        assert _listed(page) == ["Top Gear", "Deadliest Catch", "Grey&#x27;s Anatomy", "Last Week Tonight", "Amélie"]
+        assert "<form class='search'" in page

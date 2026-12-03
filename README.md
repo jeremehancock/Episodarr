@@ -226,13 +226,14 @@ only a backup for episodes TheTVDB is missing a title, summary or picture for, a
 TMDB couldn't fill. The report reads the same way. The box at the top starts with TheTVDB, for example: "Plex got
 4,210 episodes across 86 shows. 4,150 came complete from TheTVDB (through Sonarr). 60 were missing something there:
 48 were filled from TMDB, 5 from TVmaze and 7 were left as they were."
+A search box at the top finds a show, an episode (`S22E03`) or a title ("peugeot" finds "History of Peugeot"), ignoring capitals, accents and punctuation; it opens the matching shows and highlights the matching rows, and a search can be bookmarked (`/report?q=top+gear`).
 Then it answers the question that matters: "Nothing needs your attention.", "Nothing is broken. 3 episodes are worth
 a look", or "1 problem needs your attention." Below it, everything is in one of three groups:
 
 | Group | What it means | What to do |
 |---|---|---|
 | **Problem** | Episodarr couldn't do its job for a show: TMDB couldn't be reached or refused the key, or TVmaze couldn't be reached. Plex got Sonarr's data (or was asked to try again later, never because of TVmaze). | Check `/health` and `TMDB_API_KEY`. It clears by itself the next time the show is checked successfully. |
-| **Worth a look** | An episode with a file that Plex shows with a placeholder title, like "Episode 7" or "TBA", where TMDB or TVmaze lists a real title for it on its air date that Episodarr didn't use, because a safety check held it back. The row shows that title (with a link for TVmaze), why it wasn't used, and what's missing. Nothing is broken. | If the title looks right, set it in Plex yourself (Plex keeps a title you set), or add it on TheTVDB, where Sonarr gets it, so the next refresh shows it for everyone. |
+| **Worth a look** | An episode with a file that Episodarr sends Plex with a placeholder title, like "Episode 7" or "TBA", where TMDB or TVmaze lists a real title for it on its air date that Episodarr didn't use, because a safety check held it back. The row shows that title (with a link for TVmaze), why it wasn't used, and what's missing. Nothing is broken. | If the title looks right, set it in Plex yourself (Plex keeps a title you set), or add it on TheTVDB, where Sonarr gets it, so the next refresh shows it for everyone. Episodarr can't see titles set in Plex, so an episode you fixed there stays listed; that's expected. |
 | **Normal** | Episodarr played safe: a summary or picture it couldn't be sure of, a season TMDB wasn't used for, or specials (never filled). Also a placeholder title that no site Episodarr checked has a real title for. Where every site has "Episode N" too, the row says the show most likely doesn't name its episodes (many British dramas and streaming series). | Nothing. A wrong title is worse than a missing one. |
 
 Each show with something missing on TheTVDB has its own line, for example "Sister Wives (212 episodes, 150 complete
@@ -256,7 +257,7 @@ The report covers the shows Plex has refreshed, with or without a TMDB key. A sh
 refreshes it, from Sonarr as it is at that moment, so after a new download a refresh of the show counts it straight
 away. It's saved in the data folder
 (`report.json`), so restarts and updates keep it, and shows you remove from Sonarr drop off. Shows last checked by
-0.3.0 aren't in the TheTVDB totals until Plex refreshes them again. `/report.json` is the same report as data.
+0.3.0 aren't in the TheTVDB totals until Plex refreshes them again. `/report.json` is the same report as data (its `plex_shows` field is the title Episodarr sends, not what Plex shows).
 
 ### The poster keeper
 
