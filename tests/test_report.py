@@ -807,8 +807,10 @@ def test_untitled_opening_says_what_each_site_did():
     # Downton Abbey: both sites' date matches are untitled.
     eps, result, backup = _untitled_show()
     row = show_report("Downton Abbey", 1, eps, result, backup=backup)["not_filled"][0]
-    assert row["explanation"].startswith("TMDB and TVmaze list this episode without a title, so the show most "
-                                         "likely doesn't name its episodes. Nothing needs doing.")
+    assert row["explanation"].startswith("TMDB and TVmaze list this episode without a title.")
+    # The verdict ends the row: what each site did and why it couldn't fill the gap come first.
+    assert row["explanation"].endswith("So the show most likely doesn't name its episodes. Nothing needs doing.")
+    assert row["explanation"].count("Nothing needs doing") == 1
 
 
 def test_untitled_opening_when_a_site_cant_line_up():
@@ -821,8 +823,8 @@ def test_untitled_opening_when_a_site_cant_line_up():
     assert row["untitled_everywhere"] and row["group"] == "normal"
     assert row["explanation"].startswith(
         "TMDB lists every episode on 21 December 2023 without a title. TVmaze has no title for any episode of the "
-        "show Sonarr links to, but its dates don't line up with Sonarr's, so it can't confirm this one. So the show "
-        "most likely doesn't name its episodes. Nothing needs doing.")
+        "show Sonarr links to, but its dates don't line up with Sonarr's, so it can't confirm this one.")
+    assert row["explanation"].endswith("So the show most likely doesn't name its episodes. Nothing needs doing.")
     assert "Every site" not in row["explanation"]
 
 
@@ -835,3 +837,18 @@ def test_short_titles_stay_on_one_line_long_ones_wrap():
     assert "<td class='nw'>Episode 10</td>" in page and "<td class='nw'>The title and picture</td>" in page
     assert f"<td>{long_title}</td>" in page and "<td>The summary and picture</td>" not in page
     assert "@media (min-width:48rem){td.nw{white-space:nowrap}}" in page  # computers only; phones need the room
+
+
+def test_left_as_they_were_intro_never_calls_the_gap_missing_by_mistake():
+    # The intro holds for any show: it says a placeholder may be a show that doesn't name its episodes, and with
+    # TVmaze off it says TMDB couldn't fill the gap (it once read "TMDB could safely fill it").
+    from episodarr.report_page import render
+    r = {"show": "X", "counts": {"episodes": 1, "complete": 0, "filled": 0, "not_filled": 1, "gaps": 1},
+         "not_filled": [{"episode": "S01E01", "sonarr_title": "Episode 1", "missing": ["title"], "group": "normal",
+                         "explanation": "e"}], "fills": []}
+    with_tvmaze, without = render([r], True, True), render([r], True, False)
+    assert "neither TMDB nor TVmaze could safely fill it in" in with_tvmaze
+    assert "TMDB couldn't safely fill it in" in without and "TMDB could safely" not in without
+    for page in (with_tvmaze, without):
+        assert "missing something" not in page.split("Left as they were")[1]
+        assert "some shows don't name their episodes" in page
