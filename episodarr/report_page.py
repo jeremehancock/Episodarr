@@ -205,6 +205,20 @@ def _worth(reports: list[dict], tvmaze_on: bool = False, search: Search | None =
     return "".join(out)
 
 
+SHORT = 24  # a cell this short stays on one line, so "Episode 10" never breaks; longer text wraps as usual
+
+
+def _cell(html: str, plain: str) -> str:
+    """A table cell for a title or "Missing on TheTVDB": short text stays on one line (long explanation columns
+    otherwise squeeze it to "Episode / 10"), long text still wraps, so a phone never scrolls sideways for it."""
+    return f"<td class='nw'>{html}</td>" if len(plain) <= SHORT else f"<td>{html}</td>"
+
+
+def _missing_cell(row: dict) -> str:
+    html = _missing(row)
+    return _cell(html, html)  # only fixed words, nothing escaped changes its length much
+
+
 def _worth_rows(r: dict) -> list[dict]:
     return [x for x in r.get("not_filled", []) if x["group"] == WORTH_A_LOOK]
 
@@ -215,8 +229,8 @@ def _worth_table(rows: list[dict], tvmaze_on: bool, search: Search | None = None
     for x in rows:
         why = x.get("why_not_used") or x.get("explanation", "")  # older saved rows have only the explanation
         todo = x.get("what_to_do") or x.get("fix", "")
-        out.append(f"<tr{_hit(bool(search) and search.row(x))}><td class='ep'>{x['episode']}</td><td>{_missing(x)}</td>"
-                   f"<td>{escape(x.get('plex_shows', ''))}</td><td>{_site_titles(x)}</td>"
+        out.append(f"<tr{_hit(bool(search) and search.row(x))}><td class='ep'>{x['episode']}</td>{_missing_cell(x)}"
+                   f"{_cell(escape(x.get('plex_shows', '')), x.get('plex_shows', ''))}<td>{_site_titles(x)}</td>"
                    f"<td>{escape(why)}</td><td>{escape(todo)}</td></tr>")
     out.append("</table>")
     return "".join(out)
@@ -260,8 +274,8 @@ def _show(r: dict, tvmaze_on: bool = False, search: Search | None = None) -> str
                    f"<th>{_why_head(tvmaze_on)}</th></tr>")
         for x in normal:
             out.append(f"<tr{_hit(bool(search) and search.row(x))}><td class='ep'>{x['episode']}</td>"
-                       f"<td>{escape(x['sonarr_title'])}</td>"
-                       f"<td>{_missing(x)}</td><td>{_explanation(x)}</td></tr>")
+                       f"{_cell(escape(x['sonarr_title']), x['sonarr_title'])}"
+                       f"{_missing_cell(x)}<td>{_explanation(x)}</td></tr>")
         out.append("</table>")
     if r.get("fills"):
         sources = " and TVmaze" if any(f.get("source") == "tvmaze" for f in r["fills"]) else ""

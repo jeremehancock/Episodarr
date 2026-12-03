@@ -566,7 +566,7 @@ def test_report_never_claims_what_plex_shows():
     assert top["headline"] == ("Nothing is broken. 1 episode is worth a look: Episodarr sends Plex a placeholder "
                                "title for it, but a site lists a real one.")
     page = render([report], True, True)
-    assert "<th>Episodarr sends</th>" in page and "<td>TBA</td>" in page
+    assert "<th>Episodarr sends</th>" in page and "<td class='nw'>TBA</td>" in page
     assert "Episodarr can't see titles you set in Plex yourself" in page
     for wrong in ("Plex shows", "Plex will still show", "Plex will show"):
         assert wrong not in page and wrong not in top["headline"]
@@ -824,3 +824,14 @@ def test_untitled_opening_when_a_site_cant_line_up():
         "show Sonarr links to, but its dates don't line up with Sonarr's, so it can't confirm this one. So the show "
         "most likely doesn't name its episodes. Nothing needs doing.")
     assert "Every site" not in row["explanation"]
+
+
+def test_short_titles_stay_on_one_line_long_ones_wrap():
+    from episodarr.report_page import render
+    long_title = "God of Forgiveness, God of Vengeance"
+    eps = _with_files([s_ep(1, 10, "2020-01-01", "Episode 10", "Summary"), s_ep(1, 11, "2020-01-08", long_title)])
+    report = show_report("Made Up", 1, eps, match(eps, tmdb(t_ep(1, 1, "2019-01-01"))))
+    page = render([report], True, False)
+    assert "<td class='nw'>Episode 10</td>" in page and "<td class='nw'>The title and picture</td>" in page
+    assert f"<td>{long_title}</td>" in page and "<td>The summary and picture</td>" not in page
+    assert "@media (min-width:48rem){td.nw{white-space:nowrap}}" in page  # computers only; phones need the room
