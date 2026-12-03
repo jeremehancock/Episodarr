@@ -343,7 +343,8 @@ def test_report_page_answers_first_and_groups_items(env):
     assert page.index("Nothing needs your attention.") < page.index("Shows with gaps on TheTVDB</h2>")
     assert "Worth a look</h2>" not in page  # TMDB lists no real title for any of them
     assert "Seasons where TMDB wasn't used" in page and "Season 3 kept Sonarr&#x27;s data." in page
-    assert "Missing on TheTVDB" in page and "Why TMDB didn't fill it" in page
+    assert "Empty on TheTVDB" in page and "Why TMDB didn't fill it" in page
+    assert "Missing on TheTVDB" not in page  # only the worth a look table says missing: a site has the title
     assert "episode data report" in page and "TMDB is only a backup" in page and "How to read this" in page
     assert "<script" not in page
 

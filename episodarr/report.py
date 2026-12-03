@@ -301,7 +301,9 @@ def _held_back_text(season: int, held: list[dict], v: SeasonVerdict, backup: Bac
 HELD_SHOWN = 5  # episodes named in a season note before "and N more"
 
 UNTITLED_KINDS = ("tmdb_nothing_better", "sonarr_same_day", "tmdb_same_day")
-UNTITLED_END = "so the show most likely doesn't name its episodes. Nothing needs doing."
+# The verdict on a row every checked site confirms as untitled. It ends the row, after what each site did and why
+# it couldn't fill the gap, so nothing after it reads like a warning.
+UNTITLED_END = "So the show most likely doesn't name its episodes. Nothing needs doing."
 # What each checked site did, in words; {verb} is singular or plural (one site, or both). "neutral" is a site
 # that can neither confirm nor block: it names no episode of the show it's linked to, but none of its seasons
 # lines up with Sonarr's, so Episodarr can't say it is the same show.
@@ -359,9 +361,9 @@ def _untitled_everywhere(sid: int, tmdb_why, result: MatchResult | None, backup:
 def _untitled_text(sid: int, tmdb_why, result: MatchResult | None, backup: Backup | None, ep: dict,
                    special: bool = False) -> str:
     """The opening of a row every checked site confirms (or can't contradict) as untitled, saying what each site
-    actually did: "TMDB lists every episode on 21 December 2023 without a title, and TVmaze has no title for any
-    episode of the show Sonarr links to, but its dates don't line up with Sonarr's, so it can't confirm this one,
-    so the show most likely doesn't name its episodes. Nothing needs doing." """
+    actually did: "TMDB lists every episode on 21 December 2023 without a title. TVmaze has no title for any
+    episode of the show Sonarr links to, but its dates don't line up with Sonarr's, so it can't confirm this one."
+    The verdict (UNTITLED_END) is added by the caller at the very end of the row."""
     groups: dict[str, list[str]] = {}
     for site, said in _untitled_outcomes(sid, tmdb_why, result, backup, special) or []:
         groups.setdefault(said, []).append(site)
@@ -374,9 +376,7 @@ def _untitled_text(sid: int, tmdb_why, result: MatchResult | None, backup: Backu
         parts.append(UNTITLED_SAYS[said].format(
             sites=" and ".join(sites), verb="lists" if one else "list", have="has" if one else "have",
             its="its" if one else "their", it_they="it" if one else "they", date=nice_date(ep.get("airDate"))))
-    if len(parts) == 1:
-        return f"{parts[0]}, {UNTITLED_END}"
-    return " ".join(p + "." for p in parts) + " So" + UNTITLED_END[2:]
+    return " ".join(p + "." for p in parts)
 
 
 def _site_titles(sid: int, tmdb_why, result: MatchResult | None, backup: Backup | None) -> tuple[list[dict], str]:
@@ -505,7 +505,7 @@ def show_report(title: str, tvdb_id: int, episodes: list[dict], result: MatchRes
                                                    "" if tvmaze_checked else _tvmaze_text(sid, why, backup)) if t)
                 row_pages = [p for p in pages.values() if p["label"] in lead]
         hint = KNOW_IT if placeholder and not titles and not untitled else ""
-        explanation = " ".join(t for t in (lead, reasons, hint) if t)
+        explanation = " ".join(t for t in (lead, reasons, hint, UNTITLED_END if untitled else "") if t)
         row = {
             "episode": f"S{ep['seasonNumber']:02d}E{ep['episodeNumber']:02d}",
             "sonarr_title": ep.get("title") or "",

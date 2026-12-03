@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "episodarr"
-version = "0.8.1"
+version = "0.8.2"
 description = "A custom Plex metadata provider that numbers TV episodes the way Sonarr names them, filling missing titles and summaries from TMDB by air date."
 readme = "README.md"
 license = "GPL-3.0-only"

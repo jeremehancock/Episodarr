@@ -266,11 +266,13 @@ def _show(r: dict, tvmaze_on: bool = False, search: Search | None = None) -> str
     normal = [x for x in r.get("not_filled", []) if x["group"] == NORMAL]
     if normal:
         out.append(f"<h3>{_tag(NORMAL)} Left as they were</h3>"
-                   "<p class='muted'>TheTVDB is missing something for these, "
-                   f"and {'neither TMDB nor TVmaze' if tvmaze_on else 'TMDB'} could safely fill it. "
-                   "Where the title is a placeholder like \"Episode 3\", each row says what the sites Episodarr "
-                   "checked list for it. When every site lists it without a title, nothing needs doing.</p>"
-                   "<table><tr><th>Episode</th><th>Title</th><th>Missing on TheTVDB</th>"
+                   "<p class='muted'>For these, TheTVDB lists no title, summary or picture (the table says which), "
+                   + ("and neither TMDB nor TVmaze could" if tvmaze_on else "and TMDB couldn't")
+                   + " safely fill it in. A placeholder "
+                   "title like \"Episode 3\" doesn't always mean something is missing: some shows don't name their "
+                   "episodes. Each such row says what the sites Episodarr checked list for it. When every site lists "
+                   "it without a title, nothing needs doing.</p>"
+                   "<table><tr><th>Episode</th><th>Title</th><th>Empty on TheTVDB</th>"
                    f"<th>{_why_head(tvmaze_on)}</th></tr>")
         for x in normal:
             out.append(f"<tr{_hit(bool(search) and search.row(x))}><td class='ep'>{x['episode']}</td>"
