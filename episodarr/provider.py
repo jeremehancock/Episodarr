@@ -543,6 +543,7 @@ def create_app(
 
     @app.get("/report")
     def report_page():
-        return Response(render_report(current_reports(), tmdb is not None, tvmaze is not None), mimetype="text/html")
+        return Response(render_report(current_reports(), tmdb is not None, tvmaze is not None, request.args.get("q")),
+                        mimetype="text/html")
 
     return app

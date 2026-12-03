@@ -6,7 +6,7 @@ is only listed when TMDB wasn't trusted for it and that held an episode back. Sh
 
 Every item is in one of three groups:
 - problem: Episodarr couldn't do its job (TMDB unreachable or the key rejected);
-- worth a look: an episode Plex will still show with a placeholder title that another site might fill;
+- worth a look: an episode Episodarr still sends Plex with a placeholder title, while another site lists a real one;
 - normal: everything else (a missing summary or picture, a season TMDB wasn't used for, specials, and
   "Episode N" titles every site checked agrees on, because the show doesn't name its episodes).
 
@@ -140,9 +140,10 @@ WORDING = {
 }
 NO_TMDB_KINDS = ("tmdb_off", "not_on_tmdb", "tmdb_no_episodes")
 
-WHAT_TO_DO = ("If it looks right, you can set the title in Plex yourself (Plex keeps a title you set), or add it on "
-              "TheTVDB, where Sonarr gets it, so every Plex user gets it.")
-NO_TITLE_TEXT = ("No site Episodarr checked has a title for this episode, so Plex shows TheTVDB's placeholder. "
+WHAT_TO_DO = ("If it looks right, set the title in Plex yourself (Plex keeps a title you set, even though Episodarr "
+              "will keep listing the episode here), or add it on TheTVDB, where Sonarr gets it, so every Plex user "
+              "gets it.")
+NO_TITLE_TEXT = ("No site Episodarr checked has a title for this episode, so Episodarr sends TheTVDB's placeholder. "
                  "Nothing needs doing.")
 SHARED_DAY_KINDS = ("sonarr_same_day", "tmdb_same_day", "tmdb_claimed_twice")
 
@@ -363,6 +364,8 @@ def show_report(title: str, tvdb_id: int, episodes: list[dict], result: MatchRes
             "explanation": explanation,
         }
         if placeholder:
+            # The title Episodarr sends Plex (the name is kept for anyone reading report.json; Episodarr can't
+            # see what Plex shows, since a title set by hand in Plex wins).
             row["plex_shows"] = (ep.get("title") or "").strip() or f"Episode {ep['episodeNumber']}"
             if titles:
                 row["site_titles"] = titles
@@ -462,7 +465,8 @@ def overview(reports: list[dict], tmdb_on: bool = True, tvmaze_on: bool = False)
         status = PROBLEM
     elif worth:
         headline = (f"Nothing is broken. {_plural(worth, 'episode')} {'is' if worth == 1 else 'are'} worth a look: "
-                    f"Plex will still show a placeholder title for {'it' if worth == 1 else 'them'}.")
+                    f"Episodarr sends Plex a placeholder title for {'it' if worth == 1 else 'them'}, but a site lists "
+                    f"a real one.")
         status = WORTH_A_LOOK
     else:
         headline = "Nothing needs your attention."
