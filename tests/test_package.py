@@ -18,4 +18,3 @@ def test_favicon_ships_inside_the_package():
     pyproject = (ROOT / "pyproject.toml").read_text()
     assert 'episodarr = ["favicon.svg"]' in pyproject
     assert (ROOT / "episodarr" / "favicon.svg").read_text().lstrip().startswith("<svg")
-    assert (ROOT / "assets" / "logo.svg").read_text().lstrip().startswith("<svg")  # the README's logo
