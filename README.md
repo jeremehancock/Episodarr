@@ -1,5 +1,3 @@
-<p align="center"><img src="assets/logo.svg" alt="Episodarr logo" width="128"></p>
-
 # Episodarr
 
 > [!NOTE]
