@@ -18,7 +18,7 @@ from episodarr.report import ReportStore
 from episodarr.sonarr import SonarrClient
 
 BEBOP = json.loads((FIXTURES / "sonarr" / "cowboy-bebop.json").read_text())
-ABS = "episodarrAbsolute"
+ABS = "tvdbAbsolute"
 
 
 class BebopSonarr(FakeSonarr):
@@ -77,18 +77,18 @@ def regular(eps, number):
 
 def test_cowboy_bebop_offers_both_orders(env):
     (show,) = env.items("/library/metadata/tvdb-76885")
-    assert [t["id"] for t in show["SeasonType"]] == ["episodarrAired", ABS]
+    assert [t["id"] for t in show["SeasonType"]] == ["tvdbAiring", ABS]
     assert show["SeasonType"][1]["title"] == "TheTVDB via Sonarr (Absolute)"
 
 
 def test_top_gear_offers_only_the_normal_order(env):
     (show,) = env.items("/library/metadata/tvdb-74608")
-    assert [t["id"] for t in show["SeasonType"]] == ["episodarrAired"]
+    assert [t["id"] for t in show["SeasonType"]] == ["tvdbAiring"]
 
 
 def test_the_order_list_is_on_the_show_match_too(env):
     (show,) = env.match({"type": 2, "title": "Cowboy Bebop", "year": 1998})
-    assert [t["id"] for t in show["SeasonType"]] == ["episodarrAired", ABS]
+    assert [t["id"] for t in show["SeasonType"]] == ["tvdbAiring", ABS]
 
 
 @pytest.mark.parametrize("change", [
@@ -100,18 +100,18 @@ def test_the_order_list_is_on_the_show_match_too(env):
 ])
 def test_untidy_numbers_offer_only_the_normal_order(change):
     eps = edited(change)
-    assert [t["id"] for t in orders.season_types(eps)] == ["episodarrAired"]
+    assert [t["id"] for t in orders.season_types(eps)] == ["tvdbAiring"]
 
 
 def test_a_show_with_only_specials_offers_only_the_normal_order():
     specials = [e for e in BEBOP["episodes"] if e["seasonNumber"] == 0]
-    assert [t["id"] for t in orders.season_types(specials)] == ["episodarrAired"]
+    assert [t["id"] for t in orders.season_types(specials)] == ["tvdbAiring"]
 
 
 # ---------------------------------------------------------------- normal order unless Absolute is picked
 
-@pytest.mark.parametrize("query", ["", "?episodeOrder=", "?episodeOrder=episodarrAired", "?episodeOrder=tvdbAiring",
-                                   "?episodeOrder=tmdbAiring", "?episodeOrdering=tvdbAbsolute"])
+@pytest.mark.parametrize("query", ["", "?episodeOrder=", "?episodeOrder=tvdbAiring", "?episodeOrder=tvdbDvd",
+                                   "?episodeOrder=tmdbAiring", "?episodeOrdering=episodarrAbsolute"])
 def test_anything_but_absolute_gets_todays_answer(env, query):
     base = env.items("/library/metadata/tvdb-76885?includeChildren=1")
     asked = env.items(f"/library/metadata/tvdb-76885{query}{'&' if query else '?'}includeChildren=1")
@@ -215,7 +215,7 @@ def test_absolute_ids_are_the_same_after_a_restart():
 def test_switching_back_gives_the_normal_ids_again(env):
     before = env.items("/library/metadata/tvdb-76885-s1/children")
     env.items(f"/library/metadata/tvdb-76885?includeChildren=1&episodeOrder={ABS}")
-    (show,) = env.items("/library/metadata/tvdb-76885?includeChildren=1&episodeOrder=episodarrAired")
+    (show,) = env.items("/library/metadata/tvdb-76885?includeChildren=1&episodeOrder=tvdbAiring")
     assert [s["ratingKey"] for s in show["Children"]["Metadata"]] == ["tvdb-76885-s0", "tvdb-76885-s1"]
     assert env.items("/library/metadata/tvdb-76885-s1/children") == before
 
@@ -236,7 +236,7 @@ def test_new_episode_without_a_number_is_left_out(caplog):
                     "title": "Session #27", "tvdbId": 1, "hasFile": False, "monitored": False})
     env = Env(edited(add))
     (show,) = env.items("/library/metadata/tvdb-76885")
-    assert [t["id"] for t in show["SeasonType"]] == ["episodarrAired"]  # no longer offered in the menu
+    assert [t["id"] for t in show["SeasonType"]] == ["tvdbAiring"]  # no longer offered in the menu
     with caplog.at_level(logging.INFO):
         kids = env.items("/library/metadata/tvdb-76885-abs-s1/children?X-Plex-Container-Size=100")  # still works
     assert [k["index"] for k in kids] == list(range(1, 27))
