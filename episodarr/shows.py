@@ -11,6 +11,7 @@ import time
 from dataclasses import dataclass, field
 from typing import Callable
 
+from . import orders
 from .airdate import Fill, MatchResult, _has_thumb, match
 from .report import TVMAZE_PROBLEM, Backup, ReportStore, show_report
 from .sonarr import SonarrClient
@@ -34,6 +35,7 @@ class Show:
     tmdb_seasons: dict = field(default_factory=dict)
     tmdb_id: int | None = None  # the TMDB show Episodarr used (Sonarr's, or found by TheTVDB id), for the report
     backup: Backup = field(default_factory=Backup)  # what TVmaze filled after TMDB
+    _absolute: list[dict] | None = field(default=None, repr=False, compare=False)
 
     @property
     def tvdb_id(self) -> int:
@@ -49,6 +51,17 @@ class Show:
 
     def all_episodes(self) -> list[dict]:
         return sorted(self.episodes, key=lambda e: (e["seasonNumber"], e["episodeNumber"]))
+
+    # The Absolute order (orders.py): regular episodes in season 1 by absolute number, specials as they are.
+
+    def absolute_episodes(self) -> list[dict]:
+        """Worked out once per build, so a left-out episode is logged once per refresh, not once per request."""
+        if self._absolute is None:
+            self._absolute = orders.absolute_episodes(self.episodes, self.series.get("title") or "")
+        return self._absolute
+
+    def absolute_season_numbers(self) -> list[int]:
+        return ([0] if self.season_episodes(0) else []) + ([1] if self.absolute_episodes() else [])
 
 
 class ShowBuilder:
