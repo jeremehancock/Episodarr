@@ -322,13 +322,16 @@ its absolute numbers in Sonarr, so Session #1 is S01E01.
      lists the orders Plex saved for the show before, often Plex Series' ones, and none of Episodarr's.
   2. In Plex, open the show, then **Edit > Advanced > Episode ordering**, choose
      **TheTVDB via Sonarr (Absolute)** and save.
-  3. Refresh the show's metadata again.
+  3. Saving refreshes the show on its own. If the episodes still show the old numbers, refresh it once more.
 - **Your file names must match the order.** Plex places a file by the SxxEyy in its name, and no provider can
   change that. In the Absolute order, the file for Session #1 must be named S01E01, Session #2 S01E02, and so on.
   Rename the files before you pick the order.
 - **In the Absolute order:** all regular episodes sit in season 1, numbered by absolute number, with the same
   titles, summaries, air dates and pictures as in the normal order. Specials stay in season 0, unchanged.
-- **Watch history:** what happens to watched episodes when a show switches order is still being tested.
+- **Watch history doesn't survive a switch.** The episodes get new IDs in the other order, and Plex moves the
+  watched marks by its own rules: in testing they landed on different episodes, and switching back did not put
+  them back. This applies to everyone the show is shared with, and to the same show in any other library that
+  uses Episodarr. Pick the order before anyone starts watching, or be ready to fix watched marks by hand.
 - **Switching back:** pick the normal order again, rename the files back, and refresh.
 
 ### How it handles odd cases
