@@ -181,6 +181,8 @@ run step 8 again with the same save. Switching back can lose show posters too; t
   be reached, shows are served without it and Plex is never asked to wait for it.
 - **Posters and backgrounds** from TheTVDB (through Sonarr), with TMDB's offered as choices.
 - **Cast, genres, theme music and the rest** come from Plex Series, second in the agent.
+- **An Absolute episode order** you can pick per show in Plex, for shows whose absolute numbers in Sonarr run
+  tidily from 1 (see [Episode orders](#episode-orders)). Every show stays in the normal order unless you pick it.
 - **An episode data report** at `/report` that says how much came complete from TheTVDB, what TMDB and TVmaze filled, and
   whether anything needs your attention, with a reason for every gap it left alone (see
   [The episode data report](#the-episode-data-report)).
@@ -302,6 +304,35 @@ Measured on a library of 420 shows, 1,430 seasons and 19,000 episodes (Plex on t
 - **Delete it once you're sure,** in the folder with your `docker-compose.yml`: list saves with
   `ls data/posters/tv-shows`, delete one with `rm -r data/posters/tv-shows/<date-time>`, or all of them with
   `rm -r data/posters`. Leave the rest of `data` alone: it holds the TMDB cache.
+
+### Episode orders
+
+Some shows are best watched in a different order from the one they first aired in. Cowboy Bebop is an example:
+its first TV run skipped and reordered sessions, so in TheTVDB's normal order "Asteroid Blues" (Session #1) is
+S01E13. Episodarr can offer a second order, **Absolute**, which numbers a show's episodes straight through from
+its absolute numbers in Sonarr, so Session #1 is S01E01.
+
+- **Which shows get it:** any show whose regular episodes all have an absolute number in Sonarr, running from 1
+  to the number of episodes with none missing or repeated. Most anime does; many other shows don't, and those
+  only offer the normal order.
+- **Nothing changes unless you pick it.** Every show stays in the normal order, exactly as before, until you
+  choose Absolute for that one show.
+- **How to pick it:**
+  1. After updating Episodarr, refresh the show's metadata once (or the whole library). Until then the menu still
+     lists the orders Plex saved for the show before, often Plex Series' ones, and none of Episodarr's.
+  2. In Plex, open the show, then **Edit > Advanced > Episode ordering**, choose
+     **TheTVDB via Sonarr (Absolute)** and save.
+  3. Saving refreshes the show on its own. If the episodes still show the old numbers, refresh it once more.
+- **Your file names must match the order.** Plex places a file by the SxxEyy in its name, and no provider can
+  change that. In the Absolute order, the file for Session #1 must be named S01E01, Session #2 S01E02, and so on.
+  Rename the files before you pick the order.
+- **In the Absolute order:** all regular episodes sit in season 1, numbered by absolute number, with the same
+  titles, summaries, air dates and pictures as in the normal order. Specials stay in season 0, unchanged.
+- **Watch history doesn't survive a switch.** The episodes get new IDs in the other order, and Plex moves the
+  watched marks by its own rules: in testing they landed on different episodes, and switching back did not put
+  them back. This applies to everyone the show is shared with, and to the same show in any other library that
+  uses Episodarr. Pick the order before anyone starts watching, or be ready to fix watched marks by hand.
+- **Switching back:** pick the normal order again, rename the files back, and refresh.
 
 ### How it handles odd cases
 

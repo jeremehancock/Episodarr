@@ -6,6 +6,12 @@ IDs (ratingKeys), built from TheTVDB ids so they never change:
     episode  tvdb-<series id>-e<episode id>       tvdb-74608-e5089331
              tvdb-<series id>-s<season>e<number>  (only when Sonarr has no TheTVDB id for it)
 The series id is part of every key, so any key can be answered after a restart.
+
+The Absolute order (orders.py) has its own season and episode keys, because Plex names the order only on the
+show request and then fetches seasons and episodes by key alone. The show and its specials keep the keys above.
+    season   tvdb-<series id>-abs-s1              tvdb-76885-abs-s1
+    episode  tvdb-<series id>-abs-e<episode id>   tvdb-76885-abs-e<episode id>
+             tvdb-<series id>-abs-a<abs number>   (only when Sonarr has no TheTVDB id for it)
 """
 from __future__ import annotations
 
@@ -15,7 +21,7 @@ from importlib.resources import files
 
 from flask import Flask, Response, jsonify, request
 
-from . import __version__
+from . import __version__, orders
 from .config import Settings
 from .health import health
 from .health_page import render as render_health
@@ -39,6 +45,9 @@ _SHOW_KEY = re.compile(r"^tvdb-(\d+)$")
 _SEASON_KEY = re.compile(r"^tvdb-(\d+)-s(\d+)$")
 _EP_KEY = re.compile(r"^tvdb-(\d+)-e(\d+)$")
 _EP_NUM_KEY = re.compile(r"^tvdb-(\d+)-s(\d+)e(\d+)$")
+_ABS_SEASON_KEY = re.compile(r"^tvdb-(\d+)-abs-s(\d+)$")
+_ABS_EP_KEY = re.compile(r"^tvdb-(\d+)-abs-e(\d+)$")
+_ABS_EP_NUM_KEY = re.compile(r"^tvdb-(\d+)-abs-a(\d+)$")
 
 
 # ------------------------------------------------------------------ keys and guids
@@ -47,11 +56,17 @@ def show_key(tvdb: int) -> str:
     return f"tvdb-{tvdb}"
 
 
-def season_key(tvdb: int, season: int) -> str:
+def season_key(tvdb: int, season: int, absolute: bool = False) -> str:
+    if absolute and season != 0:  # specials keep their normal keys in every order
+        return f"tvdb-{tvdb}-abs-s{season}"
     return f"tvdb-{tvdb}-s{season}"
 
 
-def episode_key(tvdb: int, ep: dict) -> str:
+def episode_key(tvdb: int, ep: dict, absolute: bool = False) -> str:
+    if absolute and ep.get("seasonNumber"):
+        if ep.get("tvdbId"):
+            return f"tvdb-{tvdb}-abs-e{ep['tvdbId']}"
+        return f"tvdb-{tvdb}-abs-a{orders.absolute_number(ep)}"
     if ep.get("tvdbId"):
         return f"tvdb-{tvdb}-e{ep['tvdbId']}"
     return f"tvdb-{tvdb}-s{ep['seasonNumber']}e{ep['episodeNumber']}"
@@ -62,16 +77,22 @@ def guid(kind: str, key: str) -> str:
 
 
 def parse_key(key: str):
-    """-> (kind, series tvdb id, extra) or (None, None, None)."""
+    """-> (kind, series tvdb id, extra, absolute) or (None, None, None, False)."""
     if m := _SHOW_KEY.match(key):
-        return "show", int(m.group(1)), None
+        return "show", int(m.group(1)), None, False
     if m := _SEASON_KEY.match(key):
-        return "season", int(m.group(1)), int(m.group(2))
+        return "season", int(m.group(1)), int(m.group(2)), False
     if m := _EP_KEY.match(key):
-        return "episode", int(m.group(1)), ("id", int(m.group(2)))
+        return "episode", int(m.group(1)), ("id", int(m.group(2))), False
     if m := _EP_NUM_KEY.match(key):
-        return "episode", int(m.group(1)), ("number", (int(m.group(2)), int(m.group(3))))
-    return None, None, None
+        return "episode", int(m.group(1)), ("number", (int(m.group(2)), int(m.group(3)))), False
+    if m := _ABS_SEASON_KEY.match(key):
+        return "season", int(m.group(1)), int(m.group(2)), True
+    if m := _ABS_EP_KEY.match(key):
+        return "episode", int(m.group(1)), ("id", int(m.group(2))), True
+    if m := _ABS_EP_NUM_KEY.match(key):
+        return "episode", int(m.group(1)), ("absolute", int(m.group(2))), True
+    return None, None, None, False
 
 
 # ------------------------------------------------------------------ building items
@@ -132,6 +153,7 @@ def show_item(show: Show) -> dict:
     if s.get("imdbId"):
         ids.append({"id": f"imdb://{s['imdbId']}"})
     item["Guid"] = ids
+    item["SeasonType"] = orders.season_types(show.episodes)  # the show's Episode ordering menu in Plex
     images = show_images(show)
     if images:
         item["Image"] = images
@@ -146,10 +168,12 @@ def show_item(show: Show) -> dict:
     return item
 
 
-def season_item(show: Show, season: int) -> dict:
+def season_item(show: Show, season: int, absolute: bool = False) -> dict:
     tvdb = show.tvdb_id
-    key = season_key(tvdb, season)
+    absolute = absolute and season != 0
+    key = season_key(tvdb, season, absolute)
     pkey = show_key(tvdb)
+    eps = show.absolute_episodes() if absolute else show.season_episodes(season)
     item = {
         "ratingKey": key,
         "key": f"/library/metadata/{key}",
@@ -162,23 +186,27 @@ def season_item(show: Show, season: int) -> dict:
         "parentGuid": guid("show", pkey),
         "parentType": "show",
         "parentTitle": show.series.get("title") or "",
-        "leafCount": len(show.season_episodes(season)),
+        "leafCount": len(eps),
     }
     poster = season_poster(show, season)
     if poster:
         item["thumb"] = poster
-    first = next((e.get("airDate") for e in show.season_episodes(season) if e.get("airDate")), None)
+    first = min((e["airDate"] for e in eps if e.get("airDate")), default=None) if absolute else \
+        next((e.get("airDate") for e in eps if e.get("airDate")), None)
     if first:
         item["originallyAvailableAt"] = first
         item["year"] = int(first[:4])
     return item
 
 
-def episode_item(show: Show, ep: dict) -> dict:
+def episode_item(show: Show, ep: dict, absolute: bool = False) -> dict:
+    """In the Absolute order a regular episode sits in season 1 at its absolute number, with the same text."""
     tvdb = show.tvdb_id
-    season = ep["seasonNumber"]
-    key = episode_key(tvdb, ep)
-    skey, pkey = season_key(tvdb, season), show_key(tvdb)
+    absolute = absolute and bool(ep["seasonNumber"])
+    season = 1 if absolute else ep["seasonNumber"]
+    number = orders.absolute_number(ep) if absolute else ep["episodeNumber"]
+    key = episode_key(tvdb, ep, absolute)
+    skey, pkey = season_key(tvdb, season, absolute), show_key(tvdb)
     # TMDB's fill first, then TVmaze's, which only ever holds what TMDB left.
     fills = [f for f in (show.result.fills.get(ep["id"]), show.backup.fills.get(ep["id"])) if f]
     title = (ep.get("title") or "").strip()
@@ -196,7 +224,7 @@ def episode_item(show: Show, ep: dict) -> dict:
         "title": title,
         # Always sent, even empty, so Plex Series never fills it by its own numbering.
         "summary": summary,
-        "index": ep["episodeNumber"],
+        "index": number,
         "parentIndex": season,
         "parentRatingKey": skey,
         "parentKey": f"/library/metadata/{skey}",
@@ -280,6 +308,28 @@ def create_app(
         series = series_for(tvdb)
         return builder.build(series) if series else None
 
+    def asked_order(*sources):
+        """The order Plex named (query, or a match's hints), logged at debug level: only its name and value."""
+        asked = orders.requested(*sources, request.args)
+        if asked:
+            log.debug("episode order on %s %s: %s=%r", request.method, request.path, asked[0], asked[1][:60])
+        return asked
+
+    def absolute_for(show: Show, *sources) -> bool:
+        return orders.wants_absolute(asked_order(*sources), show.episodes, show.series.get("title") or "")
+
+    def seasons_of(show: Show, absolute: bool) -> list[dict]:
+        numbers = show.absolute_season_numbers() if absolute else show.season_numbers()
+        return [season_item(show, n, absolute) for n in numbers]
+
+    def episodes_of(show: Show, season: int, absolute: bool) -> list[dict]:
+        if absolute and season != 0:
+            return [episode_item(show, e, True) for e in show.absolute_episodes()]
+        return [episode_item(show, e) for e in show.season_episodes(season)]
+
+    def has_season(show: Show, season: int, absolute: bool) -> bool:
+        return season in (show.absolute_season_numbers() if absolute else show.season_numbers())
+
     @app.errorhandler(SonarrUnreachable)
     @app.errorhandler(Unavailable)
     def try_later(exc):
@@ -361,6 +411,7 @@ def create_app(
             series = find_show(hints, "title")
             if not series:
                 return container([])
+            asked_order(hints)  # logged only: a show match answers the same in every order
             item = show_item(builder.build(series))
             item["score"] = 100
             return container([item])
@@ -369,16 +420,17 @@ def create_app(
             if not series:
                 return container([])
             show = builder.build(series)
+            absolute = absolute_for(show, hints)
             try:
                 number = int(hints.get("index"))
             except (TypeError, ValueError):
                 return container([])
-            if number not in show.season_numbers():
+            if not has_season(show, number, absolute):
                 return container([])
-            item = season_item(show, number)
+            item = season_item(show, number, absolute)
             item["score"] = 100
             if wants_children(hints):
-                kids = [episode_item(show, e) for e in show.season_episodes(number)]
+                kids = episodes_of(show, number, absolute)
                 item["Children"] = {"size": len(kids), "Metadata": kids}
             return container([item])
         if kind == EPISODE:
@@ -400,18 +452,22 @@ def create_app(
 
     # ---------------------------------------------------------- details
 
-    def find_episode(show: Show, extra):
+    def find_episode(show: Show, extra, absolute: bool = False):
+        """An Absolute-order key only finds an episode that still has a number of its own in that order."""
         how, value = extra
-        for e in show.episodes:
+        pool = show.absolute_episodes() if absolute else show.episodes
+        for e in pool:
             if how == "id" and e.get("tvdbId") == value:
                 return e
             if how == "number" and not e.get("tvdbId") and (e["seasonNumber"], e["episodeNumber"]) == value:
+                return e
+            if how == "absolute" and not e.get("tvdbId") and e.get("absoluteEpisodeNumber") == value:
                 return e
         return None
 
     @app.get("/library/metadata/<key>")
     def details(key):
-        kind, tvdb, extra = parse_key(key)
+        kind, tvdb, extra, absolute = parse_key(key)
         if kind is None:
             return not_found("unknown id")
         show = load(tvdb)
@@ -420,47 +476,49 @@ def create_app(
         if kind == "show":
             item = show_item(show)
             if wants_children():
-                kids = [season_item(show, n) for n in show.season_numbers()]
+                kids = seasons_of(show, absolute_for(show))
                 item["Children"] = {"size": len(kids), "Metadata": kids}
             return container([item])
         if kind == "season":
-            if extra not in show.season_numbers():
+            if not has_season(show, extra, absolute):
                 return not_found()
-            item = season_item(show, extra)
+            item = season_item(show, extra, absolute)
             if wants_children():
-                kids = [episode_item(show, e) for e in show.season_episodes(extra)]
+                kids = episodes_of(show, extra, absolute)
                 item["Children"] = {"size": len(kids), "Metadata": kids}
             return container([item])
-        ep = find_episode(show, extra)
-        return container([episode_item(show, ep)]) if ep else not_found()
+        ep = find_episode(show, extra, absolute)
+        return container([episode_item(show, ep, absolute)]) if ep else not_found()
 
     @app.get("/library/metadata/<key>/children")
     def children(key):
-        kind, tvdb, extra = parse_key(key)
+        kind, tvdb, extra, absolute = parse_key(key)
         if kind not in ("show", "season"):
             return not_found("unknown id")
         show = load(tvdb)
         if show is None:
             return not_found()
         if kind == "show":
-            return page([season_item(show, n) for n in show.season_numbers()])
-        if extra not in show.season_numbers():
+            return page(seasons_of(show, absolute_for(show)))
+        if not has_season(show, extra, absolute):
             return not_found()
-        return page([episode_item(show, e) for e in show.season_episodes(extra)])
+        return page(episodes_of(show, extra, absolute))
 
     @app.get("/library/metadata/<key>/grandchildren")
     def grandchildren(key):
-        kind, tvdb, _ = parse_key(key)
+        kind, tvdb, _, _ = parse_key(key)
         if kind != "show":
             return not_found("unknown id")
         show = load(tvdb)
         if show is None:
             return not_found()
+        if absolute_for(show):
+            return page(episodes_of(show, 0, False) + episodes_of(show, 1, True))
         return page([episode_item(show, e) for e in show.all_episodes()])
 
     @app.get("/library/metadata/<key>/images")
     def images(key):
-        kind, tvdb, extra = parse_key(key)
+        kind, tvdb, extra, absolute = parse_key(key)
         if kind is None:
             return not_found("unknown id")
         show = load(tvdb)
@@ -469,10 +527,10 @@ def create_app(
         if kind == "show":
             pics = show_images(show)
         elif kind == "season":
-            pics = season_images(show, extra)
+            pics = [] if absolute and not has_season(show, extra, True) else season_images(show, extra)
         else:
-            ep = find_episode(show, extra)
-            pics = episode_item(show, ep).get("Image", []) if ep else []
+            ep = find_episode(show, extra, absolute)
+            pics = episode_item(show, ep, absolute).get("Image", []) if ep else []
         return jsonify({"MediaContainer": {
             "identifier": IDENTIFIER, "offset": 0, "size": len(pics), "totalSize": len(pics), "Image": pics,
         }})
