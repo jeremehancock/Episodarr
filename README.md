@@ -216,6 +216,12 @@ docker compose up -d
 Your settings, TMDB and TVmaze caches, episode data report and saved posters are kept. Tools that update containers automatically (such as
 Watchtower) work too.
 
+**Updating to 0.9.0 or later from an earlier version:** if you want to use the new
+[Absolute episode order](#episode-orders) on a show, refresh that show's metadata once first (or the whole library).
+Plex keeps the list of orders it saved for a show at its last refresh, so until then the show's **Episode ordering**
+menu won't list Episodarr's orders. Nothing else needs doing: shows you don't pick an order for stay exactly as they
+were.
+
 To build the image yourself instead, clone this repository, copy `docker-compose.example.yml` to
 `docker-compose.yml` and `.env.example` to `.env`, fill in `.env`, and run `docker compose up -d --build`.
 
