@@ -16,11 +16,8 @@ import logging
 
 log = logging.getLogger(__name__)
 
-# Plex's own ids for TheTVDB's orders (its old built-in TheTVDB agent used them). Plex's Episode ordering menu
-# only lists a provider's orders under ids it knows: new ids such as "episodarrAbsolute" were stored but never
-# shown (tested on Plex 1.43, 2026-12-10). A show left on one of these ids by the old agent gets that order.
-AIRED_ID = "tvdbAiring"
-ABSOLUTE_ID = "tvdbAbsolute"
+AIRED_ID = "episodarrAired"
+ABSOLUTE_ID = "episodarrAbsolute"
 
 SEASON_TYPES = {
     AIRED_ID: {"id": AIRED_ID, "source": "tvdb", "tag": "Aired", "title": "TheTVDB via Sonarr (Aired)"},
@@ -73,7 +70,7 @@ def requested(*sources) -> tuple[str, str] | None:
 
 def wants_absolute(asked: tuple[str, str] | None, episodes: list[dict], title: str = "") -> bool:
     """Whether to answer in the Absolute order. Anything else (no order, the normal order, an order Episodarr
-    Episodarr doesn't offer such as `tvdbDvd` or `tmdbAiring`) gets the normal order, never an empty answer."""
+    never offered such as Plex's old `tvdbAiring`) gets the normal order, never an empty answer."""
     if not asked:
         return False
     if asked[1] != ABSOLUTE_ID:

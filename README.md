@@ -317,9 +317,12 @@ its absolute numbers in Sonarr, so Session #1 is S01E01.
   only offer the normal order.
 - **Nothing changes unless you pick it.** Every show stays in the normal order, exactly as before, until you
   choose Absolute for that one show.
-- **How to pick it:** in Plex, open the show, then **Edit > Advanced > Episode ordering**, choose
-  **TheTVDB via Sonarr (Absolute)**, save, and refresh the show's metadata. The menu lists Episodarr's orders
-  after the show has been refreshed once on a version of Episodarr that has them.
+- **How to pick it:**
+  1. After updating Episodarr, refresh the show's metadata once (or the whole library). Until then the menu still
+     lists the orders Plex saved for the show before, often Plex Series' ones, and none of Episodarr's.
+  2. In Plex, open the show, then **Edit > Advanced > Episode ordering**, choose
+     **TheTVDB via Sonarr (Absolute)** and save.
+  3. Refresh the show's metadata again.
 - **Your file names must match the order.** Plex places a file by the SxxEyy in its name, and no provider can
   change that. In the Absolute order, the file for Session #1 must be named S01E01, Session #2 S01E02, and so on.
   Rename the files before you pick the order.
