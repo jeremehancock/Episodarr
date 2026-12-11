@@ -329,9 +329,10 @@ its absolute numbers in Sonarr, so Session #1 is S01E01.
   2. In Plex, open the show, then **Edit > Advanced > Episode ordering**, choose
      **TheTVDB via Sonarr (Absolute)** and save.
   3. Saving refreshes the show on its own. If the episodes still show the old numbers, refresh it once more.
-- **Your file names must match the order.** Plex places a file by the SxxEyy in its name, and no provider can
-  change that. In the Absolute order, the file for Session #1 must be named S01E01, Session #2 S01E02, and so on.
-  Rename the files before you pick the order.
+- **Your file names must match the order.** Plex decides where each file goes from its name and folder before it
+  asks Episodarr anything, and no provider can change that. Picking Absolute does nothing useful until the files
+  are named by absolute number. Rename them before you pick the order (see
+  [File names for the Absolute order](#file-names-for-the-absolute-order)).
 - **In the Absolute order:** all regular episodes sit in season 1, numbered by absolute number, with the same
   titles, summaries, air dates and pictures as in the normal order. Specials stay in season 0, unchanged.
 - **Watch history doesn't survive a switch.** The episodes get new IDs in the other order, and Plex moves the
@@ -339,6 +340,55 @@ its absolute numbers in Sonarr, so Session #1 is S01E01.
   them back. This applies to everyone the show is shared with, and to the same show in any other library that
   uses Episodarr. Pick the order before anyone starts watching, or be ready to fix watched marks by hand.
 - **Switching back:** pick the normal order again, rename the files back, and refresh.
+
+#### File names for the Absolute order
+
+What Plex does with each kind of name once a show is in the Absolute order (tested on Plex 1.43.6 with a
+four-season show, JUJUTSU KAISEN, whose season 2 starts at absolute episode 25):
+
+| File | Where Plex puts it |
+|---|---|
+| `Season 2/JUJUTSU KAISEN - S02E01 - 025 - Hidden Inventory.mkv` | **Wrong.** When a name has an SxxEyy, Plex uses it and ignores the other number. The Absolute order has no season 2, so this shows as a blank "Episode 1" |
+| `Season 2/JUJUTSU KAISEN - 025 - Hidden Inventory.mkv` | **Wrong.** Plex takes the season from the folder, so this becomes S02E25, which the Absolute order doesn't have |
+| `JUJUTSU KAISEN - 025 - Hidden Inventory.mkv` (no season folder) | **Right:** S01E25, with its title, summary and picture |
+| `Season 1/JUJUTSU KAISEN - S01E25 - Hidden Inventory.mkv` | **Right:** S01E25 |
+
+So a name works when it carries the absolute number and nothing that points to another season: the absolute
+number alone with no season folder, or `S01E` followed by the absolute number. A one-season show can keep its
+`Season 1` folder. Cowboy Bebop, for example:
+`Season 1/Cowboy Bebop - S01E13 - Asteroid Blues.mkv` becomes `Season 1/Cowboy Bebop - 001 - Asteroid Blues.mkv`.
+
+- **Who needs to rename:** every show you switch whose episode numbers differ from its absolute numbers. That is
+  any show with more than one season, and one-season shows whose orders differ, like Cowboy Bebop.
+- **Who doesn't:** files already named as in the "Right" rows. And a one-season show whose episode numbers already
+  equal its absolute numbers needs nothing, but for that show both orders are the same, so picking Absolute changes
+  nothing.
+- **Only rename shows you switch.** Names by absolute number only match in the normal order where the numbers
+  happen to agree. In testing, a show left in the normal order with `JUJUTSU KAISEN - 025 - ...` got S01E25, which
+  the normal order doesn't have, so no episode after season 1 got Episodarr's details.
+
+#### Sonarr naming for each order
+
+Sonarr has two name formats in **Settings > Media Management**: the **Standard Episode Format** for most shows and
+the **Anime Episode Format** for shows whose **Series Type** is Anime. Which one you need depends on the order the
+show uses in Plex:
+
+| Show in Sonarr | Order in Plex | Name format | Example |
+|---|---|---|---|
+| Any show, anime or not | Normal (the default) | Season and episode number (`S{season:00}E{episode:00}`), as Sonarr's own formats do out of the box. An absolute number after it does no harm: Plex ignores it | `Season 2/JUJUTSU KAISEN - S02E01 - Hidden Inventory.mkv` or `Season 2/JUJUTSU KAISEN - S02E01 - 025 - Hidden Inventory.mkv` |
+| Series Type Anime | Absolute | Anime Episode Format with the absolute number and no season or episode number, for example `{Series Title} - {absolute:000} - {Episode Title}`. For a show with more than one season, also turn off the show's **Season Folder** option | `JUJUTSU KAISEN - 025 - Hidden Inventory.mkv` |
+| Any other Series Type | Absolute | Not possible in Sonarr: it only writes the absolute number for Anime-type shows (a `{absolute}` in the Standard format is left out of the name). Keep these shows in the normal order | |
+
+Things to know before you change Sonarr's naming:
+
+- **The Anime format covers every Anime-type show in Sonarr.** If all of them use the Absolute order, or have one
+  season whose episode numbers already equal their absolute numbers, use the absolute-only format. If you keep
+  any Anime-type show with more than one season in the normal order, no one Anime format suits both: keep the
+  season and episode format and rename the files of the Absolute shows by hand instead.
+- **Names you change by hand don't stay changed.** Sonarr names new downloads and upgrades by its own format, and
+  its Rename button puts hand-renamed files back to that format. Rename new files for that show by hand too, and
+  don't press Rename for it.
+- **Check Sonarr's rename preview** (the show's Preview Rename) before renaming, and refresh the show in Plex after.
 
 ### How it handles odd cases
 
