@@ -22,5 +22,5 @@ cache/
 # Planning notes: they describe the owner's own setup, so they stay on the owner's computer
 PLAN.md
 RESEARCH.md
-openspec/
+/openspec/
 .claude/homelab-words.local
